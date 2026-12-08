@@ -1,0 +1,60 @@
+{
+  "audit": "phase4_source_and_annotation_workflow",
+  "reviewDate": "2026-12-08",
+  "snapshot": "data/review/phase4-2026-12-08.json",
+  "sample": "data/review/phase4-sample-2026-12-08.csv",
+  "sampleId": "49e7691cffc038302ff3d3612a7f86af7377ec74afa77dc22df77990fcecf3ae",
+  "snapshotSha256": "1de8fe110d2aafa5cdbb501cf2f2f3d6609d98f83eb56dec056647ff2a9291ce",
+  "sampleSize": 61,
+  "annotationStatus": "pending_two_independent_human_reviewers",
+  "annotationTemplates": {
+    "reviewerA": "data/review/phase4-sample-2026-12-08.reviewer-a.csv",
+    "reviewerB": "data/review/phase4-sample-2026-12-08.reviewer-b.csv",
+    "adjudication": "data/review/phase4-sample-2026-12-08.adjudication.csv"
+  },
+  "sourceVerification": [
+    {
+      "sourceId": "geekpark_cn_rss",
+      "status": "enabled_after_direct_verification",
+      "feed": "https://mainssl.geekpark.net/rss.rss",
+      "robots": "https://mainssl.geekpark.net/robots.txt",
+      "httpsArticleCheck": "https://www.geekpark.net/news/375030",
+      "scope": "title_only",
+      "collectedTitles": 30,
+      "entityMatchedDocuments": 8,
+      "entityAndTopicDocuments": 4,
+      "notes": "Direct HTTPS request returned application/xml RSS with GeekPark channel identity and supplied +0800 timestamps. Feed descriptions often contain full articles and are not analyzed. Only the verified /news/ HTTP article route is upgraded to HTTPS. A Chinese media source may discuss global teams; region denotes source discourse space, not team nationality or public opinion."
+    },
+    {
+      "sourceId": "36kr_cn_feed",
+      "status": "not_integrated",
+      "notes": "Official RSS center declares /feed, /feed-article, /feed-newsflash and /feed-moment. Direct requests to the configured feed and robots returned JavaScript security-check pages. No challenge or third-party workaround attempted."
+    },
+    {
+      "sourceId": "huxiu_cn_rss",
+      "status": "not_integrated",
+      "notes": "One direct feed request timed out. Feed identity and access rules remain unverified; neither permanent unavailability nor permission is inferred."
+    },
+    {
+      "sourceId": "jiqizhixin_data_service",
+      "status": "not_integrated",
+      "notes": "Official page describes free RSS updates as not supporting AI Agent integration; personal and enterprise services have application/credential requirements. No account, application or payment was initiated."
+    }
+  ],
+  "workflow": "Freeze an observed Phase 4 snapshot and coverage-first sample; two distinct human reviewers independently label visible title/supplied-summary evidence; review_report.py rejects blanks, duplicate reviewers, different sample IDs and incomplete coverage; disagreements remain for human adjudication.",
+  "ruleCorrections": [
+    "Expose matched entity/topic aliases and title-vs-summary fields in reviewDocuments.",
+    "Retain visible alias details when a verified owner_entity supplies an official-source entity label.",
+    "Do not interpret title/abstract support as a full-article primary-topic judgment."
+  ],
+  "sampleInterpretation": "Coverage-first selection up to five documents per source, three per entity and three per topic. Includes entity-only documents to audit entity false positives. It is not random or population-representative.",
+  "notMeasured": ["full-article precision", "entity recall", "topic recall", "population-level accuracy", "sentiment", "representative public opinion", "inter-rater agreement before two real humans submit annotations"],
+  "historyRewritten": false,
+  "candidatePublished": false,
+  "candidateCounts": {
+    "entityMatchedDocuments": 367,
+    "globalEntityAndTopicDocuments": 73,
+    "cnEntityAndTopicDocuments": 4,
+    "comparisonStatus": "insufficient_data"
+  }
+}

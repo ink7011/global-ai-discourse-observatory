@@ -8,7 +8,8 @@ from pathlib import Path
 from pipeline.collectors.public_sources import collect_source, parse_deepseek_news, parse_hacker_news, parse_rss
 from pipeline.processing.analyze import aggregate, contains_alias, match_document
 from pipeline.processing.normalize import deduplicate, make_document
-from pipeline.review_sample import sample_documents
+from pipeline.review_report import summarize_annotations
+from pipeline.review_sample import create_review_sample, sample_documents
 from pipeline.run import build_snapshot
 from pipeline.storage.publish import assert_published_snapshot_current, publish_snapshot, validate_snapshot
 
@@ -69,6 +70,23 @@ class PublicSourceTest(unittest.TestCase):
         self.assertEqual(parse_rss(future_payload, source, COLLECTED_AT), ([], 1))
         with self.assertRaises(ValueError):
             parse_rss(payload.replace(b"https://www.infoq.cn/article/example</link>", b"https://example.com/article</link>"), source, COLLECTED_AT)
+
+    def test_geekpark_feed_upgrades_only_verified_article_route_and_ignores_full_body(self):
+        source = {
+            "id": "geekpark_cn_rss", "name": "极客公园", "source_type": "media",
+            "discourse_region": "cn", "expected_channel_host": "mainssl.geekpark.net",
+            "allowed_hosts": ["mainssl.geekpark.net", "www.geekpark.net"],
+            "verified_https_upgrade": {"host": "www.geekpark.net", "path_prefix": "/news/"},
+            "summary_mode": "title_only",
+        }
+        payload = """<rss><channel><link>https://mainssl.geekpark.net/rss.rss</link><item><title>MiniMax 开源模型</title><link>http://www.geekpark.net/news/375030</link><pubDate>Tue, 08 Dec 2026 01:43:52 +0800</pubDate><description>Full article body must not enter title-only analysis.</description></item></channel></rss>""".encode()
+        document = parse_rss(payload, source, COLLECTED_AT)[0][0]
+        self.assertEqual(document["url"], "https://www.geekpark.net/news/375030")
+        self.assertEqual(document["text_scope"], "title_only")
+        self.assertEqual(document["text"], "MiniMax 开源模型")
+        for url in ("http://example.com/news/1", "http://www.geekpark.net/about", "http://www.geekpark.net/news/1?x=1"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                parse_rss(payload.replace(b"http://www.geekpark.net/news/375030", url.encode()), source, COLLECTED_AT)
 
     def test_disabled_source_is_never_requested(self):
         source = {"id": "reddit_data_api", "name": "Reddit", "source_type": "community", "enabled": False, "url": "https://oauth.reddit.com", "allowed_hosts": ["oauth.reddit.com"], "policy_url": "https://oauth.reddit.com/robots.txt", "notes": "OAuth required"}
@@ -190,6 +208,69 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(len(sample), 1)
         self.assertEqual(sample, sample_documents(snapshot))
         self.assertEqual(sample[0]["topics"], ["open-source", "reasoning"])
+        self.assertEqual(sample[0]["entity_matches"]["alibaba_qwen"]["fields"], ["title"])
+        self.assertEqual(sample[0]["keyword_matches"]["reasoning"]["fields"], ["text"])
+
+    def test_review_requires_retained_text_and_two_distinct_human_reviewers(self):
+        import csv
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            snapshot_path = path / "snapshot.json"
+            snapshot_path.write_text(json.dumps(self.snapshot(), ensure_ascii=False), encoding="utf-8")
+            sample_path = path / "sample.csv"
+            created = create_review_sample(snapshot_path, sample_path)
+            self.assertEqual(created["annotationStatus"], "pending_two_independent_human_reviewers")
+            with sample_path.open(encoding="utf-8", newline="") as stream:
+                row = next(csv.DictReader(stream))
+            self.assertEqual(row["publicSummary"], "Reasoning")
+            self.assertIn("Qwen", row["entityMatches"])
+            self.assertIn("reasoning", row["topicMatches"])
+            for reviewer, name in (("reviewer-a", "A"), ("reviewer-b", "B")):
+                with (path / f"{sample_path.stem}.{reviewer}.csv").open(encoding="utf-8", newline="") as stream:
+                    rows = list(csv.DictReader(stream))
+                    fields = rows[0].keys()
+                for annotation in rows:
+                    annotation.update({"reviewerId": name, "reviewedAt": "2026-12-08T08:00:00Z", "scopeConfirmed": "yes", "fullTextReviewed": "no", "entityDecision": "supported", "topicDecision": "supported"})
+                    if reviewer == "reviewer-b" and annotation["id"] == row["id"]:
+                        annotation["entityDecision"] = "not_supported"
+                        annotation["entityCorrection"] = "none"
+                        annotation["reviewerNote"] = "Offline test disagreement."
+                with (path / f"{reviewer}.csv").open("w", encoding="utf-8", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+                    writer.writeheader()
+                    writer.writerows(rows)
+            report = summarize_annotations(sample_path, path / "reviewer-a.csv", path / "reviewer-b.csv")
+            self.assertEqual(report["entityAgreement"], {"count": 0, "total": 1, "rate": 0.0})
+            self.assertEqual(report["topicAgreement"]["rate"], 1.0)
+            self.assertEqual(report["status"], "two_independent_human_annotations_complete_adjudication_pending")
+            self.assertNotIn("precision", report)
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                summarize_annotations(sample_path, path / f"{sample_path.stem}.reviewer-a.csv", path / f"{sample_path.stem}.reviewer-b.csv")
+            rows[0]["entityDecision"] = "not_supported"
+            rows[0]["reviewerId"] = "A"
+            with (path / "reviewer-b.csv").open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError, "distinct human reviewer"):
+                summarize_annotations(sample_path, path / "reviewer-a.csv", path / "reviewer-b.csv")
+            rows[0]["sampleId"] = "different-sample"
+            with (path / "reviewer-b.csv").open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError, "sampleId"):
+                summarize_annotations(sample_path, path / "reviewer-a.csv", path / "reviewer-b.csv")
+
+    def test_legacy_review_sample_does_not_claim_phase4_annotation_readiness(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            snapshot = self.snapshot()
+            del snapshot["reviewDocuments"]
+            snapshot_path = path / "legacy.json"
+            snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "retained review text"):
+                create_review_sample(snapshot_path, path / "sample.csv")
 
     def test_registry_extension_does_not_require_rewriting_published_history(self):
         snapshot = self.snapshot()

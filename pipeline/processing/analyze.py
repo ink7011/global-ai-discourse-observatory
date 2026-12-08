@@ -29,14 +29,39 @@ def merge_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
 def match_document(document: dict[str, Any], entities: list[dict[str, Any]], dictionary: dict[str, Any]) -> dict[str, Any]:
     text = document["title"] if document.get("text_scope") == "title_only" else f"{document['title']}\n{document['text']}"
+    fields = {"title": document["title"]} if document.get("text_scope") == "title_only" else {"title": document["title"], "text": document.get("text", "")}
     matched_entities = []
+    entity_matches: dict[str, dict[str, Any]] = {}
     if document.get("owner_entity"):
         matched_entities.append(document["owner_entity"])
+        entity_matches[document["owner_entity"]] = {
+            "matchedAliases": [], "fields": [], "matchBasis": "verified_owner_entity"
+        }
     for entity in entities:
-        excluded = any(contains_alias(text, alias) for alias in entity.get("match_exclusions", []))
-        if not excluded and any(contains_alias(text, alias) for alias in entity.get("match_aliases", [])):
+        spans_by_field = {
+            field: [
+                span for alias in entity.get("match_aliases", [])
+                for span in contains_alias(fields.get(field, ""), alias)
+            ]
+            for field in fields
+        }
+        if [
+            span for field in fields
+            for alias in entity.get("match_exclusions", [])
+            for span in contains_alias(fields.get(field, ""), alias)
+        ]:
+            continue
+        matched_fields = [field for field in fields if spans_by_field[field]]
+        if matched_fields:
             if entity["id"] not in matched_entities:
                 matched_entities.append(entity["id"])
+            entity_matches[entity["id"]] = {
+                "matchedAliases": sorted({
+                    alias for alias in entity.get("match_aliases", [])
+                    if any(contains_alias(fields.get(field, ""), alias) for field in matched_fields)
+                }),
+                "fields": matched_fields, "matchBasis": "alias_in_visible_text"
+            }
     matched_terms, keyword_matches = [], {}
     for term in dictionary["terms"]:
         spans = [span for alias in term["aliases"] for span in contains_alias(text, alias)]
@@ -46,9 +71,14 @@ def match_document(document: dict[str, Any], entities: list[dict[str, Any]], dic
             keyword_matches[term["id"]] = {
                 "mentions": len(spans),
                 "matched_aliases": sorted({alias for alias in term["aliases"] if contains_alias(text, alias)}),
+                "fields": [
+                    field for field in fields
+                    if any(contains_alias(fields[field], alias) for alias in term["aliases"])
+                ],
             }
     return {
         "entity_ids": matched_entities,
+        "entity_matches": entity_matches,
         "keyword_ids": matched_terms,
         "keyword_matches": keyword_matches,
         "match_method": "deterministic_rules_v1",

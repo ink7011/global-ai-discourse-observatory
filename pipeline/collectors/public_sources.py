@@ -9,13 +9,13 @@ from datetime import datetime
 from html.parser import HTMLParser
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, build_opener
 from xml.etree import ElementTree
 
 from pipeline.processing.normalize import clean_text, make_document, parse_datetime
 
-USER_AGENT = "SHUAMONE-Observatory/0.3 (public metadata research; no full-text collection)"
+USER_AGENT = "SHUAMONE-Observatory/0.4 (public metadata research; no full-text collection)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 DEFAULT_OPENER = build_opener()
 
@@ -26,6 +26,33 @@ def allowed_url(url: str, source: dict[str, Any]) -> str:
     if parts.scheme != "https" or parts.hostname not in source.get("allowed_hosts", []):
         raise ValueError("URL is not on this source's verified HTTPS host allowlist")
     return url
+
+
+def verified_item_url(url: str, source: dict[str, Any]) -> str:
+    """Upgrade only an explicitly verified legacy item route, never a general HTTP URL."""
+    parts = urlsplit(url)
+    upgrade = source.get("verified_https_upgrade")
+    if parts.scheme == "http" and upgrade:
+        if (
+            parts.hostname == upgrade["host"]
+            and parts.path.startswith(upgrade["path_prefix"])
+            and not parts.query and not parts.fragment
+        ):
+            return urlunsplit(("https", upgrade["host"], parts.path, "", ""))
+        raise ValueError("Unverified HTTP item URL rejected")
+    return allowed_url(url, source)
+
+
+def excerpt(text: str, limit: int = 600) -> str:
+    """Bound review text; the original document remains available at its source URL."""
+    return text if len(text) <= limit else text[:limit].rstrip() + "…"
+
+
+def public_summary(document: dict[str, Any]) -> str:
+    """Do not expose the title fallback as though it were a supplied summary."""
+    if document.get("text_scope") == "title_only":
+        return ""
+    return excerpt(document.get("text", ""))
 
 
 def fetch_url(url: str, opener=None, *, source: dict[str, Any], max_bytes: int = 2_000_000) -> bytes:
@@ -76,7 +103,7 @@ def parse_rss(payload: bytes, source: dict[str, Any], collected_at: str) -> tupl
             # The schema rejects future observations; record them as invalid metadata.
             skipped_invalid += 1
             continue
-        allowed_url(url, source)
+        url = verified_item_url(url, source)
         if source.get("summary_mode") == "title_only":
             text = ""
         documents.append(make_document(

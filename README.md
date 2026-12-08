@@ -6,9 +6,20 @@
 - Public site: https://global-ai-discourse-observatory.vercel.app
 - License: MIT
 
-## Status: Phase 3 — verified source expansion and matching audit
+## Status: Phase 4 — Chinese media sample and auditable human review
 
 The production product continues to read the immutable **OBSERVED** snapshot; synthetic DEMO fixtures remain isolated in `lib/demo-data.ts` and are used only by isolated tests.
+
+### Phase 4 source audit and review workflow — 2026-12-08
+
+- **GeekPark / 极客公园** is enabled after directly verifying the official-domain `https://mainssl.geekpark.net/rss.rss` XML feed, its exact robots path and a corresponding HTTPS article page. The feed's descriptions frequently contain full articles; the collector therefore uses **title, supplied timestamp and article URL only**. Only the explicitly verified `http://www.geekpark.net/news/...` route is upgraded to HTTPS. Other HTTP or off-domain links fail closed. This is Chinese technology media, not representative Chinese public opinion; Chinese media may discuss global teams.
+- **36Kr**, **Huxiu** and **Jiqizhixin Data Service** remain registered but `not_integrated`, and are never requested. 36Kr's official RSS center declares its feeds, but direct requests return a JavaScript security-check page. Huxiu's one direct read timed out, leaving verification incomplete. Jiqizhixin's official page says free RSS updates do not support AI Agent integration; no application, subscription or credential use was initiated.
+
+The isolated Phase 4 run contains **367 entity-matched documents**, **73 global entity/topic documents**, and **4 China entity/topic documents**, all from the GeekPark title sample. These are review-only figures, not the published historical snapshot. China still lacks 10 matched documents and both media and community evidence, so the comparison remains `insufficient_data`.
+
+`pipeline/review_sample.py` now freezes a snapshot/sample fingerprint, preserves supplied public-summary excerpts, matched aliases and title-vs-summary fields, and emits two independent blank human annotation templates plus an adjudication template. `pipeline/review_report.py` rejects blank or mismatched samples and shared reviewer IDs, then computes entity/topic agreement without treating agreement as ground truth. Current status is **`pending_two_independent_human_reviewers`**; neither AI nor a script is counted as a reviewer. This is visible title/summary review, not full-article precision or recall evaluation.
+
+See `data/review/phase4-quality-2026-12-08.json` for the source evidence, sample interpretation and unresolved limitations.
 
 ### Phase 3 source audit — 2026-12-08
 
@@ -53,7 +64,9 @@ npm run test:ui # Uses local Chrome; start npm run dev on port 3000 first.
 PLAYWRIGHT_BASE_URL="https://global-ai-discourse-observatory.vercel.app" npm run test:ui # Public production smoke test
 npm run build
 python3 -m unittest discover -s tests -p 'test_*.py' # Run from project root
-python3 pipeline/review_sample.py data/review/phase3-2026-12-08.json data/review/phase3-sample-2026-12-08.csv
+python3 pipeline/review_sample.py data/review/phase4-2026-12-08.json data/review/phase4-sample-2026-12-08.csv
+# Two different humans independently fill the generated reviewer-a / reviewer-b CSVs.
+python3 pipeline/review_report.py data/review/phase4-sample-2026-12-08.csv reviewer-a.csv reviewer-b.csv --output data/review/phase4-agreement.json
 python3 pipeline/run.py --days 30 --dry-run # No snapshot writes
 python3 pipeline/storage/publish.py --verify-existing # Read-only history verification
 ```
@@ -105,9 +118,10 @@ Accessible samples are not complete social opinion. Platform user structures, in
 1. Phase 1: product foundation, explicit DEMO fixtures, configuration and interface tests. Completed locally.
 2. Phase 2: limited real Hacker News and official RSS collection, deterministic matching, source status, evidence links and snapshot validation. Completed locally.
 3. Phase 3: verified InfoQ / Hugging Face RSS metadata and DeepSeek official-index parsing; reproducible quality sample and explicit source-composition comparison guard. Same-day output is isolated in `data/review/`; history is not rewritten.
-4. Next: broader representative Chinese media/community coverage, an authorized OAuth Reddit assessment if separately approved, more verified official sources and second-reviewer annotation. Paid X remains unapproved and unrun.
-4. Deployment: public GitHub repository and Vercel production deployment are live. The first manual Actions collection/build run succeeded; a separate publisher permission check tests future snapshot pushes without fabricating a future observation. Recurring scheduler behavior remains subject to subsequent UTC runs.
-5. Later: historical trends, narrative shift and additional AI sectors. Not in V1.
+4. Phase 4: verified GeekPark title-only Chinese media collection, explicit disabled-source audits and two-reviewer annotation workflow. Same-day output remains isolated in `data/review/`; no human agreement is claimed before two real reviewers finish.
+5. Next: broader representative Chinese media/community coverage, an authorized OAuth Reddit assessment if separately approved, completed independent annotation and adjudication. Paid X remains unapproved and unrun.
+6. Deployment: public GitHub repository and Vercel production deployment are live. The first manual Actions collection/build run succeeded; a separate publisher permission check tests future snapshot pushes without fabricating a future observation. Recurring scheduler behavior remains subject to subsequent UTC runs.
+7. Later: historical trends, narrative shift and additional AI sectors. Not in V1.
 
 ## Contributing
 

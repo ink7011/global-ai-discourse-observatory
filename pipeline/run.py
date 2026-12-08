@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from pipeline.collectors.public_sources import collect_source
+from pipeline.collectors.public_sources import collect_source, public_summary
 from pipeline.processing.analyze import aggregate, evidence, match_document
 from pipeline.processing.normalize import deduplicate
 
@@ -47,7 +47,7 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
     comparable = all(regional[region]["comparisonStatus"] == "available" for region in ("cn", "global"))
     latest_articles = sorted(documents, key=lambda item: (item["published_at"], item["id"]), reverse=True)[:60]
     return {
-        "schemaVersion": "1.0", "version": "phase-3-observed",
+        "schemaVersion": "1.0", "version": "phase-4-observed",
         "dataMode": "OBSERVED", "isRealCollection": True,
         "observationDate": window_end.date().isoformat(),
         "lastSuccessfulUpdate": window_end.isoformat().replace("+00:00", "Z"),
@@ -59,7 +59,21 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
         "comparison": {"status": "available" if comparable else "insufficient_data",         "reason": None if comparable else "At least one regional sample contains fewer than 10 matched documents, or lacks both media and community sources. Descriptive topic counts remain available.",},
         "regions": regional, "sources": coverage,
         "documents": [evidence(doc) for doc in latest_articles],
-        "methodology": {"matching": "deterministic_rules_v1", "textScope": "title_and_public_summary_when_available", "deduplication": ["canonical_url", "sha256_title_and_public_summary"], "sentiment": False, "llmUsed": False},
+        "reviewDocuments": [
+            {
+                "id": doc["id"], "title": doc["title"], "url": doc["url"],
+                "sourceId": doc["source_id"], "source": doc["source_name"],
+                "sourceType": doc["source_type"], "publishedAt": doc["published_at"],
+                "region": doc["discourse_region"], "textScope": doc["text_scope"],
+                "publicSummary": public_summary(doc),
+                "entities": doc["entity_ids"], "topics": doc["keyword_ids"],
+                "entityMatches": doc["entity_matches"],
+                "keywordMatches": doc["keyword_matches"],
+                "reviewStatus": doc["review_status"],
+            }
+            for doc in sorted(documents, key=lambda item: item["id"])
+        ],
+        "methodology": {"matching": "deterministic_rules_v1", "textScope": "title_and_public_summary_when_available", "deduplication": ["canonical_url", "sha256_title_and_public_summary"], "sentiment": False, "llmUsed": False, "reviewDocumentsScope": "Collected title and bounded supplied public summary only. Never a full article or a substitute for independent human review."},
     }
 
 

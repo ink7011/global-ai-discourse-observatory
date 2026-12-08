@@ -38,5 +38,5 @@ test("mobile layout has no horizontal overflow and methodology reflects real sta
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
   await page.getByRole("button", { name: "Data", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Methodology and limitations" })).toBeVisible();
-  await expect(page.getByText(/Current status: Phase 3/)).toBeVisible();
+  await expect(page.getByText(/Current status: Phase 4/)).toBeVisible();
 });
