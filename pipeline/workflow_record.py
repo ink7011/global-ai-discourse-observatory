@@ -57,6 +57,61 @@ def workflow_start_from_environment() -> str:
     return parse_iso(payload.get("run_started_at"))
 
 
+def verify_run_for_commit(run_id: str, event: str, destination: Path,
+                          public_index: Path) -> dict[str, Any]:
+    """Verify the persisted record before allowing a workflow data commit."""
+    if not run_id.isdigit() or event not in {"schedule", "workflow_dispatch"}:
+        raise ValueError("A numeric run ID and declared event are required")
+    record_path = destination / f"{run_id}.json"
+    if not record_path.is_file():
+        raise ValueError("Refusing to commit: this run has no persisted execution record")
+    record = json.loads(record_path.read_text(encoding="utf-8"))
+    expected_url = f"https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/{run_id}"
+    expected = {
+        "runId": run_id,
+        "event": event,
+        "runUrl": expected_url,
+        "scheduleEvidence": "natural_schedule_observed" if event == "schedule" else "manual_dispatch_not_schedule_evidence",
+    }
+    for key, value in expected.items():
+        if record.get(key) != value:
+            raise ValueError(f"Persisted workflow record has an inconsistent {key}")
+    if record.get("recordType") != "collection_workflow_execution" or record.get("dataMode") != "OPERATIONS" or record.get("isObservation") is not False:
+        raise ValueError("Workflow execution must not be recorded as an observation")
+    if record.get("outcome") not in {"success", "failure", "cancelled"}:
+        raise ValueError("Unknown persisted workflow outcome")
+    parse_iso(record.get("runStartedAt"))
+    index = json.loads(public_index.read_text(encoding="utf-8"))
+    if index.get("status") != "observed_workflow_records" or not isinstance(index.get("records"), list):
+        raise ValueError("Public workflow index is malformed")
+    if (destination / "manifest.json").read_bytes() != public_index.read_bytes():
+        raise ValueError("Public workflow index differs from its canonical manifest")
+    run_ids = []
+    for item in index["records"]:
+        if not isinstance(item, dict) or not str(item.get("runId", "")).isdigit():
+            raise ValueError("Workflow index contains an invalid run ID")
+        item_event = item.get("event")
+        if item_event not in {"schedule", "workflow_dispatch"}:
+            raise ValueError("Workflow index contains an undeclared event")
+        if item.get("scheduleEvidence") != ("natural_schedule_observed" if item_event == "schedule" else "manual_dispatch_not_schedule_evidence"):
+            raise ValueError("Workflow index schedule evidence conflicts with its event")
+        if item.get("runUrl") != f"https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/{item['runId']}":
+            raise ValueError("Workflow index URL does not match its run ID")
+        if item.get("outcome") not in {"success", "failure", "cancelled"}:
+            raise ValueError("Workflow index contains an invalid outcome")
+        parse_iso(item.get("runStartedAt"))
+        run_ids.append(item["runId"])
+    if run_ids.count(run_id) != 1 or len(run_ids) != len(set(run_ids)):
+        raise ValueError("Workflow index must contain this run exactly once without duplicates")
+    schedule_observed = any(item["event"] == "schedule" for item in index["records"])
+    schedule_succeeded = any(item["event"] == "schedule" and item["outcome"] == "success" for item in index["records"])
+    if index.get("scheduleStatus") != ("natural_schedule_observed" if schedule_observed else "not_yet_observed"):
+        raise ValueError("Natural schedule status is not supported by the records")
+    if index.get("successfulScheduleStatus") != ("natural_schedule_succeeded" if schedule_succeeded else "not_yet_observed"):
+        raise ValueError("Successful schedule status is not supported by the records")
+    return record
+
+
 def write_atomic(path: Path, content: str) -> None:
     temporary = path.parent / f".{path.name}.tmp"
     temporary.write_text(content, encoding="utf-8")
@@ -134,12 +189,22 @@ def record_run(*, run_id: str, event: str, run_started_at: str, run_url: str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-commit", action="store_true")
     for name in ("run-id", "event", "run-started-at", "run-url", "observation-date",
                  "outcome", "publication-status", "collection-status", "frontend-status", "commit-sha"):
-        parser.add_argument(f"--{name}", required=True)
+        parser.add_argument(f"--{name}", required=name in {"run-id", "event"})
     parser.add_argument("--destination", type=Path, default=ROOT / "data" / "runs")
     parser.add_argument("--public-index", type=Path, default=ROOT / "public" / "data" / "runs.json")
     args = parser.parse_args()
+    if args.verify_commit:
+        record = verify_run_for_commit(args.run_id, args.event, args.destination, args.public_index)
+        print(json.dumps({"verifiedRun": record["runId"], "event": record["event"], "outcome": record["outcome"]}))
+        return
+    required = ("run_started_at", "run_url", "observation_date", "outcome",
+                "publication_status", "collection_status", "frontend_status", "commit_sha")
+    missing = [name for name in required if getattr(args, name) is None]
+    if missing:
+        parser.error(f"Recording requires: {', '.join(missing)}")
     record = record_run(
         run_id=args.run_id, event=args.event, run_started_at=args.run_started_at,
         run_url=args.run_url, observation_date=args.observation_date, outcome=args.outcome,

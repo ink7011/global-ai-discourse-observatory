@@ -52,7 +52,6 @@ jobs:
         if: steps.collection.outputs.status == 'candidate_ready'
         run: python pipeline/storage/publish.py "data/candidates/$(date -u +%F).json"
       - name: Record auditable workflow outcome
-        id: record
         if: always()
         env:
           RUN_ID: ${{ github.run_id }}
@@ -67,7 +66,6 @@ jobs:
           FRONTEND_STATUS: ${{ steps.frontend.outcome }}
           WORKFLOW_OUTCOME: ${{ job.status }}
           PUBLISH_STATUS: ${{ steps.publish.outcome }}
-          RECORD_STATUS: ${{ steps.record.outcome }}
           INPUT_COMMIT: ${{ github.sha }}
         run: |
           OUTCOME="$WORKFLOW_OUTCOME"
@@ -84,19 +82,19 @@ jobs:
             --commit-sha "$INPUT_COMMIT"
       - name: Commit only validated new snapshots
         if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_EVENT: ${{ github.event_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python pipeline/workflow_record.py --verify-commit --run-id "$RUN_ID" --event "$RUN_EVENT"
           git add data/snapshots public/data
           if [ -d data/runs ]; then git add data/runs; fi
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "No validated snapshot changes"
           else
-            if [ "$RECORD_STATUS" != "success" ]; then
-              echo "Refusing to commit snapshot changes without a successfully recorded workflow outcome"
-              exit 1
-            fi
             git commit -m "data: observed snapshot and workflow record $(date -u +%F)"
             git push
           fi
