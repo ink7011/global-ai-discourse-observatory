@@ -6,9 +6,31 @@
 - Public site: https://global-ai-discourse-observatory.vercel.app
 - License: MIT
 
-## Status: Phase 2 — limited real public collection
+## Status: Phase 3 — verified source expansion and matching audit
 
-This repository contains a working Next.js product interface, Python public-source collectors, deterministic matching and an immutable snapshot publication boundary. The product now reads an **OBSERVED** snapshot; the synthetic DEMO fixtures are isolated in `lib/demo-data.ts` and used only by isolated tests.
+The production product continues to read the immutable **OBSERVED** snapshot; synthetic DEMO fixtures remain isolated in `lib/demo-data.ts` and are used only by isolated tests.
+
+### Phase 3 source audit — 2026-12-08
+
+Six public endpoints are enabled, including the three existing sources and:
+
+- **InfoQ 中文 `feed.xml`**: official-domain RSS identity and robots path directly checked. `/feed/` is disallowed, not the separately verified `/feed.xml`; robots is checked on every collection. Only title, same-domain URL and supplied publication timestamp are used. Its link-only description is not treated as a summary.
+- **Hugging Face Blog**: the official blog HTML declares the RSS alternate link; robots allows it. It is classified as **community / platform-curated ecosystem**, not independent media. Titles, dates and same-domain links only; no full article redistribution.
+- **DeepSeek Research & News**: one request to the official English index, whose robots allows the path. The source-specific parser reads only dated news cards and their supplied summaries. It rejects external article links and never follows article full text. Day-level dates are not precise release times.
+
+Reddit and QbitAI remain explicitly `not_integrated`. Reddit's official Data API guidance requires registered OAuth and deletion-aware handling; no anonymous API/RSS workaround is attempted. No paid X or Reddit credentials were used.
+
+An isolated real review run at `2026-12-08T07:00:48Z` obtained five successful endpoints. It retained 11 valid InfoQ titles and skipped **9 invalid future timestamps** (`invalidMetadataCount: 9`), without rewriting the source's ambiguous clock. DeepSeek and Qwen had no indexed items in the 30-day window. The resulting 358 matched entity documents, 71 global topic documents and 0 China topic documents are **review-only**, not a replacement for the published history.
+
+### Matching quality and publication boundary
+
+`pipeline/review_sample.py` creates a deterministic, de-duplicated coverage-first CSV sample. `data/review/phase3-quality-2026-12-08.json` documents observed failures: the `llama.cpp` → Meta AI false positive is corrected with a narrow exclusion; title–summary conflicts remain an explicit limitation. The 27-item sample is **not** a basis for population accuracy, recall or full-article classification claims.
+
+A cross-region comparison now requires both at least 10 documents and both media and community evidence in each regional sample. This necessary guard does not make samples statistically representative. A registry extension no longer invalidates old history merely because it lacks newly added sources; the read-only verifier still requires historical sources to remain registered with unchanged classification.
+
+The formally published snapshot remains `data/snapshots/2026-12-08.json`: 360 entity-matched documents, global topic documents 72, China topic documents 0, `insufficient_data`. `public/data/latest.json` and its SHA-256 manifest are unchanged. Only the next new UTC date may publish a new snapshot after independent validation.
+
+## Phase 2 initial observed record
 
 **Initial observed run, 2026-12-08, rolling 30-day UTC window:** Hacker News Search API, OpenAI News RSS and Qwen Blog RSS responded successfully. The published snapshot contains 360 entity-matched documents; after topic matching, the global source region has 72 documents and the China source region has 0. No cross-market empirical conclusion is generated. QbitAI's feed is not integrated after direct access returned HTTP 403; no bypass was attempted. Its public robots.txt disallows `/wp-admin/`, not `/feed`.
 
@@ -30,7 +52,8 @@ npm test
 npm run test:ui # Uses local Chrome; start npm run dev on port 3000 first.
 PLAYWRIGHT_BASE_URL="https://global-ai-discourse-observatory.vercel.app" npm run test:ui # Public production smoke test
 npm run build
-python3 -m unittest discover -s tests -p 'test_*.py'
+python3 -m unittest discover -s tests -p 'test_*.py' # Run from project root
+python3 pipeline/review_sample.py data/review/phase3-2026-12-08.json data/review/phase3-sample-2026-12-08.csv
 python3 pipeline/run.py --days 30 --dry-run # No snapshot writes
 python3 pipeline/storage/publish.py --verify-existing # Read-only history verification
 ```
@@ -49,7 +72,7 @@ python3 pipeline/storage/publish.py --verify-existing # Read-only history verifi
 
 V1 observes the 10 China foundation model teams selected by the product owner and 13 named global teams. This is a deliberate scope decision, not a missing-data discrepancy.
 
-Official domains are added only for the verified OpenAI and Qwen feeds. Other domains and accounts remain pending verification. NVIDIA hardware-only and Amazon cloud-only coverage are excluded from entity matching; Xiaomi / MiMo requires contextual disambiguation.
+Official domains are added only for the verified OpenAI, Qwen and DeepSeek public sources. Other domains and accounts remain pending verification. NVIDIA hardware-only and Amazon cloud-only coverage are excluded from entity matching; Xiaomi / MiMo requires contextual disambiguation. The software name `llama.cpp` does not by itself constitute a Meta AI entity mention.
 
 ## X data strategy
 
@@ -81,7 +104,8 @@ Accessible samples are not complete social opinion. Platform user structures, in
 
 1. Phase 1: product foundation, explicit DEMO fixtures, configuration and interface tests. Completed locally.
 2. Phase 2: limited real Hacker News and official RSS collection, deterministic matching, source status, evidence links and snapshot validation. Completed locally.
-3. Next: independently reviewed Chinese public media access and more verified official sources; authorized Hugging Face / GitHub / Reddit assessment. Paid X benchmark remains unapproved and unrun.
+3. Phase 3: verified InfoQ / Hugging Face RSS metadata and DeepSeek official-index parsing; reproducible quality sample and explicit source-composition comparison guard. Same-day output is isolated in `data/review/`; history is not rewritten.
+4. Next: broader representative Chinese media/community coverage, an authorized OAuth Reddit assessment if separately approved, more verified official sources and second-reviewer annotation. Paid X remains unapproved and unrun.
 4. Deployment: public GitHub repository and Vercel production deployment are live. The first manual Actions collection/build run succeeded; a separate publisher permission check tests future snapshot pushes without fabricating a future observation. Recurring scheduler behavior remains subject to subsequent UTC runs.
 5. Later: historical trends, narrative shift and additional AI sectors. Not in V1.
 

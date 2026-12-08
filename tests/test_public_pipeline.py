@@ -5,14 +5,15 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pipeline.collectors.public_sources import parse_hacker_news, parse_rss
+from pipeline.collectors.public_sources import collect_source, parse_deepseek_news, parse_hacker_news, parse_rss
 from pipeline.processing.analyze import aggregate, contains_alias, match_document
 from pipeline.processing.normalize import deduplicate, make_document
+from pipeline.review_sample import sample_documents
 from pipeline.run import build_snapshot
 from pipeline.storage.publish import assert_published_snapshot_current, publish_snapshot, validate_snapshot
 
 COLLECTED_AT = "2026-12-08T00:00:00Z"
-SOURCE = {"id": "qwen_blog_rss", "name": "Qwen Blog", "source_type": "official", "discourse_region": "cn", "owner_entity": "alibaba_qwen", "expected_channel_host": "qwenlm.github.io"}
+SOURCE = {"id": "qwen_blog_rss", "name": "Qwen Blog", "source_type": "official", "discourse_region": "cn", "owner_entity": "alibaba_qwen", "expected_channel_host": "qwenlm.github.io", "allowed_hosts": ["qwenlm.github.io"]}
 HN_SOURCE = {"id": "hn_algolia", "name": "Hacker News", "source_type": "community", "discourse_region": "global"}
 DICTIONARY = {"terms": [{"id": "open-source", "canonical": "Open Source", "chinese": "开源", "aliases": ["open source", "开源"]}, {"id": "reasoning", "canonical": "Reasoning", "aliases": ["reasoning"]}, {"id": "inference", "canonical": "Inference", "aliases": ["inference"]}]}
 ENTITIES = [{"id": "alibaba_qwen", "name": "Alibaba / Qwen", "region": "cn", "match_aliases": ["Qwen"], "model_aliases": ["Qwen"]}, {"id": "bytedance_seed", "name": "ByteDance / Seed", "region": "cn", "match_aliases": ["ByteDance Seed"], "model_aliases": ["Seed"]}]
@@ -21,7 +22,7 @@ ENTITIES = [{"id": "alibaba_qwen", "name": "Alibaba / Qwen", "region": "cn", "ma
 class PublicSourceTest(unittest.TestCase):
     def test_verified_rss_creates_traceable_metadata_only(self):
         payload = b"""<rss><channel><title>Qwen</title><link>https://qwenlm.github.io/blog/</link><item><title>Qwen open source model</title><link>https://qwenlm.github.io/blog/example/?utm_source=test</link><guid>post-1</guid><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate><description>A reasoning model.</description></item></channel></rss>"""
-        documents = parse_rss(payload, SOURCE, COLLECTED_AT)
+        documents, invalid_count = parse_rss(payload, SOURCE, COLLECTED_AT)
         self.assertEqual(len(documents), 1)
         self.assertEqual(documents[0]["url"], "https://qwenlm.github.io/blog/example")
         self.assertEqual(documents[0]["owner_entity"], "alibaba_qwen")
@@ -43,10 +44,54 @@ class PublicSourceTest(unittest.TestCase):
 
     def test_empty_rss_summary_is_title_only_not_duplicated_text(self):
         payload = b"""<rss><channel><link>https://qwenlm.github.io/blog/</link><item><title>Qwen reasoning</title><link>https://qwenlm.github.io/blog/reasoning</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
-        document = parse_rss(payload, SOURCE, COLLECTED_AT)[0]
+        document = parse_rss(payload, SOURCE, COLLECTED_AT)[0][0]
         self.assertEqual(document["text_scope"], "title_only")
         matched = match_document(document, ENTITIES, DICTIONARY)
         self.assertEqual(matched["keyword_matches"]["reasoning"]["mentions"], 1)
+
+    def test_official_news_index_is_limited_to_dated_same_domain_metadata(self):
+        source = {"id": "deepseek_news_index", "name": "DeepSeek Research & News", "source_type": "official", "discourse_region": "cn", "owner_entity": "deepseek", "url": "https://www.deepseek.com/en/news", "allowed_hosts": ["www.deepseek.com"]}
+        payload = b"""<main><a class="ds-news-hero-card" href="/en/news/reasoning-model/"><p><span class="text-ds-description">December 7, 2026</span></p><h2>DeepSeek reasoning model</h2><p class="ds-text-body-sm">A public announcement summary.</p></a><a class="ds-research-item" href="https://arxiv.org/abs/123"><span>December 7, 2026</span><span>Not a news item</span></a></main>"""
+        documents = parse_deepseek_news(payload, source, COLLECTED_AT)
+        self.assertEqual(len(documents), 1)
+        self.assertEqual(documents[0]["published_at"], "2026-12-07T00:00:00Z")
+        self.assertEqual(documents[0]["owner_entity"], "deepseek")
+        self.assertNotIn("full_text", documents[0])
+        with self.assertRaises(ValueError):
+            parse_deepseek_news(payload.replace(b'href="/en/news/reasoning-model/"', b'href="https://example.com/news"'), source, COLLECTED_AT)
+
+    def test_link_only_rss_description_is_not_a_content_summary(self):
+        payload = b"""<rss><channel><link>https://www.infoq.cn</link><item><title>InfoQ headline</title><link>https://www.infoq.cn/article/example</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate><description>&lt;a href='https://www.infoq.cn/article/example'&gt;view original&lt;/a&gt;</description></item></channel></rss>"""
+        source = {"id": "infoq_cn_feed", "name": "InfoQ", "source_type": "media", "discourse_region": "cn", "expected_channel_host": "www.infoq.cn", "allowed_hosts": ["www.infoq.cn"], "summary_mode": "title_only"}
+        document = parse_rss(payload, source, COLLECTED_AT)[0][0]
+        self.assertEqual(document["text_scope"], "title_only")
+        future_payload = payload.replace(b"Mon, 07 Dec 2026 10:00:00 GMT", b"Tue, 08 Dec 2026 10:00:00 GMT")
+        self.assertEqual(parse_rss(future_payload, source, COLLECTED_AT), ([], 1))
+        with self.assertRaises(ValueError):
+            parse_rss(payload.replace(b"https://www.infoq.cn/article/example</link>", b"https://example.com/article</link>"), source, COLLECTED_AT)
+
+    def test_disabled_source_is_never_requested(self):
+        source = {"id": "reddit_data_api", "name": "Reddit", "source_type": "community", "enabled": False, "url": "https://oauth.reddit.com", "allowed_hosts": ["oauth.reddit.com"], "policy_url": "https://oauth.reddit.com/robots.txt", "notes": "OAuth required"}
+        result = collect_source(source, window_start="2026-12-01T00:00:00Z", window_end=COLLECTED_AT, collected_at=COLLECTED_AT, entities=[], opener=lambda *args, **kwargs: self.fail("Disabled source sent a request"))
+        self.assertEqual(result["status"], "not_integrated")
+        self.assertEqual(result["request_count"], 0)
+
+    def test_robots_specific_path_rule_does_not_disable_verified_feed_xml(self):
+        class Response:
+            headers = {}
+            def __init__(self, url, body): self.url, self.body = url, body
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def geturl(self): return self.url
+            def read(self, limit): return self.body[:limit]
+        source = {"id": "infoq_cn_feed", "name": "InfoQ", "kind": "rss", "source_type": "media", "discourse_region": "cn", "enabled": True, "url": "https://www.infoq.cn/feed.xml", "allowed_hosts": ["www.infoq.cn"], "policy_url": "https://www.infoq.cn/robots.txt", "expected_channel_host": "www.infoq.cn", "check_robots": True, "summary_mode": "title_only"}
+        feed = b"<rss><channel><link>https://www.infoq.cn</link><item><title>Qwen model</title><link>https://www.infoq.cn/article/example</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"
+        def opener(request, timeout):
+            return opener.calls[request.full_url]
+        opener.calls = {source["policy_url"]: Response(source["policy_url"], b"User-agent: *\nDisallow: /feed/\n"), source["url"]: Response(source["url"], feed)}
+        result = collect_source(source, window_start="2026-12-01T00:00:00Z", window_end=COLLECTED_AT, collected_at=COLLECTED_AT, entities=[], opener=opener)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["raw_document_count"], 1)
 
 
 class ProcessingTest(unittest.TestCase):
@@ -65,6 +110,13 @@ class ProcessingTest(unittest.TestCase):
         self.assertEqual(matched["keyword_matches"]["open-source"]["mentions"], 2)
         self.assertEqual(matched["entity_ids"], ["alibaba_qwen"])
 
+        document = self.document(title="Introducing llama.cpp benchmark dashboard", text="")
+        self.assertNotIn("meta_ai", match_document(document, [{**self.meta, "match_exclusions": ["llama.cpp"]}], DICTIONARY)["entity_ids"])
+
+    @property
+    def meta(self):
+        return {"id": "meta_ai", "name": "Meta AI", "region": "global", "match_aliases": ["Meta AI", "Llama"], "model_aliases": ["Llama"]}
+
     def test_document_and_mention_count_are_distinct(self):
         matched = match_document(self.document(text="Reasoning and reasoning"), ENTITIES, DICTIONARY)
         result = aggregate([{**self.document(text="Reasoning and reasoning"), **matched}], ENTITIES, DICTIONARY)
@@ -81,7 +133,7 @@ class SnapshotTest(unittest.TestCase):
         matched_document = {**document, **matched}
         source = {**SOURCE, "enabled": True}
         configured_sources = json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text())
-        sources = [{**candidate, "source_type": "media", "discourse_region": "cn", "enabled": False} if candidate["id"] == source["id"] else candidate for candidate in configured_sources]
+        sources = [{**candidate} for candidate in configured_sources]
         results = [{"source_id": candidate["id"], "status": "ok" if candidate["id"] == source["id"] else "not_integrated", "collected_at": COLLECTED_AT} for candidate in sources]
         return build_snapshot(documents=[matched_document], sources=sources, entities=ENTITIES, dictionary=DICTIONARY, window_start=datetime(2026, 12, 7, tzinfo=timezone.utc), window_end=datetime(2026, 12, 8, tzinfo=timezone.utc), source_results=results)
 
@@ -120,6 +172,32 @@ class SnapshotTest(unittest.TestCase):
         snapshot["regions"]["cn"]["keywords"][0]["documentCount"] = 2
         with self.assertRaises(ValueError):
             validate_snapshot(snapshot, json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text()))
+
+    def test_official_only_samples_cannot_enable_cross_regional_comparison(self):
+        documents = []
+        for index in range(12):
+            document = ProcessingTest().document(external_id=f"official-{index}", url=f"https://qwenlm.github.io/blog/{index}")
+            documents.append({**document, **match_document(document, ENTITIES, DICTIONARY)})
+        sources = [{"id": "qwen_blog_rss", "name": "Qwen Blog", "source_type": "official", "discourse_region": "cn", "enabled": True}, {"id": "hn_algolia", "name": "Hacker News", "source_type": "community", "discourse_region": "global", "enabled": True}, {"id": "openai_news_rss", "name": "OpenAI News", "source_type": "official", "discourse_region": "global", "enabled": True}]
+        results = [{"source_id": source["id"], "status": "ok", "collected_at": COLLECTED_AT} for source in sources]
+        snapshot = build_snapshot(documents=documents, sources=sources, entities=ENTITIES, dictionary=DICTIONARY, window_start=datetime(2026, 12, 7, tzinfo=timezone.utc), window_end=datetime(2026, 12, 8, tzinfo=timezone.utc), source_results=results)
+        self.assertEqual(snapshot["comparison"]["status"], "insufficient_data")
+        self.assertIn("media and community", snapshot["comparison"]["reason"])
+
+    def test_review_sample_is_deterministic_and_deduplicated(self):
+        snapshot = self.snapshot()
+        sample = sample_documents(snapshot)
+        self.assertEqual(len(sample), 1)
+        self.assertEqual(sample, sample_documents(snapshot))
+        self.assertEqual(sample[0]["topics"], ["open-source", "reasoning"])
+
+    def test_registry_extension_does_not_require_rewriting_published_history(self):
+        snapshot = self.snapshot()
+        current = json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text())
+        extended = current + [{"id": "future_verified_feed", "name": "Future", "source_type": "media", "discourse_region": "cn"}]
+        validate_snapshot(snapshot, extended, require_current_registry=False)
+        with self.assertRaises(ValueError):
+            validate_snapshot(snapshot, extended)
 
 
 if __name__ == "__main__":

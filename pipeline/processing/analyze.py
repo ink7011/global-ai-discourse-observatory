@@ -33,7 +33,8 @@ def match_document(document: dict[str, Any], entities: list[dict[str, Any]], dic
     if document.get("owner_entity"):
         matched_entities.append(document["owner_entity"])
     for entity in entities:
-        if any(contains_alias(text, alias) for alias in entity.get("match_aliases", [])):
+        excluded = any(contains_alias(text, alias) for alias in entity.get("match_exclusions", []))
+        if not excluded and any(contains_alias(text, alias) for alias in entity.get("match_aliases", [])):
             if entity["id"] not in matched_entities:
                 matched_entities.append(entity["id"])
     matched_terms, keyword_matches = [], {}
@@ -89,5 +90,6 @@ def aggregate(documents: list[dict[str, Any]], entities: list[dict[str, Any]], d
                 "demo": False, "matchingScope": "title_and_public_summary_when_available",
             })
         keywords.sort(key=lambda item: (-item["documentCount"], item["id"]))
-        result[region] = {"region": region, "documents": len(subset), "minimumSample": 1, "comparisonMinimumSample": 10, "keywords": keywords}
+        comparison_ready = len(subset) >= 10 and {doc["source_type"] for doc in subset}.issuperset({"media", "community"})
+        result[region] = {"region": region, "documents": len(subset), "minimumSample": 1, "comparisonMinimumSample": 10, "comparisonStatus": "available" if comparison_ready else "insufficient_data", "keywords": keywords}
     return result

@@ -1,0 +1,47 @@
+{
+  "audit": "phase3_title_public_summary_review",
+  "reviewDate": "2026-12-08",
+  "snapshot": "data/review/phase3-2026-12-08.json",
+  "sample": "data/review/phase3-sample-2026-12-08.csv",
+  "sampleSize": 27,
+  "reviewStatus": "targeted_issue_review_not_complete_precision_annotation",
+  "method": "Deterministic coverage-first sample: up to five evidence documents per represented source and three per represented term, de-duplicated by document id. Titles and stored public summaries only; no claim of article-level or population-level accuracy.",
+  "findings": [
+    {
+      "type": "false_positive_entity_rule_corrected",
+      "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "issue": "The Llama substring in the software project llama.cpp was assigned to Meta AI.",
+      "resolution": "Exclude the explicitly documented llama.cpp / llama-cpp software phrase for Meta AI entity matching. A separate Llama model mention elsewhere is not recoverable from a title-only item."
+    },
+    {
+      "type": "title_summary_conflict_unresolved",
+      "title": "Rant: Gemini 4 does not make any sense",
+      "url": "https://news.ycombinator.com/item?id=50560575",
+      "issue": "A negative Gemini title can coexist with a public story summary that mainly promotes another team's product. Both may receive entity/topic labels.",
+      "resolution": "No narrative, sentiment or actor-role inference is allowed from keyword counts. Keep as a documented limitation; full-text/role classification is out of scope."
+    },
+    {
+      "type": "title_summary_scope_unresolved",
+      "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
+      "url": "https://news.ycombinator.com/item?id=50797001",
+      "issue": "The title describes a tool, while the supplied summary may list several models and terms. Keyword labels describe the supplied text, not the tool's principal topic.",
+      "resolution": "Retain explicit title-and-public-summary scope and expose original links; do not infer a primary narrative or audience attitude."
+    },
+    {
+      "type": "no_new_topic_evidence",
+      "source": "huggingface_blog_rss",
+      "issue": "The sole in-window entity/title match was the corrected llama.cpp false positive. The Qwen title contains no configured topic phrase.",
+      "resolution": "The source contributes an entity-matched ledger item but zero topic evidence in this isolated run."
+    },
+    {
+      "type": "no_matched_cn_topic_sample",
+      "sources": ["infoq_cn_feed", "deepseek_news_index", "qwen_blog_rss"],
+      "issue": "No documents matched both the selected entity and topic rules in the current window. DeepSeek's latest indexed news predates the 30-day window; InfoQ's usable recent titles contain no selected-team alias.",
+      "resolution": "Retain insufficient_data and a China-region blank; do not interpret missing matches as zero public discussion."
+    }
+  ],
+  "notMeasured": ["full-article precision", "entity recall", "topic recall", "population-level accuracy", "sentiment", "representative public opinion"],
+  "historyRewritten": false,
+  "candidatePublished": false
+}

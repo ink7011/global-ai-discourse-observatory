@@ -42,11 +42,12 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
             "lastSuccessfulCollection": collected_at_for(source_results, source["id"]) if result["status"] == "ok" else None,
             "url": source.get("policy_url"), "notes": source.get("notes", ""),
             "error": result.get("error"),
+            "metadataWarning": result.get("metadataWarning"),
         })
-    comparable = all(regional[region]["documents"] >= regional[region]["comparisonMinimumSample"] for region in ("cn", "global"))
+    comparable = all(regional[region]["comparisonStatus"] == "available" for region in ("cn", "global"))
     latest_articles = sorted(documents, key=lambda item: (item["published_at"], item["id"]), reverse=True)[:60]
     return {
-        "schemaVersion": "1.0", "version": "phase-2-observed",
+        "schemaVersion": "1.0", "version": "phase-3-observed",
         "dataMode": "OBSERVED", "isRealCollection": True,
         "observationDate": window_end.date().isoformat(),
         "lastSuccessfulUpdate": window_end.isoformat().replace("+00:00", "Z"),
@@ -55,7 +56,7 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
         "verifiedDocuments": len(documents),
         "window": {"start": window_start.isoformat().replace("+00:00", "Z"), "end": window_end.isoformat().replace("+00:00", "Z"), "timezone": "UTC", "days": (window_end - window_start).days},
         "scope": {"cnTeams": 10, "globalTeams": 13, "regions": "Source discourse community: CN sources vs global sources. A global discussion of a Chinese team remains global discourse."},
-        "comparison": {"status": "available" if comparable else "insufficient_data", "reason": None if comparable else "At least one regional sample contains fewer than 10 matched documents. Descriptive topic counts remain available."},
+        "comparison": {"status": "available" if comparable else "insufficient_data",         "reason": None if comparable else "At least one regional sample contains fewer than 10 matched documents, or lacks both media and community sources. Descriptive topic counts remain available.",},
         "regions": regional, "sources": coverage,
         "documents": [evidence(doc) for doc in latest_articles],
         "methodology": {"matching": "deterministic_rules_v1", "textScope": "title_and_public_summary_when_available", "deduplication": ["canonical_url", "sha256_title_and_public_summary"], "sentiment": False, "llmUsed": False},
@@ -101,8 +102,8 @@ def main() -> None:
     snapshot["collection"] = {"rawDocuments": len(raw_documents), "uniqueDocuments": len(unique), "matchedDocuments": len(documents), **duplicate_counts, "sourceResults": [{key: value for key, value in result.items() if key != "documents"} for result in results]}
     output = args.output or ROOT / "data" / "candidates" / f"{snapshot['observationDate']}.json"
     if not args.dry_run:
-        if (ROOT / "data" / "snapshots" / f"{snapshot['observationDate']}.json").exists():
-            raise FileExistsError("Today's immutable snapshot exists; a later run must not rewrite history")
+        if output.parent == ROOT / "data" / "candidates" and (ROOT / "data" / "snapshots" / f"{snapshot['observationDate']}.json").exists():
+            raise FileExistsError("Today's immutable snapshot exists; use an explicit review output outside the default candidate path")
         if output.exists() and not args.replace_candidate:
             raise FileExistsError(f"Candidate already exists: {output}; inspect or use --replace-candidate for an unpublished retry")
         output.parent.mkdir(parents=True, exist_ok=True)

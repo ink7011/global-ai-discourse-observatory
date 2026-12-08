@@ -15,7 +15,7 @@ test("observed snapshot, regional states and linked keyword evidence work", asyn
   await expect(page.getByText("Traceable source documents")).toBeVisible();
   const evidence = page.getByRole("dialog").locator('a[href^="https://"]').first();
   await expect(evidence).toBeVisible();
-  await expect(evidence).toHaveAttribute("href", /^https:\/\/(news\.ycombinator\.com|openai\.com)\//);
+  await expect(evidence).toHaveAttribute("href", /^https:\/\/(news\.ycombinator\.com|openai\.com|huggingface\.co)\//);
   await page.getByRole("button", { name: "Close keyword detail" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByText("Not enough comparable evidence.")).toBeVisible();
@@ -38,5 +38,5 @@ test("mobile layout has no horizontal overflow and methodology reflects real sta
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
   await page.getByRole("button", { name: "Data", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Methodology and limitations" })).toBeVisible();
-  await expect(page.getByText(/Current status: Phase 2/)).toBeVisible();
+  await expect(page.getByText(/Current status: Phase 3/)).toBeVisible();
 });

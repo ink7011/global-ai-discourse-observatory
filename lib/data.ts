@@ -10,5 +10,13 @@ export function getObservatoryData(): ObservatoryData {
   if (snapshot.dataMode !== "OBSERVED" || !snapshot.isRealCollection || !snapshot.regions) {
     throw new Error("No validated observed snapshot is available. Refusing to substitute DEMO data.");
   }
-  return { metadata: snapshot, regions: snapshot.regions, documents: snapshot.documents };
+  return {
+    metadata: snapshot,
+    documents: snapshot.documents,
+    regions: Object.fromEntries(Object.entries(snapshot.regions).map(([id, region]) => [id, {
+      ...region,
+      // Older published history predates this composition guard and remains unchanged.
+      comparisonStatus: region.comparisonStatus ?? "insufficient_data",
+    }])) as ObservatoryData["regions"],
+  };
 }

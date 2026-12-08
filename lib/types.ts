@@ -41,6 +41,7 @@ export type SourceStatus = {
   url?: string;
   notes: string;
   error?: string;
+  metadataWarning?: string;
 };
 
 export type Snapshot = {
@@ -70,6 +71,7 @@ export type RegionalData = {
   documents: number;
   minimumSample: number;
   comparisonMinimumSample: number;
+  comparisonStatus: "available" | "insufficient_data";
   keywords: Keyword[];
 };
 

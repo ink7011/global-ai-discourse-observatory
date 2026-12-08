@@ -19,7 +19,7 @@ export function filterKeywords(region: RegionalData, source: SourceType | "all")
 }
 
 export function attentionGap(cn: RegionalData, global: RegionalData, keywordId: string) {
-  if (cn.documents < cn.comparisonMinimumSample || global.documents < global.comparisonMinimumSample) return null;
+  if (cn.comparisonStatus !== "available" || global.comparisonStatus !== "available") return null;
   const cnKeyword = cn.keywords.find((keyword) => keyword.id === keywordId);
   const globalKeyword = global.keywords.find((keyword) => keyword.id === keywordId);
   if (!cnKeyword || !globalKeyword) return null;

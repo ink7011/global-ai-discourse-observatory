@@ -11,7 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def validate_snapshot(snapshot: dict[str, Any], sources: list[dict[str, Any]]) -> None:
+def validate_snapshot(snapshot: dict[str, Any], sources: list[dict[str, Any]], *, require_current_registry: bool = True) -> None:
     if snapshot.get("dataMode") != "OBSERVED" or snapshot.get("isRealCollection") is not True:
         raise ValueError("Only an explicitly observed, real collection may be published")
     if not snapshot.get("activeSources") or not snapshot.get("documents"):
@@ -29,10 +29,16 @@ def validate_snapshot(snapshot: dict[str, Any], sources: list[dict[str, Any]]) -
             for item in keyword["evidence"]:
                 if not item.get("url", "").startswith("https://") or not item.get("publishedAt"):
                     raise ValueError("Evidence must have an HTTPS URL and publication timestamp")
+    for source in snapshot.get("sources", []):
+        configured = next((item for item in sources if item["id"] == source["id"]), None)
+        if configured and (source["sourceType"] != configured["source_type"] or source["region"] != configured["discourse_region"]):
+            raise ValueError("Source classification cannot change inside an immutable historical snapshot")
     source_ids = {source["id"] for source in snapshot.get("sources", [])}
     configured_ids = {source["id"] for source in sources}
-    if source_ids != configured_ids:
+    if require_current_registry and source_ids != configured_ids:
         raise ValueError("Source coverage must account for every configured source")
+    if not source_ids.issubset(configured_ids):
+        raise ValueError("Historical sources must remain in the source registry")
     for document in snapshot["documents"]:
         if document.get("demo") is not False or not document.get("url", "").startswith("https://"):
             raise ValueError("Unverified or illustrative evidence cannot enter an observed snapshot")
@@ -62,7 +68,7 @@ def assert_published_snapshot_current(destination: Path, latest_path: Path) -> P
     if latest_path.read_text(encoding="utf-8") != serialized:
         raise ValueError("Latest JSON differs from the immutable dated snapshot")
     sources = json.loads((ROOT / "data" / "dictionaries" / "sources.json").read_text(encoding="utf-8"))
-    validate_snapshot(snapshot, sources)
+    validate_snapshot(snapshot, sources, require_current_registry=False)
     return dated
 
 

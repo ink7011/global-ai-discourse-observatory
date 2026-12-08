@@ -36,8 +36,10 @@ test("Attention Gap is normalized within each regional sample", () => {
 });
 
 test("insufficient samples cannot produce an attention gap", () => {
-  const small: RegionalData = { ...regionalData.cn, documents: 3 };
+  const small: RegionalData = { ...regionalData.cn, documents: 3, comparisonStatus: "insufficient_data" };
   assert.equal(attentionGap(small, regionalData.global, "reasoning"), null);
+  const officialOnly: RegionalData = { ...regionalData.cn, comparisonStatus: "insufficient_data" };
+  assert.equal(attentionGap(officialOnly, regionalData.global, "open-source"), null);
 });
 
 test("missing cross-market terms return no comparison", () => {

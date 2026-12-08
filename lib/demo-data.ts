@@ -56,6 +56,7 @@ function buildRegion(region: "cn" | "global", seeds: Seed[], documents: number):
     documents,
     minimumSample: 10,
     comparisonMinimumSample: 10,
+    comparisonStatus: "available",
     keywords: seeds.map(([id, canonical, aliases, documentCount, mentionCount, sourceCount, companies, models, values]) => {
       const distribution = Object.fromEntries(sourceTypes.map((type, index) => [type, values[index]])) as Keyword["distribution"];
       const evidence = Array.from({ length: documentCount }, (_, index) => {
