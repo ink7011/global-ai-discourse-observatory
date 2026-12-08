@@ -1,0 +1,30 @@
+name: Verify snapshot publisher permissions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push an isolated non-observation test record
+        run: |
+          BRANCH="ci/publisher-self-test-${{ github.run_id }}"
+          git switch -c "$BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p .github/publisher-self-test
+          python -c 'import json,os; record={"type":"publisher_permission_test","observedData":False,"runId":os.environ["RUN_ID"],"runUrl":os.environ["RUN_URL"]}; open(".github/publisher-self-test/"+os.environ["RUN_ID"]+".json","w").write(json.dumps(record,indent=2)+"\n")'
+          git add .github/publisher-self-test
+          git diff --cached --check
+          git commit -m "test: verify snapshot publisher permissions"
+          git push -u origin "$BRANCH"
+          echo "Temporary branch created: $BRANCH"
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

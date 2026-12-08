@@ -2,6 +2,10 @@
 
 **Mapping the global AI discourse.** A SHUAMONE open-source intelligence initiative.
 
+- Repository: https://github.com/ink7011/global-ai-discourse-observatory
+- Public site: https://global-ai-discourse-observatory.vercel.app
+- License: MIT
+
 ## Status: Phase 2 — limited real public collection
 
 This repository contains a working Next.js product interface, Python public-source collectors, deterministic matching and an immutable snapshot publication boundary. The product now reads an **OBSERVED** snapshot; the synthetic DEMO fixtures are isolated in `lib/demo-data.ts` and used only by isolated tests.
@@ -24,9 +28,11 @@ npm run lint
 npm run typecheck
 npm test
 npm run test:ui # Uses local Chrome; start npm run dev on port 3000 first.
+PLAYWRIGHT_BASE_URL="https://global-ai-discourse-observatory.vercel.app" npm run test:ui # Public production smoke test
 npm run build
 python3 -m unittest discover -s tests -p 'test_*.py'
 python3 pipeline/run.py --days 30 --dry-run # No snapshot writes
+python3 pipeline/storage/publish.py --verify-existing # Read-only history verification
 ```
 
 ## Architecture
@@ -35,7 +41,8 @@ python3 pipeline/run.py --days 30 --dry-run # No snapshot writes
 - Data visualization: dependency-free SVG keyword cloud; size scales with Document Count within the current sample.
 - Pipeline: Python 3.12+ stdlib Collectors → unified document schema → URL/content deduplication → deterministic entity/topic matching → candidate snapshot → independent validation → immutable dated JSON plus atomic latest copy.
 - Source registry: `data/dictionaries/sources.json`; disabled sources are never requested.
-- Automation: `.github/workflows/daily.yml` at `0 0 * * *` UTC (08:00 Asia/Shanghai), subject to GitHub scheduler delay. Online execution remains unverified until the public repository is created and its first workflow run succeeds.
+- Automation: `.github/workflows/daily.yml` at `0 0 * * *` UTC (08:00 Asia/Shanghai), subject to GitHub scheduler delay. The first manual production run succeeded on 2026-12-08; it used the existing-snapshot path and therefore created no new commit. Automatic scheduler timing cannot be claimed from a manual run.
+- Publisher permission check: `.github/workflows/publisher-self-test.yml` is manually dispatched to push a run-linked, non-observation record to a unique temporary `ci/publisher-self-test-*` branch. The test branch is removed after remote verification; it never creates a dated observation or changes production latest.
 - Daily publishing refuses to overwrite an existing dated snapshot, rejects empty/DEMO candidates, and validates keyword-to-evidence counts before updating `public/data/latest.json`. A failed run therefore cannot intentionally publish an empty replacement. If that UTC date is already published, the workflow performs a real read-only collection probe plus independent verification of the manifest, dated snapshot and latest copy; it does not replace history.
 
 ## Entity registry
@@ -75,9 +82,9 @@ Accessible samples are not complete social opinion. Platform user structures, in
 1. Phase 1: product foundation, explicit DEMO fixtures, configuration and interface tests. Completed locally.
 2. Phase 2: limited real Hacker News and official RSS collection, deterministic matching, source status, evidence links and snapshot validation. Completed locally.
 3. Next: independently reviewed Chinese public media access and more verified official sources; authorized Hugging Face / GitHub / Reddit assessment. Paid X benchmark remains unapproved and unrun.
-4. Deployment: create a public GitHub repository, validate CI scheduling and deploy the already built frontend. Not yet configured.
+4. Deployment: public GitHub repository and Vercel production deployment are live. The first manual Actions collection/build run succeeded; a separate publisher permission check tests future snapshot pushes without fabricating a future observation. Recurring scheduler behavior remains subject to subsequent UTC runs.
 5. Later: historical trends, narrative shift and additional AI sectors. Not in V1.
 
 ## Contributing
 
-Contributions should improve verifiability before breadth. Do not add guessed source URLs, bypass access controls, commit secrets, or redistribute content prohibited by platform terms. Tests must accompany entity, schema, collection-window, analysis and snapshot changes. No live contribution workflow is open until a public repository is established.
+Contributions should improve verifiability before breadth. Do not add guessed source URLs, bypass access controls, commit secrets, or redistribute content prohibited by platform terms. Tests must accompany entity, schema, collection-window, analysis and snapshot changes. See `CONTRIBUTING.md` for source and credential requirements.
