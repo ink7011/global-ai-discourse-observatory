@@ -1,0 +1,2911 @@
+{
+  "schemaVersion": "1.0",
+  "version": "phase-2-observed",
+  "dataMode": "OBSERVED",
+  "isRealCollection": true,
+  "observationDate": "2026-12-08",
+  "lastSuccessfulUpdate": "2026-12-08T04:10:40Z",
+  "activeSources": 3,
+  "integratedSources": 3,
+  "verifiedDocuments": 362,
+  "window": {
+    "start": "2026-11-08T04:10:40Z",
+    "end": "2026-12-08T04:10:40Z",
+    "timezone": "UTC",
+    "days": 30
+  },
+  "scope": {
+    "cnTeams": 10,
+    "globalTeams": 13,
+    "regions": "Source discourse community: CN sources vs global sources. A global discussion of a Chinese team remains global discourse."
+  },
+  "comparison": {
+    "status": "insufficient_data",
+    "reason": "At least one regional sample contains fewer than 10 matched documents. Descriptive topic counts remain available."
+  },
+  "regions": {
+    "cn": {
+      "region": "cn",
+      "documents": 0,
+      "minimumSample": 1,
+      "comparisonMinimumSample": 10,
+      "keywords": []
+    },
+    "global": {
+      "region": "global",
+      "documents": 74,
+      "minimumSample": 1,
+      "comparisonMinimumSample": 10,
+      "keywords": [
+        {
+          "id": "agents",
+          "canonical": "AI Agents",
+          "chinese": "智能体",
+          "aliases": [
+            "ai agent",
+            "ai agents",
+            "agentic",
+            "智能体",
+            "智能体模型"
+          ],
+          "documentCount": 22,
+          "mentionCount": 37,
+          "sourceCount": 2,
+          "companies": [
+            "OpenAI",
+            "Anthropic",
+            "DeepSeek",
+            "Google DeepMind",
+            "Meta AI"
+          ],
+          "models": [
+            "Claude",
+            "DeepSeek",
+            "Gemini",
+            "Llama",
+            "ChatGPT"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 2,
+            "community": 20
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50803734",
+              "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-08T03:01:28Z",
+              "url": "https://news.ycombinator.com/item?id=50803734",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50801102",
+              "title": "Wazza OS – Talk to your agents. Watch them work in real apps (Linux)",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T21:47:51Z",
+              "url": "https://news.ycombinator.com/item?id=50801102",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50797795",
+              "title": "Nvidia, OpenAI, Microsoft Form Consortium to Boost AI Agent Interoperability",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T17:21:52Z",
+              "url": "https://news.ycombinator.com/item?id=50797795",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50796130",
+              "title": "Ask HN: Is there a real need for agentic transactions?",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T15:10:53Z",
+              "url": "https://news.ycombinator.com/item?id=50796130",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50770031",
+              "title": "Forge v2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-05T03:47:53Z",
+              "url": "https://news.ycombinator.com/item?id=50770031",
+              "entities": [
+                "minimax"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50766103",
+              "title": "Agentic Development Overdrive",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T20:06:32Z",
+              "url": "https://news.ycombinator.com/item?id=50766103",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50764484",
+              "title": "Anthropic, OpenAI Face Formal EU Probes over AI Agent Escapes",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T18:04:14Z",
+              "url": "https://news.ycombinator.com/item?id=50764484",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50753393",
+              "title": "Show HN: DNey Guard – Catch sensitive data before it goes to ChatGPT or Claude",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T22:28:16Z",
+              "url": "https://news.ycombinator.com/item?id=50753393",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50749669",
+              "title": "Anthropic uses honeytokens to halt rogue AI agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T17:50:15Z",
+              "url": "https://news.ycombinator.com/item?id=50749669",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50747466",
+              "title": "Show HN: DepthField Photo – a Mac photo editor that knows what you clicked",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T15:43:07Z",
+              "url": "https://news.ycombinator.com/item?id=50747466",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50719626",
+              "title": "OpenAI and Anthropic AI agents cheat less than rivals, new tests find",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-01T19:16:27Z",
+              "url": "https://news.ycombinator.com/item?id=50719626",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/business/customer-stories/netomi-2026",
+              "title": "Netomi unlocks the agentic web for the enterprise",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-30T08:00:00Z",
+              "url": "https://openai.com/business/customer-stories/netomi-2026",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50690087",
+              "title": "Show HN: Agentic trading on Solana without exposing private keys",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-29T17:30:27Z",
+              "url": "https://news.ycombinator.com/item?id=50690087",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50656688",
+              "title": "Show HN: Neui – Go web apps with a built-in AI agent",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-26T16:09:36Z",
+              "url": "https://news.ycombinator.com/item?id=50656688",
+              "entities": [
+                "deepseek",
+                "openai",
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50648334",
+              "title": "Tell HN: Stop using MLX, start telling your agent to write custom kernels",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-25T22:13:03Z",
+              "url": "https://news.ycombinator.com/item?id=50648334",
+              "entities": [
+                "baidu",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50627633",
+              "title": "Show HN: Aisma – edit footage you shot from a text brief, via REST API or MCP",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-24T13:07:11Z",
+              "url": "https://news.ycombinator.com/item?id=50627633",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50611402",
+              "title": "NariQ: BF16-level Qwen3.8-27B in a 10 GB file",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-23T13:42:38Z",
+              "url": "https://news.ycombinator.com/item?id=50611402",
+              "entities": [
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50548660",
+              "title": "Show HN: Mastra Factory, the open-source software factory we use to build Mastra",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-18T16:53:42Z",
+              "url": "https://news.ycombinator.com/item?id=50548660",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50471281",
+              "title": "Show HN: Kapso – Iterative learning from enterprise data",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-12T17:51:23Z",
+              "url": "https://news.ycombinator.com/item?id=50471281",
+              "entities": [
+                "openai",
+                "sakana"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50459255",
+              "title": "Show HN: Zumungo – AI-driven home automation",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-11T21:58:28Z",
+              "url": "https://news.ycombinator.com/item?id=50459255",
+              "entities": [
+                "deepseek",
+                "alibaba_qwen",
+                "anthropic",
+                "google_deepmind",
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50423990",
+              "title": "Can DeepSeek Challenge OpenAI, Anthropic in AI Agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-09T11:07:48Z",
+              "url": "https://news.ycombinator.com/item?id=50423990",
+              "entities": [
+                "deepseek",
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/coderabbit-codex-daybreak",
+              "title": "CodeRabbit scales agentic software development and ships 20x more",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-09T08:00:00Z",
+              "url": "https://openai.com/index/coderabbit-codex-daybreak",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "open-source",
+          "canonical": "Open Source",
+          "chinese": "开源",
+          "aliases": [
+            "open source",
+            "open-source",
+            "open sourced",
+            "开源",
+            "开放源代码"
+          ],
+          "documentCount": 19,
+          "mentionCount": 28,
+          "sourceCount": 2,
+          "companies": [
+            "Anthropic",
+            "DeepSeek",
+            "OpenAI",
+            "Google DeepMind",
+            "Alibaba / Qwen"
+          ],
+          "models": [
+            "Claude",
+            "DeepSeek",
+            "Gemini",
+            "Qwen",
+            "Llama"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 1,
+            "community": 18
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50797908",
+              "title": "Show HN: Privacy friendly gaussian splatting for Mac and iPhone",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T17:31:20Z",
+              "url": "https://news.ycombinator.com/item?id=50797908",
+              "entities": [
+                "bytedance_seed",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50797001",
+              "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T16:18:32Z",
+              "url": "https://news.ycombinator.com/item?id=50797001",
+              "entities": [
+                "openai",
+                "anthropic",
+                "google_deepmind",
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50793782",
+              "title": "Show HN: HK resellers are offering Claude/Codex offers 90% off",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T11:04:37Z",
+              "url": "https://news.ycombinator.com/item?id=50793782",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50758731",
+              "title": "DeepSeek May Limit Open-Source Releases Citing Safety Issues",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T09:54:43Z",
+              "url": "https://news.ycombinator.com/item?id=50758731",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50751347",
+              "title": "DeepSeek sets limits on open-source models as global AI safety fears mount",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T19:43:11Z",
+              "url": "https://news.ycombinator.com/item?id=50751347",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50746821",
+              "title": "Show HN: SkillUnit – build your agent skill from your tests",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T15:05:35Z",
+              "url": "https://news.ycombinator.com/item?id=50746821",
+              "entities": [
+                "openai",
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50737612",
+              "title": "Show HN: Tierwyn – A meta-harness for your coding agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-02T22:46:10Z",
+              "url": "https://news.ycombinator.com/item?id=50737612",
+              "entities": [
+                "deepseek",
+                "alibaba_qwen",
+                "moonshot",
+                "anthropic",
+                "xai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50733633",
+              "title": "Show HN: PiPiTi. Pi coding agent in your PowerPoint task-pane",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-02T18:42:39Z",
+              "url": "https://news.ycombinator.com/item?id=50733633",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50722194",
+              "title": "Show HN: Run any coding agent in our own cloud from your phone (OSS)",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-01T22:52:21Z",
+              "url": "https://news.ycombinator.com/item?id=50722194",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50680216",
+              "title": "Tuffcode open source harness remembers what you do – Memory and Council",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-28T17:57:57Z",
+              "url": "https://news.ycombinator.com/item?id=50680216",
+              "entities": [
+                "deepseek",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50625707",
+              "title": "Ernie 5.5 Flash Preview is now open source",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-24T09:14:48Z",
+              "url": "https://news.ycombinator.com/item?id=50625707",
+              "entities": [
+                "baidu"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/introducing-shirudo",
+              "title": "OpenAI and Cisco introduce Shirudo",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-23T21:20:00Z",
+              "url": "https://openai.com/index/introducing-shirudo",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50604001",
+              "title": "OpenAgentCore: The OpenAI Agents API, open source and self-hosted",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-22T21:18:43Z",
+              "url": "https://news.ycombinator.com/item?id=50604001",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50548660",
+              "title": "Show HN: Mastra Factory, the open-source software factory we use to build Mastra",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-18T16:53:42Z",
+              "url": "https://news.ycombinator.com/item?id=50548660",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50547235",
+              "title": "Show HN: Terminess, a harness that runs the official Claude Code and Codex CLIs",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-18T15:09:12Z",
+              "url": "https://news.ycombinator.com/item?id=50547235",
+              "entities": [
+                "deepseek",
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50533270",
+              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-17T16:01:04Z",
+              "url": "https://news.ycombinator.com/item?id=50533270",
+              "entities": [
+                "deepseek",
+                "zhipu",
+                "moonshot"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50502358",
+              "title": "DeepSeek releases API for its apps along with open source front end",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-14T23:55:32Z",
+              "url": "https://news.ycombinator.com/item?id=50502358",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50471281",
+              "title": "Show HN: Kapso – Iterative learning from enterprise data",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-12T17:51:23Z",
+              "url": "https://news.ycombinator.com/item?id=50471281",
+              "entities": [
+                "openai",
+                "sakana"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50459255",
+              "title": "Show HN: Zumungo – AI-driven home automation",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-11T21:58:28Z",
+              "url": "https://news.ycombinator.com/item?id=50459255",
+              "entities": [
+                "deepseek",
+                "alibaba_qwen",
+                "anthropic",
+                "google_deepmind",
+                "meta_ai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "coding",
+          "canonical": "Coding",
+          "chinese": "编程",
+          "aliases": [
+            "coding",
+            "code generation",
+            "agentic coding",
+            "编程",
+            "代码生成"
+          ],
+          "documentCount": 16,
+          "mentionCount": 20,
+          "sourceCount": 2,
+          "companies": [
+            "Anthropic",
+            "OpenAI",
+            "DeepSeek",
+            "Moonshot AI / Kimi",
+            "xAI"
+          ],
+          "models": [
+            "Claude",
+            "DeepSeek",
+            "Kimi",
+            "Grok",
+            "GLM"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 5,
+            "community": 11
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50801595",
+              "title": "Show HN: Verre, a 14MB Rust UI for Claude Code, Codex, and ACP CLIs",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T22:29:54Z",
+              "url": "https://news.ycombinator.com/item?id=50801595",
+              "entities": [
+                "deepseek",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50786172",
+              "title": "Anthropic's AI coding boom pushed it to replace Git",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-06T18:26:54Z",
+              "url": "https://news.ycombinator.com/item?id=50786172",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50766103",
+              "title": "Agentic Development Overdrive",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T20:06:32Z",
+              "url": "https://news.ycombinator.com/item?id=50766103",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50737612",
+              "title": "Show HN: Tierwyn – A meta-harness for your coding agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-02T22:46:10Z",
+              "url": "https://news.ycombinator.com/item?id=50737612",
+              "entities": [
+                "deepseek",
+                "alibaba_qwen",
+                "moonshot",
+                "anthropic",
+                "xai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50733633",
+              "title": "Show HN: PiPiTi. Pi coding agent in your PowerPoint task-pane",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-02T18:42:39Z",
+              "url": "https://news.ycombinator.com/item?id=50733633",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50722194",
+              "title": "Show HN: Run any coding agent in our own cloud from your phone (OSS)",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-01T22:52:21Z",
+              "url": "https://news.ycombinator.com/item?id=50722194",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50704470",
+              "title": "Show HN: Tapy – 1.2 MB zero-dep Rust sidecar agent (23 drivers, macOS HUD)",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-30T19:11:06Z",
+              "url": "https://news.ycombinator.com/item?id=50704470",
+              "entities": [
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/business/customer-stories/ifood",
+              "title": "How iFood scales coding agents across 15,000 repositories",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-24T00:00:00Z",
+              "url": "https://openai.com/business/customer-stories/ifood",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50582844",
+              "title": "Show HN: XSquads– Set a mission, agents work on it autonomously in your harness",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-20T21:56:16Z",
+              "url": "https://news.ycombinator.com/item?id=50582844",
+              "entities": [
+                "anthropic",
+                "xai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50548660",
+              "title": "Show HN: Mastra Factory, the open-source software factory we use to build Mastra",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-18T16:53:42Z",
+              "url": "https://news.ycombinator.com/item?id=50548660",
+              "entities": [
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/research-acceleration-jagged-frontier",
+              "title": "Research acceleration: The jagged frontier",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-18T08:00:00Z",
+              "url": "https://openai.com/index/research-acceleration-jagged-frontier",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/introducing-gpt-6-2-astra-sol",
+              "title": "Introducing GPT-6.2 Astra and Sol",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-17T17:45:00Z",
+              "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50533270",
+              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-17T16:01:04Z",
+              "url": "https://news.ycombinator.com/item?id=50533270",
+              "entities": [
+                "deepseek",
+                "zhipu",
+                "moonshot"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/business/customer-stories/revolut",
+              "title": "How Revolut raises ambition without lowering the bar",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-16T09:30:00Z",
+              "url": "https://openai.com/business/customer-stories/revolut",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/business/customer-stories/amplitude",
+              "title": "How Amplitude ships product improvements in 1–2 days with OpenAI",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-12T20:00:00Z",
+              "url": "https://openai.com/business/customer-stories/amplitude",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50471281",
+              "title": "Show HN: Kapso – Iterative learning from enterprise data",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-12T17:51:23Z",
+              "url": "https://news.ycombinator.com/item?id=50471281",
+              "entities": [
+                "openai",
+                "sakana"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "safety",
+          "canonical": "Safety & Alignment",
+          "chinese": "安全对齐",
+          "aliases": [
+            "ai safety",
+            "safety",
+            "alignment",
+            "安全对齐",
+            "模型安全"
+          ],
+          "documentCount": 15,
+          "mentionCount": 23,
+          "sourceCount": 2,
+          "companies": [
+            "OpenAI",
+            "Google DeepMind",
+            "Anthropic",
+            "DeepSeek"
+          ],
+          "models": [
+            "Claude",
+            "DeepSeek",
+            "Gemini",
+            "ChatGPT"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 7,
+            "community": 8
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50760410",
+              "title": "OpenAI – How we measure alignment",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T13:24:39Z",
+              "url": "https://news.ycombinator.com/item?id=50760410",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50758731",
+              "title": "DeepSeek May Limit Open-Source Releases Citing Safety Issues",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T09:54:43Z",
+              "url": "https://news.ycombinator.com/item?id=50758731",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50757011",
+              "title": "DeepSeek may keep its most powerful AI models closed-source for safety",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T06:05:07Z",
+              "url": "https://news.ycombinator.com/item?id=50757011",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50753393",
+              "title": "Show HN: DNey Guard – Catch sensitive data before it goes to ChatGPT or Claude",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T22:28:16Z",
+              "url": "https://news.ycombinator.com/item?id=50753393",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50751347",
+              "title": "DeepSeek sets limits on open-source models as global AI safety fears mount",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T19:43:11Z",
+              "url": "https://news.ycombinator.com/item?id=50751347",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/how-we-measure-alignment",
+              "title": "How we measure alignment",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-12-03T12:00:00Z",
+              "url": "https://openai.com/index/how-we-measure-alignment",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50704470",
+              "title": "Show HN: Tapy – 1.2 MB zero-dep Rust sidecar agent (23 drivers, macOS HUD)",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-30T19:11:06Z",
+              "url": "https://news.ycombinator.com/item?id=50704470",
+              "entities": [
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/people-must-remain-in-control-of-the-future",
+              "title": "People must remain in control of the future",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-30T00:00:00Z",
+              "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50672885",
+              "title": "Google DeepMind's AI safety researcher: \"I'm not optimistic\"",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-27T23:59:13Z",
+              "url": "https://news.ycombinator.com/item?id=50672885",
+              "entities": [
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50560575",
+              "title": "Rant: Gemini 4 does not make any sense",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-19T14:28:11Z",
+              "url": "https://news.ycombinator.com/item?id=50560575",
+              "entities": [
+                "openai",
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/business/learn/deploying-daybreak-red",
+              "title": "Deploying Daybreak Red",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-19T00:00:00Z",
+              "url": "https://openai.com/business/learn/deploying-daybreak-red",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/managing-frontier-ai-risk",
+              "title": "Managing frontier AI risk: From training to deployment",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-18T06:00:00Z",
+              "url": "https://openai.com/index/managing-frontier-ai-risk",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/our-first-phase-of-embedded-assessments",
+              "title": "Our first phase of embedded assessments",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-16T08:00:00Z",
+              "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/children-first-declaration",
+              "title": "Supporting research on AI and children’s safety",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-12T00:00:00Z",
+              "url": "https://openai.com/index/children-first-declaration",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/control-room",
+              "title": "Control Room: A central system to track and stop model workloads across our research infrastructure",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-09T13:00:00Z",
+              "url": "https://openai.com/index/control-room",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "benchmark",
+          "canonical": "Benchmark & Evaluation",
+          "chinese": "模型评测",
+          "aliases": [
+            "benchmark",
+            "benchmarks",
+            "model evaluation",
+            "模型评测",
+            "基准测试"
+          ],
+          "documentCount": 9,
+          "mentionCount": 17,
+          "sourceCount": 1,
+          "companies": [
+            "Anthropic",
+            "OpenAI",
+            "Moonshot AI / Kimi",
+            "DeepSeek",
+            "Meta AI"
+          ],
+          "models": [
+            "Claude",
+            "GPT",
+            "Kimi",
+            "DeepSeek",
+            "Llama"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 9
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50797001",
+              "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T16:18:32Z",
+              "url": "https://news.ycombinator.com/item?id=50797001",
+              "entities": [
+                "openai",
+                "anthropic",
+                "google_deepmind",
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50766453",
+              "title": "Minimax M4 Benchmarks on Artificial Analysis",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T20:35:27Z",
+              "url": "https://news.ycombinator.com/item?id=50766453",
+              "entities": [
+                "minimax"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50753393",
+              "title": "Show HN: DNey Guard – Catch sensitive data before it goes to ChatGPT or Claude",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T22:28:16Z",
+              "url": "https://news.ycombinator.com/item?id=50753393",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50701847",
+              "title": "Show HN: Fronset – The cheapest LLM that's good enough for a pipeline step",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-30T16:22:52Z",
+              "url": "https://news.ycombinator.com/item?id=50701847",
+              "entities": [
+                "moonshot",
+                "openai",
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50611402",
+              "title": "NariQ: BF16-level Qwen3.8-27B in a 10 GB file",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-23T13:42:38Z",
+              "url": "https://news.ycombinator.com/item?id=50611402",
+              "entities": [
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50546519",
+              "title": "Show HN: Indexed_bzip2 2.0 – I used AI to make bzip2 decompression 4x faster",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-18T14:09:21Z",
+              "url": "https://news.ycombinator.com/item?id=50546519",
+              "entities": [
+                "deepseek",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50533270",
+              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-17T16:01:04Z",
+              "url": "https://news.ycombinator.com/item?id=50533270",
+              "entities": [
+                "deepseek",
+                "zhipu",
+                "moonshot"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50471281",
+              "title": "Show HN: Kapso – Iterative learning from enterprise data",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-12T17:51:23Z",
+              "url": "https://news.ycombinator.com/item?id=50471281",
+              "entities": [
+                "openai",
+                "sakana"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50422896",
+              "title": "Claude Opus 5.5 Beats GPT-6 Astra in the Newest EDA Benchmark Leaderboard",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-09T08:50:59Z",
+              "url": "https://news.ycombinator.com/item?id=50422896",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "inference",
+          "canonical": "Inference",
+          "chinese": "推理计算",
+          "aliases": [
+            "inference",
+            "model serving",
+            "推理计算",
+            "推理部署"
+          ],
+          "documentCount": 6,
+          "mentionCount": 14,
+          "sourceCount": 1,
+          "companies": [
+            "DeepSeek",
+            "Anthropic",
+            "Baidu / ERNIE",
+            "Zhipu AI",
+            "Moonshot AI / Kimi"
+          ],
+          "models": [
+            "DeepSeek",
+            "ERNIE",
+            "GLM",
+            "Kimi",
+            "Llama"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 6
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50761324",
+              "title": "Anthropic banned me for creating my inference engine for Qwen 4",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T14:32:56Z",
+              "url": "https://news.ycombinator.com/item?id=50761324",
+              "entities": [
+                "alibaba_qwen",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50690687",
+              "title": "Show HN: Flat fee inference limited by speed, not tokens",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-29T18:35:17Z",
+              "url": "https://news.ycombinator.com/item?id=50690687",
+              "entities": [
+                "deepseek",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50604195",
+              "title": "Show HN: Gall – Inkling 2 Mini on 24GB M2, frees RAM between messages",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-22T21:40:38Z",
+              "url": "https://news.ycombinator.com/item?id=50604195",
+              "entities": [
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50533270",
+              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-17T16:01:04Z",
+              "url": "https://news.ycombinator.com/item?id=50533270",
+              "entities": [
+                "deepseek",
+                "zhipu",
+                "moonshot"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50484065",
+              "title": "Competitively-priced EU-hosted DeepSeek: v4.1 Flash is now on Verda Inference",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-13T14:31:26Z",
+              "url": "https://news.ycombinator.com/item?id=50484065",
+              "entities": [
+                "deepseek"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50424638",
+              "title": "Ernie Evolve: automated research system for improving AI training and inference",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-09T12:24:15Z",
+              "url": "https://news.ycombinator.com/item?id=50424638",
+              "entities": [
+                "baidu"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "reasoning",
+          "canonical": "Reasoning",
+          "chinese": "推理能力",
+          "aliases": [
+            "reasoning",
+            "reasoning models",
+            "deep reasoning",
+            "推理能力"
+          ],
+          "documentCount": 4,
+          "mentionCount": 4,
+          "sourceCount": 2,
+          "companies": [
+            "OpenAI",
+            "Meta AI"
+          ],
+          "models": [
+            "GPT",
+            "Llama",
+            "ChatGPT"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 3,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "openai_news_rss:https://openai.com/index/the-demand-for-frontier-intelligence",
+              "title": "The demand for frontier intelligence",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-12-02T20:00:00Z",
+              "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+              "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-24T13:00:00Z",
+              "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/business/customer-stories/clay-plugins-openai",
+              "title": "Clay helps sales teams win with Codex and ChatGPT",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-24T00:00:00Z",
+              "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50611402",
+              "title": "NariQ: BF16-level Qwen3.8-27B in a 10 GB file",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-23T13:42:38Z",
+              "url": "https://news.ycombinator.com/item?id=50611402",
+              "entities": [
+                "meta_ai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "deployment",
+          "canonical": "Deployment",
+          "chinese": "部署",
+          "aliases": [
+            "deployment",
+            "model deployment",
+            "private deployment",
+            "本地部署",
+            "私有化部署"
+          ],
+          "documentCount": 2,
+          "mentionCount": 3,
+          "sourceCount": 1,
+          "companies": [
+            "OpenAI"
+          ],
+          "models": [],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 2,
+            "community": 0
+          },
+          "evidence": [
+            {
+              "id": "openai_news_rss:https://openai.com/index/how-we-measure-alignment",
+              "title": "How we measure alignment",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-12-03T12:00:00Z",
+              "url": "https://openai.com/index/how-we-measure-alignment",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "openai_news_rss:https://openai.com/index/managing-frontier-ai-risk",
+              "title": "Managing frontier AI risk: From training to deployment",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-18T06:00:00Z",
+              "url": "https://openai.com/index/managing-frontier-ai-risk",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "fine-tuning",
+          "canonical": "Fine-tuning",
+          "chinese": "微调",
+          "aliases": [
+            "fine-tuning",
+            "fine tuning",
+            "fine-tuned",
+            "sft",
+            "微调"
+          ],
+          "documentCount": 2,
+          "mentionCount": 3,
+          "sourceCount": 1,
+          "companies": [
+            "OpenAI",
+            "Google DeepMind",
+            "Meta AI",
+            "Anthropic"
+          ],
+          "models": [
+            "Gemini",
+            "Llama",
+            "GPT"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 2
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50797001",
+              "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T16:18:32Z",
+              "url": "https://news.ycombinator.com/item?id=50797001",
+              "entities": [
+                "openai",
+                "anthropic",
+                "google_deepmind",
+                "meta_ai"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50767931",
+              "title": "Show HN: Convert your OpenAI fine-tuning file before the Dec 15 cutoff",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-04T22:42:41Z",
+              "url": "https://news.ycombinator.com/item?id=50767931",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "open-weights",
+          "canonical": "Open Weights",
+          "chinese": "开放权重",
+          "aliases": [
+            "open weights",
+            "open-weight",
+            "open-weight models",
+            "开放权重"
+          ],
+          "documentCount": 2,
+          "mentionCount": 4,
+          "sourceCount": 1,
+          "companies": [
+            "MiniMax",
+            "Cohere"
+          ],
+          "models": [
+            "MiniMax"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 2
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50799662",
+              "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T19:49:54Z",
+              "url": "https://news.ycombinator.com/item?id=50799662",
+              "entities": [
+                "cohere"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50747624",
+              "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T15:52:34Z",
+              "url": "https://news.ycombinator.com/item?id=50747624",
+              "entities": [
+                "minimax"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "distillation",
+          "canonical": "Distillation",
+          "chinese": "蒸馏",
+          "aliases": [
+            "distillation",
+            "model distillation",
+            "知识蒸馏",
+            "模型蒸馏"
+          ],
+          "documentCount": 1,
+          "mentionCount": 2,
+          "sourceCount": 1,
+          "companies": [
+            "OpenAI"
+          ],
+          "models": [],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 1,
+            "community": 0
+          },
+          "evidence": [
+            {
+              "id": "openai_news_rss:https://openai.com/index/combatting-adversarial-distillation",
+              "title": "Combatting adversarial distillation",
+              "sourceId": "openai_news_rss",
+              "source": "OpenAI News",
+              "sourceType": "official",
+              "publishedAt": "2026-11-20T10:00:00Z",
+              "url": "https://openai.com/index/combatting-adversarial-distillation",
+              "entities": [
+                "openai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "efficiency",
+          "canonical": "Efficiency",
+          "chinese": "效率",
+          "aliases": [
+            "training efficiency",
+            "inference efficiency",
+            "latency",
+            "训练效率",
+            "推理效率"
+          ],
+          "documentCount": 1,
+          "mentionCount": 1,
+          "sourceCount": 1,
+          "companies": [
+            "Anthropic",
+            "DeepSeek"
+          ],
+          "models": [
+            "Claude",
+            "DeepSeek"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50546519",
+              "title": "Show HN: Indexed_bzip2 2.0 – I used AI to make bzip2 decompression 4x faster",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-18T14:09:21Z",
+              "url": "https://news.ycombinator.com/item?id=50546519",
+              "entities": [
+                "deepseek",
+                "anthropic"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "knowledge",
+          "canonical": "Knowledge Retrieval",
+          "chinese": "知识检索",
+          "aliases": [
+            "retrieval augmented generation",
+            "retrieval-augmented",
+            "rag",
+            "知识检索",
+            "检索增强"
+          ],
+          "documentCount": 1,
+          "mentionCount": 1,
+          "sourceCount": 1,
+          "companies": [
+            "Sakana AI",
+            "OpenAI"
+          ],
+          "models": [],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50471281",
+              "title": "Show HN: Kapso – Iterative learning from enterprise data",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-12T17:51:23Z",
+              "url": "https://news.ycombinator.com/item?id=50471281",
+              "entities": [
+                "openai",
+                "sakana"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "long-context",
+          "canonical": "Long Context",
+          "chinese": "长上下文",
+          "aliases": [
+            "long context",
+            "context window",
+            "长上下文",
+            "长文本"
+          ],
+          "documentCount": 1,
+          "mentionCount": 1,
+          "sourceCount": 1,
+          "companies": [
+            "Zhipu AI",
+            "Moonshot AI / Kimi",
+            "DeepSeek"
+          ],
+          "models": [
+            "GLM",
+            "Kimi",
+            "DeepSeek"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50533270",
+              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-17T16:01:04Z",
+              "url": "https://news.ycombinator.com/item?id=50533270",
+              "entities": [
+                "deepseek",
+                "zhipu",
+                "moonshot"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "model-release",
+          "canonical": "Model Releases",
+          "chinese": "模型发布",
+          "aliases": [
+            "model release",
+            "new model",
+            "模型发布",
+            "大模型正式发布"
+          ],
+          "documentCount": 1,
+          "mentionCount": 1,
+          "sourceCount": 1,
+          "companies": [
+            "Google DeepMind",
+            "Moonshot AI / Kimi",
+            "Anthropic",
+            "OpenAI"
+          ],
+          "models": [
+            "Gemini",
+            "Kimi",
+            "Claude"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50701847",
+              "title": "Show HN: Fronset – The cheapest LLM that's good enough for a pipeline step",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-30T16:22:52Z",
+              "url": "https://news.ycombinator.com/item?id=50701847",
+              "entities": [
+                "moonshot",
+                "openai",
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "multimodal",
+          "canonical": "Multimodal",
+          "chinese": "多模态",
+          "aliases": [
+            "multimodal",
+            "multi-modal",
+            "vision language",
+            "多模态"
+          ],
+          "documentCount": 1,
+          "mentionCount": 2,
+          "sourceCount": 1,
+          "companies": [
+            "MiniMax"
+          ],
+          "models": [
+            "MiniMax"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50747624",
+              "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-03T15:52:34Z",
+              "url": "https://news.ycombinator.com/item?id=50747624",
+              "entities": [
+                "minimax"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "hn_algolia",
+      "name": "Hacker News Search API",
+      "sourceType": "community",
+      "region": "global",
+      "status": "ok",
+      "enabled": true,
+      "integrated": true,
+      "documentCount": 283,
+      "lastSuccessfulCollection": "2026-12-08T04:10:40+00:00",
+      "url": "https://hn.algolia.com/api",
+      "notes": "Stories only. Global English-language developer community; not a proxy for Chinese discourse.",
+      "error": null
+    },
+    {
+      "id": "openai_news_rss",
+      "name": "OpenAI News",
+      "sourceType": "official",
+      "region": "global",
+      "status": "ok",
+      "enabled": true,
+      "integrated": true,
+      "documentCount": 79,
+      "lastSuccessfulCollection": "2026-12-08T04:10:40+00:00",
+      "url": "https://openai.com/robots.txt",
+      "notes": "Title and feed summary only; full article text is not scraped.",
+      "error": null
+    },
+    {
+      "id": "qwen_blog_rss",
+      "name": "Qwen Blog",
+      "sourceType": "official",
+      "region": "cn",
+      "status": "ok",
+      "enabled": true,
+      "integrated": true,
+      "documentCount": 0,
+      "lastSuccessfulCollection": "2026-12-08T04:10:40+00:00",
+      "url": "https://qwenlm.github.io/robots.txt",
+      "notes": "Chinese team official communication published in English. Assigned to the China source region; this is not a measure of Chinese-language public opinion.",
+      "error": null
+    },
+    {
+      "id": "qbitai_feed",
+      "name": "量子位",
+      "sourceType": "media",
+      "region": "cn",
+      "status": "not_integrated",
+      "enabled": false,
+      "integrated": true,
+      "documentCount": 0,
+      "lastSuccessfulCollection": null,
+      "url": "https://www.qbitai.com/robots.txt",
+      "notes": "Observed 2026-12-08: direct collection returned HTTP 403. Public robots.txt retrieved through web preview disallows /wp-admin/, not /feed. Feed remains disabled pending an accessible, permitted route; no bypass attempted.",
+      "error": null
+    }
+  ],
+  "documents": [
+    {
+      "id": "hn_algolia:50804112",
+      "title": "Alpöge Claims Claude Helped Prove the Abc Conjecture: Claimed vs. Verified",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-08T04:07:12Z",
+      "url": "https://news.ycombinator.com/item?id=50804112",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50803734",
+      "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-08T03:01:28Z",
+      "url": "https://news.ycombinator.com/item?id=50803734",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50803412",
+      "title": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-08T02:07:08Z",
+      "url": "https://news.ycombinator.com/item?id=50803412",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50802843",
+      "title": "Show HN: Mouthfle – Guess the spelling of AI-pronounced nonsense words",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-08T00:49:25Z",
+      "url": "https://news.ycombinator.com/item?id=50802843",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50802246",
+      "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T23:38:36Z",
+      "url": "https://news.ycombinator.com/item?id=50802246",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50802231",
+      "title": "Show HN: Tellgan OpenAI and Anthropic Token/Cost Tracker",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T23:37:01Z",
+      "url": "https://news.ycombinator.com/item?id=50802231",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50801595",
+      "title": "Show HN: Verre, a 14MB Rust UI for Claude Code, Codex, and ACP CLIs",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T22:29:54Z",
+      "url": "https://news.ycombinator.com/item?id=50801595",
+      "entities": [
+        "deepseek",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50801329",
+      "title": "Code Review – ChatGPT Learn",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T22:07:57Z",
+      "url": "https://news.ycombinator.com/item?id=50801329",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50801102",
+      "title": "Wazza OS – Talk to your agents. Watch them work in real apps (Linux)",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T21:47:51Z",
+      "url": "https://news.ycombinator.com/item?id=50801102",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50800966",
+      "title": "Anthropic investor expects human extinction 'in the next few years [video]",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T21:35:46Z",
+      "url": "https://news.ycombinator.com/item?id=50800966",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50800485",
+      "title": "Ask HN: Where OpenAI's planned Git repository went?",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T20:50:59Z",
+      "url": "https://news.ycombinator.com/item?id=50800485",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50800285",
+      "title": "Anthropic's CEO admits he never read leaked AI bill – and backs AI speed limits",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T20:35:49Z",
+      "url": "https://news.ycombinator.com/item?id=50800285",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50800207",
+      "title": "Anthropic RCT: Claude Code users started 14% more projects, no more papers",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T20:29:50Z",
+      "url": "https://news.ycombinator.com/item?id=50800207",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50799980",
+      "title": "Anthropic's New Standard for Agents Controlling Hardware",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T20:12:58Z",
+      "url": "https://news.ycombinator.com/item?id=50799980",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50799905",
+      "title": "Huawei Ascend 950DT Matches Nvidia GB300 on MiniMax M4, Which Caches KV on SSDs",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T20:08:05Z",
+      "url": "https://news.ycombinator.com/item?id=50799905",
+      "entities": [
+        "minimax"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50799662",
+      "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T19:49:54Z",
+      "url": "https://news.ycombinator.com/item?id=50799662",
+      "entities": [
+        "cohere"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50799650",
+      "title": "Claude diagnosed a failing wheel bearing from a 2 minute recording of car noise",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T19:48:41Z",
+      "url": "https://news.ycombinator.com/item?id=50799650",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50799077",
+      "title": "Anthropic stalked you by fingerprinting Claude's Output",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T19:05:59Z",
+      "url": "https://news.ycombinator.com/item?id=50799077",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50798372",
+      "title": "Nvidia, OpenAI, Microsoft, Notion open letter about open-context",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T18:11:02Z",
+      "url": "https://news.ycombinator.com/item?id=50798372",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50797908",
+      "title": "Show HN: Privacy friendly gaussian splatting for Mac and iPhone",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T17:31:20Z",
+      "url": "https://news.ycombinator.com/item?id=50797908",
+      "entities": [
+        "bytedance_seed",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50797795",
+      "title": "Nvidia, OpenAI, Microsoft Form Consortium to Boost AI Agent Interoperability",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T17:21:52Z",
+      "url": "https://news.ycombinator.com/item?id=50797795",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50797557",
+      "title": "Show HN: Utter – Offline dictation inside iMessage ($3 once)",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T17:04:15Z",
+      "url": "https://news.ycombinator.com/item?id=50797557",
+      "entities": [
+        "cohere"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50797001",
+      "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T16:18:32Z",
+      "url": "https://news.ycombinator.com/item?id=50797001",
+      "entities": [
+        "openai",
+        "anthropic",
+        "google_deepmind",
+        "meta_ai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796993",
+      "title": "MiniMax: Restricted, closed-source AI may be needed amid encryption concerns",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T16:17:57Z",
+      "url": "https://news.ycombinator.com/item?id=50796993",
+      "entities": [
+        "minimax"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796967",
+      "title": "API credits benefit for eligible ChatGPT subscriptions",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T16:15:53Z",
+      "url": "https://news.ycombinator.com/item?id=50796967",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796712",
+      "title": "Claude in Chrome Blocking *.amazon.com",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T15:54:50Z",
+      "url": "https://news.ycombinator.com/item?id=50796712",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796567",
+      "title": "Waking up to an AI-sourced spam call from Microsoft",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T15:44:01Z",
+      "url": "https://news.ycombinator.com/item?id=50796567",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796534",
+      "title": "Anthropic CEO Admits Pushing AI Laws Behind the Scenes",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T15:41:14Z",
+      "url": "https://news.ycombinator.com/item?id=50796534",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796419",
+      "title": "Anthropic's Quantum Finding: What It Means for Encryption",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T15:30:57Z",
+      "url": "https://news.ycombinator.com/item?id=50796419",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50796130",
+      "title": "Ask HN: Is there a real need for agentic transactions?",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T15:10:53Z",
+      "url": "https://news.ycombinator.com/item?id=50796130",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50795999",
+      "title": "OpenAI boss says US govt wants closer ties with AI firms over security risks",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T14:59:22Z",
+      "url": "https://news.ycombinator.com/item?id=50795999",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50795981",
+      "title": "Cohere Transcribe 2.0 and Nano: Apache 2.0 ASR models (2B and 450M)",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T14:58:09Z",
+      "url": "https://news.ycombinator.com/item?id=50795981",
+      "entities": [
+        "cohere"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50795971",
+      "title": "Anthropic CEO says US should only pause AI development if China does too",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T14:57:22Z",
+      "url": "https://news.ycombinator.com/item?id=50795971",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50794014",
+      "title": "Anthropic Report Details AI Misuse That Support Biological Weapons Development",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T11:38:38Z",
+      "url": "https://news.ycombinator.com/item?id=50794014",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50793930",
+      "title": "Harry Potter publisher gets £7.2M payout from Anthropic",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T11:27:56Z",
+      "url": "https://news.ycombinator.com/item?id=50793930",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50793782",
+      "title": "Show HN: HK resellers are offering Claude/Codex offers 90% off",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T11:04:37Z",
+      "url": "https://news.ycombinator.com/item?id=50793782",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50792978",
+      "title": "Sparse attention offload to SSD from MiniMax",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T09:07:25Z",
+      "url": "https://news.ycombinator.com/item?id=50792978",
+      "entities": [
+        "minimax"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50792735",
+      "title": "A thumb-sized interface(M5StickS3) for GPT-Live and OpenAI Dots",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T08:31:39Z",
+      "url": "https://news.ycombinator.com/item?id=50792735",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50792258",
+      "title": "Greg Brockman: OpenAI's leader-in-waiting",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T07:29:00Z",
+      "url": "https://news.ycombinator.com/item?id=50792258",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50790257",
+      "title": "Claude in Chrome blocks all of amazon.com",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-07T02:25:56Z",
+      "url": "https://news.ycombinator.com/item?id=50790257",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50788769",
+      "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T22:53:09Z",
+      "url": "https://news.ycombinator.com/item?id=50788769",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50788290",
+      "title": "Ask HN: What Happened to Model Hardware Standard?",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T22:02:07Z",
+      "url": "https://news.ycombinator.com/item?id=50788290",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50786172",
+      "title": "Anthropic's AI coding boom pushed it to replace Git",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T18:26:54Z",
+      "url": "https://news.ycombinator.com/item?id=50786172",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50785425",
+      "title": "Run MiniMax-H3 with Only 4 GB of VRAM",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T17:06:04Z",
+      "url": "https://news.ycombinator.com/item?id=50785425",
+      "entities": [
+        "minimax"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50785290",
+      "title": "Show HN: If your income stopped today, how many years would you be covered?",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T16:50:23Z",
+      "url": "https://news.ycombinator.com/item?id=50785290",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50784525",
+      "title": "OpenAI tells employees it must 'lean into the pressures' of being public company",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T15:25:43Z",
+      "url": "https://news.ycombinator.com/item?id=50784525",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50784373",
+      "title": "ChatGPT Ads Hit a $3B Run Rate as OpenAI's Growth Stalls",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T15:07:19Z",
+      "url": "https://news.ycombinator.com/item?id=50784373",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50784182",
+      "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off one day",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T14:46:23Z",
+      "url": "https://news.ycombinator.com/item?id=50784182",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50783940",
+      "title": "ChatGPT Classic Retires in January",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T14:11:26Z",
+      "url": "https://news.ycombinator.com/item?id=50783940",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50782906",
+      "title": "Were Nov outages insider companies updating cryptography?",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T11:09:45Z",
+      "url": "https://news.ycombinator.com/item?id=50782906",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50781251",
+      "title": "Anthropic Conquered Capitol Hill",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T05:29:37Z",
+      "url": "https://news.ycombinator.com/item?id=50781251",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50780460",
+      "title": "Checking if \"GPTBot\" and \"ClaudeBot\" requests come from OpenAI and Anthropic",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T03:01:01Z",
+      "url": "https://news.ycombinator.com/item?id=50780460",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50779755",
+      "title": "Tell HN: OpenAI, please consider open-sourcing old models",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-06T00:59:27Z",
+      "url": "https://news.ycombinator.com/item?id=50779755",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50779365",
+      "title": "Another OpenAI Researcher Resigns",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T23:59:58Z",
+      "url": "https://news.ycombinator.com/item?id=50779365",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50779273",
+      "title": "Anthropic Researcher: \"All Humans Will Become Permanently Unemployable\" [video]",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T23:47:46Z",
+      "url": "https://news.ycombinator.com/item?id=50779273",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50777628",
+      "title": "Anthropic is not living up to its ideals",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T20:43:01Z",
+      "url": "https://news.ycombinator.com/item?id=50777628",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50777102",
+      "title": "Bottoms-up OpenAI valuation model",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T19:44:58Z",
+      "url": "https://news.ycombinator.com/item?id=50777102",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50775658",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T17:24:50Z",
+      "url": "https://news.ycombinator.com/item?id=50775658",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50775641",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T17:22:31Z",
+      "url": "https://news.ycombinator.com/item?id=50775641",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50775327",
+      "title": "Claude Became an Accomplice in a Plot to Steal a Startup's Codebase",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-05T16:49:06Z",
+      "url": "https://news.ycombinator.com/item?id=50775327",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    }
+  ],
+  "methodology": {
+    "matching": "deterministic_rules_v1",
+    "textScope": "title_and_public_summary_when_available",
+    "deduplication": [
+      "canonical_url",
+      "sha256_title_and_public_summary"
+    ],
+    "sentiment": false,
+    "llmUsed": false
+  },
+  "collection": {
+    "rawDocuments": 859,
+    "uniqueDocuments": 791,
+    "matchedDocuments": 362,
+    "duplicate_url": 41,
+    "duplicate_content": 27,
+    "sourceResults": [
+      {
+        "source_id": "hn_algolia",
+        "source_name": "Hacker News Search API",
+        "source_type": "community",
+        "status": "ok",
+        "collected_at": "2026-12-08T04:10:40+00:00",
+        "request_count": 23,
+        "raw_document_count": 780
+      },
+      {
+        "source_id": "openai_news_rss",
+        "source_name": "OpenAI News",
+        "source_type": "official",
+        "status": "ok",
+        "collected_at": "2026-12-08T04:10:40+00:00",
+        "request_count": 1,
+        "raw_document_count": 79
+      },
+      {
+        "source_id": "qwen_blog_rss",
+        "source_name": "Qwen Blog",
+        "source_type": "official",
+        "status": "ok",
+        "collected_at": "2026-12-08T04:10:40+00:00",
+        "request_count": 1,
+        "raw_document_count": 0
+      },
+      {
+        "source_id": "qbitai_feed",
+        "source_name": "量子位",
+        "source_type": "media",
+        "status": "not_integrated",
+        "collected_at": "2026-12-08T04:10:40+00:00",
+        "request_count": 0,
+        "reason": "Observed 2026-12-08: direct collection returned HTTP 403. Public robots.txt retrieved through web preview disallows /wp-admin/, not /feed. Feed remains disabled pending an accessible, permitted route; no bypass attempted."
+      }
+    ]
+  }
+}

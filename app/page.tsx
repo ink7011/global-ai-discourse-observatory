@@ -1,69 +1,49 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { Header, Methodology } from "./components/Header";
+import { Introduction } from "./components/Introduction";
+import { RegionalObservation } from "./components/RegionalObservation";
+import { KeywordDetail } from "./components/KeywordDetail";
+import { Comparison } from "./components/Comparison";
+import { SourceList, Footer } from "./components/SourceList";
+import { EvidenceList } from "./components/EvidenceList";
+import { getObservatoryData } from "../lib/data";
+import type { Keyword, Region } from "../lib/types";
 
 export default function Home() {
+  const { metadata, regions, documents } = getObservatoryData();
+  const [selected, setSelected] = useState<{ keyword: Keyword; region: Region } | null>(null);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const selectComparisonKeyword = (id: string, region: Region) => {
+    const keyword = regions[region].keywords.find((item) => item.id === id);
+    if (keyword) setSelected({ keyword, region });
+  };
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Header onAbout={() => setAboutOpen(true)} />
+      <main>
+        <Introduction metadata={metadata} onSelect={(keyword) => setSelected({ keyword, region: "global" })} />
+        <section id="regions" className="scroll-mt-24 bg-[#f0f3f8] py-[78px]">
+          <div className="page-shell">
+            <SectionHeading number="02" eyebrow="Regional observation" title={<>Two source regions.<br /><em className="text-[#315ddd]">Distinct conversations.</em></>} description="Observed public documents, grouped by source region and separately by source type. Every displayed term links to its underlying documents." />
+            <div className="mt-12 grid gap-6 xl:grid-cols-2"><RegionalObservation region={regions.cn} onSelect={(keyword, region) => setSelected({ keyword, region })} /><RegionalObservation region={regions.global} onSelect={(keyword, region) => setSelected({ keyword, region })} /></div>
+          </div>
+        </section>
+        <section id="comparison" className="page-shell scroll-mt-24 py-[92px]">
+          <SectionHeading number="03" eyebrow="Cross-market comparison" title={<>A shared vocabulary.<br /><em className="text-[#315ddd]">An honest baseline.</em></>} description="Relative attention is shown only when both source regions meet the minimum sample. Current collection does not support a broad China–global conclusion." />
+          <div className="mt-12"><Comparison cn={regions.cn} global={regions.global} onSelect={selectComparisonKeyword} /></div>
+        </section>
+        <EvidenceList documents={documents} />
+        <section id="sources" className="section-rule scroll-mt-24 bg-[#f1f4f8] py-[78px]"><div className="page-shell"><SourceList metadata={metadata} /></div></section>
       </main>
-    </div>
+      <Footer onAbout={() => setAboutOpen(true)} />
+      {selected && <KeywordDetail keyword={selected.keyword} region={selected.region} onClose={() => setSelected(null)} />}
+      <Methodology open={aboutOpen} onClose={() => setAboutOpen(false)} metadata={metadata} />
+    </>
   );
+}
+
+function SectionHeading({ number, eyebrow, title, description }: { number: string; eyebrow: string; title: React.ReactNode; description: string }) {
+  return <div className="grid gap-6 md:grid-cols-[1fr_2fr_1.25fr] md:items-end"><div className="flex items-center gap-3 self-start"><span className="font-mono text-[10px] text-[#315ddd]">{number}</span><span className="h-px w-7 bg-[#a5b4ce]" /><span className="eyebrow">{eyebrow}</span></div><h2 className="serif text-[clamp(32px,3.5vw,47px)] leading-[1.08] tracking-[-.025em]">{title}</h2><div><p className="text-[11px] leading-6 text-[#7a889b]">{description}</p><span className="demo-chip mt-4">OBSERVED · LIMITED PUBLIC SAMPLE</span></div></div>;
 }

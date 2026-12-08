@@ -1,0 +1,22 @@
+[
+  {"id":"foundation-models","name":"Foundation Models","active":true},
+  {"id":"model-capabilities","name":"Model Capabilities","active":true},
+  {"id":"reasoning","name":"Reasoning","active":true},
+  {"id":"coding","name":"Coding","active":true},
+  {"id":"multimodal","name":"Multimodal","active":true},
+  {"id":"training","name":"Training","active":true},
+  {"id":"inference","name":"Inference","active":true},
+  {"id":"ai-agents","name":"AI Agents","active":true},
+  {"id":"open-source","name":"Open Source","active":true},
+  {"id":"ai-infrastructure","name":"AI Infrastructure","active":true},
+  {"id":"ai-chips","name":"AI Chips & Computing","active":true},
+  {"id":"benchmark","name":"Benchmark & Evaluation","active":true},
+  {"id":"enterprise","name":"Enterprise Adoption","active":true},
+  {"id":"safety","name":"Safety & Alignment","active":true},
+  {"id":"business","name":"Business & Competition","active":true},
+  {"id":"funding","name":"Funding & Investment","active":true},
+  {"id":"product-launches","name":"Product Launches","active":true},
+  {"id":"unknown","name":"Unknown","active":true},
+  {"id":"other","name":"Other","active":true},
+  {"id":"insufficient-context","name":"Insufficient Context","active":true}
+]

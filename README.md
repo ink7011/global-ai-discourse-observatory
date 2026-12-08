@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Global AI Discourse Observatory
 
-## Getting Started
+**Mapping the global AI discourse.** A SHUAMONE open-source intelligence initiative.
 
-First, run the development server:
+## Status: Phase 2 — limited real public collection
 
-```bash
+This repository contains a working Next.js product interface, Python public-source collectors, deterministic matching and an immutable snapshot publication boundary. The product now reads an **OBSERVED** snapshot; the synthetic DEMO fixtures are isolated in `lib/demo-data.ts` and used only by isolated tests.
+
+**Initial observed run, 2026-12-08, rolling 30-day UTC window:** Hacker News Search API, OpenAI News RSS and Qwen Blog RSS responded successfully. The published snapshot contains 360 entity-matched documents; after topic matching, the global source region has 72 documents and the China source region has 0. No cross-market empirical conclusion is generated. QbitAI's feed is not integrated after direct access returned HTTP 403; no bypass was attempted. Its public robots.txt disallows `/wp-admin/`, not `/feed`.
+
+A subsequent candidate run is isolated in `data/candidates/2026-12-08.json` and is not published over the existing history. Current snapshot counts must always be read from `data/snapshots/manifest.json`, not copied from a later candidate run.
+
+The observed data is an **incomplete, source-biased sample**, not a representative measure of public opinion. Matching uses document titles and supplied public feed summaries only; full article pages are not scraped. The evidence ledger and keyword details link to original public pages for human review.
+
+## Run locally
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run test:ui # Uses local Chrome; start npm run dev on port 3000 first.
+npm run build
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 pipeline/run.py --days 30 --dry-run # No snapshot writes
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Frontend: Next.js App Router, TypeScript, Tailwind CSS.
+- Data visualization: dependency-free SVG keyword cloud; size scales with Document Count within the current sample.
+- Pipeline: Python 3.12+ stdlib Collectors → unified document schema → URL/content deduplication → deterministic entity/topic matching → candidate snapshot → independent validation → immutable dated JSON plus atomic latest copy.
+- Source registry: `data/dictionaries/sources.json`; disabled sources are never requested.
+- Automation: `.github/workflows/daily.yml` at `0 0 * * *` UTC (08:00 Asia/Shanghai), subject to GitHub scheduler delay. Online execution remains unverified until the public repository is created and its first workflow run succeeds.
+- Daily publishing refuses to overwrite an existing dated snapshot, rejects empty/DEMO candidates, and validates keyword-to-evidence counts before updating `public/data/latest.json`. A failed run therefore cannot intentionally publish an empty replacement. If that UTC date is already published, the workflow performs a real read-only collection probe plus independent verification of the manifest, dated snapshot and latest copy; it does not replace history.
 
-## Learn More
+## Entity registry
 
-To learn more about Next.js, take a look at the following resources:
+V1 observes the 10 China foundation model teams selected by the product owner and 13 named global teams. This is a deliberate scope decision, not a missing-data discrepancy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Official domains are added only for the verified OpenAI and Qwen feeds. Other domains and accounts remain pending verification. NVIDIA hardware-only and Amazon cloud-only coverage are excluded from entity matching; Xiaomi / MiMo requires contextual disambiguation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## X data strategy
 
-## Deploy on Vercel
+### Free official oEmbed feasibility probe — 2026-12-08
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The official oEmbed endpoint returned HTTP 200 for public account embed metadata. The timeline response contained only a link such as “Posts by AnthropicAI”, not post text, post IDs or publication dates. The public timeline endpoint returned an empty response, and the official embedded timeline page returned HTTP 429. No further attempts were made to evade that limit. A third-party Nitter search endpoint returned a network error and is not an integrated source.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Valid collected post documents: 0.** This is an unavailable/insufficient source result, not evidence of zero discussion. No X data is included in the DEMO snapshot or production analytics.
+
+`pipeline/collectors/x_oembed.py` provides a repeatable, credential-free probe. It accepts only explicitly configured and verified official X account URLs. The current registry has no verified X account URLs, so its default run sends no requests and writes `data/pilots/x_oembed_probe.json` with `not_integrated`. This collector does not claim to support keyword search. Test it offline with `python3 -m unittest tests/test_x_oembed.py`.
+
+The official oEmbed documentation is https://docs.x.com/x-for-websites/oembed-api.md. It is intended for embedded posts/timelines, not a general scraping API. X's Terms of Service prohibit scraping without express written permission and prohibit working around technical limits; public access is not treated as permission for unrestricted collection or redistribution.
+
+### Paid benchmark boundary
+
+A production source must not be selected without a reproducible benchmark and explicit approval of paid credentials. `scripts/benchmark_x.py` is reserved for that future test; no benchmark has been run.
+
+Official documentation checked on 2026-12-08:
+
+- X API: https://docs.x.com/x-api/getting-started/pricing — pay-per-resource; Post Read listed at USD 0.005 per resource. Rates, quotas and permissions must be rechecked at implementation time.
+- xAI X Search: https://docs.grok.com/developers/tools/x-search — USD 5 per 1,000 posts and USD 10 per 1,000 user profiles fetched, plus model token costs. Date filters use whole UTC dates; `to_date` is exclusive. Retrieved items accumulate across calls and are not deduplicated for billing.
+- xAI API and consumer Grok subscriptions are separate products. Citation support does not itself prove complete post-level traceability; the benchmark must verify IDs, URLs and timestamps in returned data.
+
+## Research limitations
+
+Accessible samples are not complete social opinion. Platform user structures, indexing and availability create bias. Missing collection is not zero discussion. Frequency is not impact or sentiment. Official communication and external discussion must remain distinct. Low-sample results should return `insufficient_data` rather than a confident comparison.
+
+## Roadmap
+
+1. Phase 1: product foundation, explicit DEMO fixtures, configuration and interface tests. Completed locally.
+2. Phase 2: limited real Hacker News and official RSS collection, deterministic matching, source status, evidence links and snapshot validation. Completed locally.
+3. Next: independently reviewed Chinese public media access and more verified official sources; authorized Hugging Face / GitHub / Reddit assessment. Paid X benchmark remains unapproved and unrun.
+4. Deployment: create a public GitHub repository, validate CI scheduling and deploy the already built frontend. Not yet configured.
+5. Later: historical trends, narrative shift and additional AI sectors. Not in V1.
+
+## Contributing
+
+Contributions should improve verifiability before breadth. Do not add guessed source URLs, bypass access controls, commit secrets, or redistribute content prohibited by platform terms. Tests must accompany entity, schema, collection-window, analysis and snapshot changes. No live contribution workflow is open until a public repository is established.

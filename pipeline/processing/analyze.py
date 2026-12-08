@@ -1,0 +1,93 @@
+"""Transparent, rule-based entity and keyword matching. No LLM-generated counts."""
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from typing import Any
+
+SOURCE_TYPES = ("social", "media", "official", "community")
+
+
+def contains_alias(text: str, alias: str) -> list[tuple[int, int]]:
+    """Unicode Chinese substrings; ASCII aliases require token boundaries."""
+    if re.search(r"[\u3400-\u9fff]", alias):
+        pattern = re.escape(alias.casefold())
+    else:
+        pattern = rf"(?<![a-z0-9]){re.escape(alias.casefold())}(?![a-z0-9])"
+    return [(match.start(), match.end()) for match in re.finditer(pattern, text.casefold())]
+
+
+def merge_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    merged: list[list[int]] = []
+    for start, end in sorted(spans):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return [(start, end) for start, end in merged]
+
+
+def match_document(document: dict[str, Any], entities: list[dict[str, Any]], dictionary: dict[str, Any]) -> dict[str, Any]:
+    text = document["title"] if document.get("text_scope") == "title_only" else f"{document['title']}\n{document['text']}"
+    matched_entities = []
+    if document.get("owner_entity"):
+        matched_entities.append(document["owner_entity"])
+    for entity in entities:
+        if any(contains_alias(text, alias) for alias in entity.get("match_aliases", [])):
+            if entity["id"] not in matched_entities:
+                matched_entities.append(entity["id"])
+    matched_terms, keyword_matches = [], {}
+    for term in dictionary["terms"]:
+        spans = [span for alias in term["aliases"] for span in contains_alias(text, alias)]
+        spans = merge_spans(spans)
+        if spans:
+            matched_terms.append(term["id"])
+            keyword_matches[term["id"]] = {
+                "mentions": len(spans),
+                "matched_aliases": sorted({alias for alias in term["aliases"] if contains_alias(text, alias)}),
+            }
+    return {
+        "entity_ids": matched_entities,
+        "keyword_ids": matched_terms,
+        "keyword_matches": keyword_matches,
+        "match_method": "deterministic_rules_v1",
+        "review_status": "rules_applied_not_human_reviewed",
+    }
+
+
+def evidence(document: dict[str, Any]) -> dict[str, Any]:
+    return {"id": document["id"], "title": document["title"], "sourceId": document["source_id"], "source": document["source_name"], "sourceType": document["source_type"], "publishedAt": document["published_at"], "url": document["url"], "entities": document["entity_ids"], "demo": False}
+
+
+def aggregate(documents: list[dict[str, Any]], entities: list[dict[str, Any]], dictionary: dict[str, Any]) -> dict[str, Any]:
+    """Aggregate unique documents per topic; never sum topic docs as totals."""
+    result = {}
+    for region in ("cn", "global"):
+        subset = [doc for doc in documents if doc["discourse_region"] == region and doc.get("entity_ids") and doc.get("keyword_ids")]
+        groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for document in subset:
+            for keyword_id in document["keyword_ids"]:
+                groups[keyword_id].append(document)
+        entity_by_id = {entity["id"]: entity for entity in entities}
+        keywords = []
+        for term in dictionary["terms"]:
+            items = groups.get(term["id"], [])
+            if not items:
+                continue
+            company_counter = Counter(entity for doc in items for entity in set(doc["entity_ids"]))
+            source_counts = {source: sum(doc["source_type"] == source for doc in items) for source in SOURCE_TYPES}
+            model_counter = Counter(model for doc in items for entity in set(doc["entity_ids"]) for model in entity_by_id.get(entity, {}).get("model_aliases", []) if contains_alias(f"{doc['title']}\n{doc['text']}", model))
+            keywords.append({
+                "id": term["id"], "canonical": term["canonical"], "chinese": term.get("chinese"),
+                "aliases": term["aliases"], "documentCount": len(items),
+                "mentionCount": sum(doc["keyword_matches"][term["id"]]["mentions"] for doc in items),
+                "sourceCount": len({doc["source_id"] for doc in items}),
+                "companies": [entity_by_id[entity]["name"] for entity, _ in company_counter.most_common(5)],
+                "models": [model for model, _ in model_counter.most_common(5)],
+                "distribution": source_counts,
+                "evidence": [evidence(doc) for doc in sorted(items, key=lambda item: item["published_at"], reverse=True)],
+                "demo": False, "matchingScope": "title_and_public_summary_when_available",
+            })
+        keywords.sort(key=lambda item: (-item["documentCount"], item["id"]))
+        result[region] = {"region": region, "documents": len(subset), "minimumSample": 1, "comparisonMinimumSample": 10, "keywords": keywords}
+    return result

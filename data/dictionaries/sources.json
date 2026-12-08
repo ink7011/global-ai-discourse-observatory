@@ -1,0 +1,63 @@
+[
+  {
+    "id": "hn_algolia",
+    "name": "Hacker News Search API",
+    "kind": "hacker_news",
+    "source_type": "community",
+    "discourse_region": "global",
+    "enabled": true,
+    "url": "https://hn.algolia.com/api/v1/search_by_date",
+    "allowed_hosts": ["hn.algolia.com"],
+    "access": "public_documented_api",
+    "verification": "official_api_documentation",
+    "policy_url": "https://hn.algolia.com/api",
+    "query_by_entity": true,
+    "notes": "Stories only. Global English-language developer community; not a proxy for Chinese discourse."
+  },
+  {
+    "id": "openai_news_rss",
+    "name": "OpenAI News",
+    "kind": "rss",
+    "source_type": "official",
+    "discourse_region": "global",
+    "owner_entity": "openai",
+    "enabled": true,
+    "url": "https://openai.com/news/rss.xml",
+    "allowed_hosts": ["openai.com"],
+    "expected_channel_host": "openai.com",
+    "access": "public_rss",
+    "verification": "official_domain_self_declared_feed",
+    "policy_url": "https://openai.com/robots.txt",
+    "notes": "Title and feed summary only; full article text is not scraped."
+  },
+  {
+    "id": "qwen_blog_rss",
+    "name": "Qwen Blog",
+    "kind": "rss",
+    "source_type": "official",
+    "discourse_region": "cn",
+    "owner_entity": "alibaba_qwen",
+    "enabled": true,
+    "url": "https://qwenlm.github.io/blog/index.xml",
+    "allowed_hosts": ["qwenlm.github.io"],
+    "expected_channel_host": "qwenlm.github.io",
+    "access": "public_rss",
+    "verification": "official_project_domain_self_declared_feed",
+    "policy_url": "https://qwenlm.github.io/robots.txt",
+    "notes": "Chinese team official communication published in English. Assigned to the China source region; this is not a measure of Chinese-language public opinion."
+  },
+  {
+    "id": "qbitai_feed",
+    "name": "量子位",
+    "kind": "rss",
+    "source_type": "media",
+    "discourse_region": "cn",
+    "enabled": false,
+    "url": "https://www.qbitai.com/feed",
+    "allowed_hosts": ["www.qbitai.com"],
+    "access": "not_authorized",
+    "verification": "public_feed_verified_but_local_access_forbidden",
+    "policy_url": "https://www.qbitai.com/robots.txt",
+    "notes": "Observed 2026-12-08: direct collection returned HTTP 403. Public robots.txt retrieved through web preview disallows /wp-admin/, not /feed. Feed remains disabled pending an accessible, permitted route; no bypass attempted."
+  }
+]

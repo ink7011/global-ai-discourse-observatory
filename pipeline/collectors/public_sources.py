@@ -1,0 +1,122 @@
+"""Low-volume, public RSS and Hacker News API collectors (stdlib only)."""
+from __future__ import annotations
+
+import json
+import socket
+from typing import Any
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+
+from pipeline.processing.normalize import make_document, parse_datetime
+
+USER_AGENT = "SHUAMONE-Observatory/0.2 (public RSS and documented API research)"
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def fetch_url(url: str, opener=urlopen, max_bytes: int = 2_000_000) -> bytes:
+    """Fetch only a configured HTTPS endpoint; reject oversized responses."""
+    if urlsplit(url).scheme != "https":
+        raise ValueError("Only HTTPS collection is permitted")
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/json, application/xml"})
+    with opener(request, timeout=25) as response:
+        content_length = response.headers.get("Content-Length")
+        if content_length and int(content_length) > max_bytes:
+            raise ValueError("Response exceeds collection size limit")
+        payload = response.read(max_bytes + 1)
+        if len(payload) > max_bytes:
+            raise ValueError("Response exceeds collection size limit")
+        return payload
+
+
+def child_text(node: ElementTree.Element, name: str) -> str:
+    return (node.findtext(name) or "").strip()
+
+
+def parse_rss(payload: bytes, source: dict[str, Any], collected_at: str) -> list[dict[str, Any]]:
+    """Collect RSS/Atom metadata and supplied summary, never scrape full articles."""
+    root = ElementTree.fromstring(payload)
+    if root.tag == "rss":
+        channel = root.find("channel")
+        if channel is None:
+            raise ValueError("Invalid RSS channel")
+        channel_link = child_text(channel, "link")
+        items = channel.findall("item")
+        field_map = lambda item: (child_text(item, "title"), child_text(item, "link"), child_text(item, "pubDate") or child_text(item, "{http://purl.org/dc/elements/1.1/}date"), child_text(item, "description"), child_text(item, "guid") or child_text(item, "link"))
+    elif root.tag == f"{ATOM}feed":
+        channel_link = next((link.get("href", "") for link in root.findall(f"{ATOM}link") if link.get("rel", "alternate") == "alternate"), "")
+        items = root.findall(f"{ATOM}entry")
+        field_map = lambda item: (child_text(item, f"{ATOM}title"), next((link.get("href", "") for link in item.findall(f"{ATOM}link") if link.get("rel", "alternate") == "alternate"), ""), child_text(item, f"{ATOM}published") or child_text(item, f"{ATOM}updated"), child_text(item, f"{ATOM}summary") or child_text(item, f"{ATOM}content"), child_text(item, f"{ATOM}id"))
+    else:
+        raise ValueError("Endpoint did not return RSS or Atom XML")
+    expected_host = source.get("expected_channel_host")
+    if not expected_host or urlsplit(channel_link).hostname != expected_host:
+        raise ValueError("Feed identity does not match the verified source")
+    documents = []
+    for item in items:
+        title, url, published_at, text, external_id = field_map(item)
+        if not url or not published_at:
+            continue
+        documents.append(make_document(
+            source_id=source["id"], source_name=source["name"], source_type=source["source_type"],
+            external_id=external_id or url, url=url, title=title, text=text,
+            published_at=published_at, collected_at=collected_at,
+            discourse_region=source["discourse_region"], owner_entity=source.get("owner_entity"),
+        ))
+    return documents
+
+
+def parse_hacker_news(payload: bytes, source: dict[str, Any], collected_at: str, query: str) -> list[dict[str, Any]]:
+    """Map story-level API hits to stable HN item URLs."""
+    response = json.loads(payload)
+    if not isinstance(response.get("hits"), list):
+        raise ValueError("Hacker News response has no hits array")
+    documents = []
+    for hit in response["hits"]:
+        if not hit.get("objectID") or not hit.get("created_at") or not hit.get("title"):
+            continue
+        story_text = hit.get("story_text") or ""
+        url = f"https://news.ycombinator.com/item?id={hit['objectID']}"
+        documents.append(make_document(
+            source_id=source["id"], source_name=source["name"], source_type="community",
+            external_id=str(hit["objectID"]), url=url, title=hit["title"], text=story_text,
+            published_at=hit["created_at"], collected_at=collected_at,
+            discourse_region="global", language="en", retrieval_query=query,
+        ))
+    return documents
+
+
+def collect_source(source: dict[str, Any], *, window_start: str, window_end: str,
+                   collected_at: str, entities: list[dict[str, Any]], opener=urlopen) -> dict[str, Any]:
+    """Return a source-scoped result; failures never become zero-document success."""
+    base: dict[str, Any] = {"source_id": source["id"], "source_name": source["name"], "source_type": source["source_type"], "status": "failed", "documents": [], "collected_at": collected_at, "request_count": 0}
+    if not source.get("enabled"):
+        return {**base, "status": "not_integrated", "reason": source.get("notes", "Source is disabled")}
+    if urlsplit(source["url"]).hostname not in source.get("allowed_hosts", []):
+        return {**base, "error": "Configured host is not on this source's allowlist"}
+    try:
+        if source["kind"] == "rss":
+            payload = fetch_url(source["url"], opener)
+            documents = parse_rss(payload, source, collected_at)
+            base["request_count"] = 1
+        elif source["kind"] == "hacker_news":
+            start_timestamp = int(parse_datetime(window_start).timestamp())
+            end_timestamp = int(parse_datetime(window_end).timestamp())
+            documents = []
+            for entity in entities:
+                if not entity.get("active"):
+                    continue
+                query = entity["name"]
+                params = urlencode({"query": query, "tags": "story", "hitsPerPage": 100, "numericFilters": f"created_at_i>={start_timestamp},created_at_i<{end_timestamp}"})
+                payload = fetch_url(f"{source['url']}?{params}", opener)
+                documents.extend(parse_hacker_news(payload, source, collected_at, query))
+                base["request_count"] += 1
+        else:
+            raise ValueError("Unsupported collector kind")
+        start, end = parse_datetime(window_start), parse_datetime(window_end)
+        documents = [doc for doc in documents if start <= parse_datetime(doc["published_at"]) < end]
+        return {**base, "status": "ok", "documents": documents, "raw_document_count": len(documents)}
+    except (HTTPError, URLError, TimeoutError, socket.timeout, json.JSONDecodeError, ElementTree.ParseError, ValueError, OSError) as error:
+        status = error.code if isinstance(error, HTTPError) else None
+        return {**base, "error": str(error), "http_status": status}

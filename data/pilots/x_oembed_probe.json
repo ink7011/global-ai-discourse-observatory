@@ -1,0 +1,12 @@
+{
+  "data_status": "not_collected",
+  "is_production_data": false,
+  "source_type": "social",
+  "platform": "x",
+  "access_method": "official_oembed",
+  "collected_at": "2026-12-08T03:34:44.637435+00:00",
+  "documents": [],
+  "valid_document_count": 0,
+  "status": "not_integrated",
+  "reason": "No verified official X account URLs are configured. No request was sent."
+}
