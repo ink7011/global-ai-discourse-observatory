@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "status": "observed_workflow_records",
+  "scheduleStatus": "not_yet_observed",
+  "successfulScheduleStatus": "not_yet_observed",
+  "records": [
+    {
+      "runId": "48026604246",
+      "event": "workflow_dispatch",
+      "outcome": "success",
+      "runStartedAt": "2026-12-08T09:10:03Z",
+      "runUrl": "https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/48026604246",
+      "observationDate": "2026-12-08",
+      "publicationStatus": "existing_snapshot_verified",
+      "scheduleEvidence": "manual_dispatch_not_schedule_evidence"
+    }
+  ],
+  "scope": "Only real workflow executions committed by GitHub Actions. A configured cron is not proof that it ran."
+}
