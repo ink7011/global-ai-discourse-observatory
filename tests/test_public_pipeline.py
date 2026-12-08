@@ -247,6 +247,14 @@ class SnapshotTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Incomplete"):
                 summarize_annotations(sample_path, path / f"{sample_path.stem}.reviewer-a.csv", path / f"{sample_path.stem}.reviewer-b.csv")
             rows[0]["entityDecision"] = "not_supported"
+            invalid_rows = [dict(annotation) for annotation in rows]
+            invalid_rows[0]["reviewedAt"] = "not-a-date"
+            with (path / "invalid-date.csv").open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(invalid_rows)
+            with self.assertRaisesRegex(ValueError, "timezone-aware ISO"):
+                summarize_annotations(sample_path, path / "reviewer-a.csv", path / "invalid-date.csv")
             rows[0]["reviewerId"] = "A"
             with (path / "reviewer-b.csv").open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")

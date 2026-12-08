@@ -5,7 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
-from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +37,12 @@ def read_annotations(path: Path, sample_id: str) -> dict[str, dict[str, str]]:
             raise ValueError(f"Incomplete or invalid human annotation: {row['id']}")
         if row["scopeConfirmed"] != "yes" or row["fullTextReviewed"] != "no":
             raise ValueError("Review must confirm visible title/summary scope, not claim full-text review")
+        try:
+            reviewed_at = datetime.fromisoformat(row["reviewedAt"].strip().replace("Z", "+00:00"))
+        except ValueError as error:
+            raise ValueError("reviewedAt must be a timezone-aware ISO timestamp") from error
+        if reviewed_at.tzinfo is None:
+            raise ValueError("reviewedAt must be a timezone-aware ISO timestamp")
         for key, decision_key in (("entityCorrection", "entityDecision"), ("topicCorrection", "topicDecision")):
             if row[key].strip() and row[decision_key] != "not_supported":
                 raise ValueError("Corrections require a not_supported decision and documented note")
@@ -66,7 +72,11 @@ def summarize_annotations(
         raise ValueError("Duplicate document in frozen sample")
     first = read_annotations(reviewer_a, sample_id)
     second = read_annotations(reviewer_b, sample_id)
-    if {row["reviewerId"].strip() for row in first.values()} & {row["reviewerId"].strip() for row in second.values()}:
+    first_reviewers = {row["reviewerId"].strip() for row in first.values()}
+    second_reviewers = {row["reviewerId"].strip() for row in second.values()}
+    if len(first_reviewers) != 1 or len(second_reviewers) != 1:
+        raise ValueError("Each annotation file must use exactly one human reviewer ID")
+    if first_reviewers & second_reviewers:
         raise ValueError("Two distinct human reviewer IDs are required")
     if set(first) != expected_ids or set(second) != expected_ids:
         raise ValueError("Both reviewers must independently annotate the same complete sample")
