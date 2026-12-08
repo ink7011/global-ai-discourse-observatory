@@ -13,7 +13,7 @@ export function RegionalObservation({ region, onSelect }: { region: RegionalData
   return (
     <article className="border border-[#dfe5ee] bg-white" data-testid={`region-${region.region}`}>
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#e5eaf1] p-7">
-        <div><div className="flex items-center gap-3"><span className={`size-2 rounded-full ${region.region === "cn" ? "bg-[#315ddd]" : "bg-[#6aabb9]"}`} /><h3 className="serif text-[27px]">{region.region === "cn" ? "China Discourse" : "Global Discourse"}</h3><span className="demo-chip">OBSERVED</span></div><p className="mt-2 text-[11px] text-[#8290a3]">{region.region === "cn" ? "中国来源区域 · 官方 Feed / 官方索引 / 中文科技媒体" : "Global source community · includes discussion of Chinese teams"}</p></div>
+        <div><div className="flex items-center gap-3"><span className={`size-2 rounded-full ${region.region === "cn" ? "bg-[#315ddd]" : "bg-[#6aabb9]"}`} /><h3 className="serif text-[27px]">{region.region === "cn" ? "China Discourse" : "Global Discourse"}</h3><span className="demo-chip">OBSERVED</span></div><p className="mt-2 text-[11px] text-[#8290a3]">{region.region === "cn" ? "中国来源空间 · 官方发布与媒体候选，不等于中国公众意见" : "Global source space · includes discussion of Chinese teams"}</p></div>
         <button className="flex items-center gap-1 text-[10px] text-[#7a879a] hover:text-[#315ddd]">Matched documents <span className="ml-1 text-[13px] font-medium text-[#42556f]">{region.documents.toLocaleString()}</span><ArrowUpRight size={12} /></button>
       </div>
       <div className="flex flex-wrap gap-1 border-b border-[#e5eaf1] px-7 py-4" role="group" aria-label={`${region.region} source filter`}>

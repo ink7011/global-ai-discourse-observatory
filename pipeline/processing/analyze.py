@@ -120,6 +120,13 @@ def aggregate(documents: list[dict[str, Any]], entities: list[dict[str, Any]], d
                 "demo": False, "matchingScope": "title_and_public_summary_when_available",
             })
         keywords.sort(key=lambda item: (-item["documentCount"], item["id"]))
-        comparison_ready = len(subset) >= 10 and {doc["source_type"] for doc in subset}.issuperset({"media", "community"})
-        result[region] = {"region": region, "documents": len(subset), "minimumSample": 1, "comparisonMinimumSample": 10, "comparisonStatus": "available" if comparison_ready else "insufficient_data", "keywords": keywords}
+        collection_types = {
+            document["source_type"]
+            for document in documents
+            if document["discourse_region"] == region
+        }
+        comparison_ready = len(subset) >= 10 and collection_types.issuperset({"media", "community"})
+        composition = {source: sum(doc["source_type"] == source for doc in subset) for source in SOURCE_TYPES}
+        reason = None if comparison_ready else f"Requires at least 10 entity/topic documents and both media and community source-space evidence. Current entity/topic sample has {len(subset)} documents; source-space composition: media={'yes' if 'media' in collection_types else 'no'}, community={'yes' if 'community' in collection_types else 'no'}."
+        result[region] = {"region": region, "documents": len(subset), "minimumSample": 1, "comparisonMinimumSample": 10, "comparisonStatus": "available" if comparison_ready else "insufficient_data", "comparisonEvidence": {"sourceTypes": {source: source in collection_types for source in ("media", "community")}, "scope": "source_space_evidence"}, "comparisonReason": reason, "keywords": keywords}
     return result

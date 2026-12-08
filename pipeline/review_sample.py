@@ -114,8 +114,8 @@ def create_review_sample(snapshot_path: Path, output: Path) -> dict[str, Any]:
     snapshot = json.loads(serialized)
     if snapshot.get("dataMode") != "OBSERVED":
         raise ValueError("Only real observed snapshots may be reviewed")
-    if snapshot.get("version") != "phase-4-observed" or not snapshot.get("reviewDocuments"):
-        raise ValueError("Phase 4 annotation requires retained review text and match details")
+    if snapshot.get("version") not in {"phase-4-observed", "phase-5-observed"} or not snapshot.get("reviewDocuments"):
+        raise ValueError("Detailed annotation requires retained review text and match details")
     rows = sample_documents(snapshot)
     digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
     identifier = sample_id(digest, rows)

@@ -19,10 +19,11 @@ export function Header({ onAbout }: { onAbout: () => void }) {
           <a href="#regions" className="transition hover:text-[#315ddd]">Regional discourse</a>
           <a href="#comparison" className="transition hover:text-[#315ddd]">Cross-market</a>
           <a href="#sources" className="transition hover:text-[#315ddd]">Data sources</a>
+          <a href="#research" className="transition hover:text-[#315ddd]">Research access</a>
           <button onClick={onAbout} className="transition hover:text-[#315ddd]">Methodology</button>
         </nav>
         <div className="flex items-center gap-4">
-          <span className="hidden text-[10px] tracking-[.1em] text-[#7b8798] lg:block">OPEN RESEARCH · V1.0</span>
+          <span className="hidden text-[10px] tracking-[.1em] text-[#7b8798] lg:block">OPEN RESEARCH · PHASE 5</span>
           <button onClick={onAbout} className="soft-button h-9 shrink-0 px-3 text-[11px]"><Database size={13} /><span className="hidden sm:inline">About the data</span><span className="sm:hidden">Data</span><ArrowUpRight size={13} /></button>
           <button className="p-1 md:hidden" onClick={onAbout} aria-label="Open methodology"><Menu size={19} /></button>
         </div>
@@ -47,7 +48,7 @@ export function Methodology({ open, onClose, metadata }: { open: boolean; onClos
             ["04", "An auditable foundation", "Statistics are deterministic. LLMs may assist classification or summaries, but never invent frequencies or alter verified counts."],
           ].map(([number, title, text]) => <div key={number} className="flex gap-5"><span className="mt-1 font-mono text-[10px] text-[#315ddd]">{number}</span><div><h3 className="text-[14px] font-medium">{title}</h3><p className="mt-2 text-[12px] leading-6 text-[#788396]">{text}</p></div></div>)}
         </div>
-        <div className="mt-10 rounded-[5px] bg-[#eef4fc] p-5 text-[12px] leading-6 text-[#526b8b]"><Database className="mb-3" size={18} /><strong>Current status: Phase 4 / observed public sample.</strong><br />{metadata.activeSources} sources responded successfully; {metadata.verifiedDocuments} documents matched entity and topic rules in the {metadata.window.days}-day UTC window. Sources, links and matching limitations are visible on this page.</div>
+        <div className="mt-10 rounded-[5px] bg-[#eef4fc] p-5 text-[12px] leading-6 text-[#526b8b]"><Database className="mb-3" size={18} /><strong>Current status: Phase 5 / observed public sample.</strong><br />{metadata.activeSources} sources responded successfully; {metadata.verifiedDocuments} documents matched at least one target entity in the {metadata.window.days}-day UTC window. Regional topic counts use the narrower entity-and-topic intersection. Sources, evidence links and matching limitations remain visible.</div>
         <a href="https://docs.x.com/x-api/getting-started/pricing" target="_blank" rel="noreferrer" className="mt-8 flex items-center justify-between border-b border-[#e1e6ed] pb-4 text-[12px] hover:text-[#315ddd]">Official X API pricing reference <ArrowUpRight size={14} /></a>
       </aside>
     </div>

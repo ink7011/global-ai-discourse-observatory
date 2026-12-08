@@ -72,7 +72,47 @@ export type RegionalData = {
   minimumSample: number;
   comparisonMinimumSample: number;
   comparisonStatus: "available" | "insufficient_data";
+  comparisonEvidence?: {
+    sourceTypes: Partial<Record<SourceType, boolean>>;
+    scope: "source_space_evidence";
+  };
+  comparisonReason?: string;
   keywords: Keyword[];
+};
+
+export type SnapshotHistory = {
+  observationDate: string;
+  lastSuccessfulUpdate: string;
+  entityMatchedDocuments: number;
+  entityAndTopicDocuments: Record<Region, number>;
+  activeSources: number;
+  comparisonStatus: "available" | "insufficient_data";
+  sha256: string;
+  url: string;
+};
+
+export type HistoryIndex = {
+  trendStatus: "insufficient_data" | "multiple_observations_available";
+  trendNote: string;
+  snapshots: SnapshotHistory[];
+};
+
+export type WorkflowRecord = {
+  runId: string;
+  event: "schedule" | "workflow_dispatch";
+  outcome: "success" | "failure" | "cancelled";
+  runStartedAt: string;
+  runUrl: string;
+  observationDate: string;
+  publicationStatus: string;
+  scheduleEvidence: string;
+};
+
+export type WorkflowIndex = {
+  status: string;
+  scheduleStatus: string;
+  successfulScheduleStatus: string;
+  records: WorkflowRecord[];
 };
 
 export const sourceTypeLabels: Record<SourceType, string> = {

@@ -37,7 +37,7 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
         coverage.append({
             "id": source["id"], "name": source["name"], "sourceType": source["source_type"],
             "region": source["discourse_region"], "status": result["status"],
-            "enabled": bool(source.get("enabled")), "integrated": True,
+            "enabled": bool(source.get("enabled")), "integrated": bool(source.get("enabled")),
             "documentCount": len(matched),
             "lastSuccessfulCollection": collected_at_for(source_results, source["id"]) if result["status"] == "ok" else None,
             "url": source.get("policy_url"), "notes": source.get("notes", ""),
@@ -47,7 +47,7 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
     comparable = all(regional[region]["comparisonStatus"] == "available" for region in ("cn", "global"))
     latest_articles = sorted(documents, key=lambda item: (item["published_at"], item["id"]), reverse=True)[:60]
     return {
-        "schemaVersion": "1.0", "version": "phase-4-observed",
+        "schemaVersion": "1.0", "version": "phase-5-observed",
         "dataMode": "OBSERVED", "isRealCollection": True,
         "observationDate": window_end.date().isoformat(),
         "lastSuccessfulUpdate": window_end.isoformat().replace("+00:00", "Z"),

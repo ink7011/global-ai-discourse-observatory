@@ -6,7 +6,17 @@
 - Public site: https://global-ai-discourse-observatory.vercel.app
 - License: MIT
 
-## Status: Phase 4 — Chinese media sample and auditable human review
+## Status: Phase 5 — public research access and verifiable operations
+
+### Phase 5 implementation — 2026-12-08
+
+- **Read-only evidence API:** `/api/v1/evidence` supports `q`, `sourceType`, `region`, `limit` (1–100), `offset` and `format=csv`. It searches only the **60 retained evidence records** in the formal 2026-12-08 snapshot, not the complete 360-document matched corpus. It never silently substitutes the isolated 367-document Phase 4 candidate.
+- **Published history:** `/data/history.json` indexes formal immutable observations only; `/api/v1/snapshots/YYYY-MM-DD` returns a published dated snapshot with its SHA-256 in `X-Content-SHA256`. One observation is available, so the interface intentionally shows **no trend chart**. Unpublished dates return 404 rather than a future or synthetic snapshot.
+- **Real workflow records:** `/data/runs.json` contains only records committed by actual Actions runs. `pipeline/workflow_record.py` distinguishes `schedule` from `workflow_dispatch`, preserves failures, links to the real run, and never treats a configured cron as proof of execution. The initial index has no committed execution records; the two earlier manual successes remain verifiable in the public Actions log. Natural cron is still **`not_yet_observed`**.
+- **Build before publication:** a new-date workflow now collects a candidate, verifies the existing frontend against the current published latest, builds it, then independently validates and publishes the candidate. This avoids replacing known-good production data before the frontend/build gate. Final deployment of the new snapshot is still a subsequent Vercel run and is not implied by a successful Actions job.
+- **Stronger publication invariants:** in-window timestamps, enabled/disabled source status, actual successful-source count, regional unique topic documents, and any complete review ledger must agree. Full review ledgers must contain every entity-matched document and cannot be labeled human-reviewed by rules alone. Legacy history remains byte-identical and is verified read-only under its retained schema.
+- **Clear comparison composition:** new candidates retain Media and Community **source-space evidence**, including entity-matched documents that did not hit a topic. This corrects the overly narrow interpretation that a source type itself had to match a topic. The 2026-12-08 formal history lacks this metadata and is not rewritten; its conservative `insufficient_data` fallback remains.
+- **Interface corrections:** Phase 5 version labels are consistent; `verifiedDocuments` is labeled entity-linked rather than entity-and-topic-matched; the comparison empty state explains both minimum sample and source-composition requirements. The evidence ledger supports search, source filters, progressive display, filtered CSV, complete retained JSON download and dictionary links.
 
 The production product continues to read the immutable **OBSERVED** snapshot; synthetic DEMO fixtures remain isolated in `lib/demo-data.ts` and are used only by isolated tests.
 
@@ -120,8 +130,9 @@ Accessible samples are not complete social opinion. Platform user structures, in
 3. Phase 3: verified InfoQ / Hugging Face RSS metadata and DeepSeek official-index parsing; reproducible quality sample and explicit source-composition comparison guard. Same-day output is isolated in `data/review/`; history is not rewritten.
 4. Phase 4: verified GeekPark title-only Chinese media collection, explicit disabled-source audits and two-reviewer annotation workflow. Same-day output remains isolated in `data/review/`; no human agreement is claimed before two real reviewers finish.
 5. Next: broader representative Chinese media/community coverage, an authorized OAuth Reddit assessment if separately approved, completed independent annotation and adjudication. Paid X remains unapproved and unrun.
-6. Deployment: public GitHub repository and Vercel production deployment are live. The first manual Actions collection/build run succeeded; a separate publisher permission check tests future snapshot pushes without fabricating a future observation. Recurring scheduler behavior remains subject to subsequent UTC runs.
-7. Later: historical trends, narrative shift and additional AI sectors. Not in V1.
+5a. Phase 5: public evidence/history APIs, filtered CSV downloads, immutable-history indexing, source-space composition metadata, actual workflow records and corrected interface semantics. One-day history and the natural-schedule boundary remain explicit.
+6. Next: representative Chinese media/community coverage, an authorized OAuth Reddit assessment if separately approved, completed independent annotation and adjudication. Paid X remains unapproved and unrun.
+7. Later: historical trends and narrative shift require multiple comparable observations. Entity-level research views and continuous scheduler/deployment monitoring remain unfinished. Additional AI sectors are outside the fixed 10-China/13-global scope.
 
 ## Contributing
 

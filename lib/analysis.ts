@@ -1,5 +1,15 @@
 import type { Keyword, RegionalData, SourceType } from "./types.ts";
 
+export function filterEvidence<T extends { title: string; source: string; sourceId?: string; sourceType: SourceType; entities?: string[] }>(
+  documents: T[], query: string, source: SourceType | "all",
+) {
+  const normalized = query.trim().toLocaleLowerCase();
+  return documents.filter((document) => {
+    if (source !== "all" && document.sourceType !== source) return false;
+    return !normalized || [document.title, document.source, document.sourceId ?? "", ...(document.entities ?? [])].join(" ").toLocaleLowerCase().includes(normalized);
+  });
+}
+
 export function filterKeywords(region: RegionalData, source: SourceType | "all") {
   const threshold = region.minimumSample;
   return region.keywords

@@ -26,7 +26,7 @@ export function Introduction({ metadata, onSelect }: { metadata: Snapshot; onSel
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4">
           <Metric label="Observation date" value={metadata.observationDate} note="UTC collection window" />
-          <Metric label="Matched documents" value={String(metadata.verifiedDocuments)} note="Entity-linked, topic-matched" />
+          <Metric label="Entity-linked documents" value={String(metadata.verifiedDocuments)} note="Unique entity matches; topic subset is regional" />
           <Metric label="Active sources" value={String(metadata.activeSources)} note={`${metadata.integratedSources} enabled integrations`} />
           <Metric label="Data coverage" value="PARTIAL" note="Public sources only" highlight />
         </div>

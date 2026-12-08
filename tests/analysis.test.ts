@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { attentionGap, filterKeywords } from "../lib/analysis.ts";
+import { attentionGap, filterEvidence, filterKeywords } from "../lib/analysis.ts";
+import observed from "../public/data/latest.json" with { type: "json" };
+import history from "../public/data/history.json" with { type: "json" };
+import runs from "../public/data/runs.json" with { type: "json" };
 import { regionalData } from "../lib/demo-data.ts";
 import type { RegionalData } from "../lib/types.ts";
 
@@ -40,6 +43,25 @@ test("insufficient samples cannot produce an attention gap", () => {
   assert.equal(attentionGap(small, regionalData.global, "reasoning"), null);
   const officialOnly: RegionalData = { ...regionalData.cn, comparisonStatus: "insufficient_data" };
   assert.equal(attentionGap(officialOnly, regionalData.global, "open-source"), null);
+});
+
+test("public evidence filtering and download indexes preserve observed boundaries", () => {
+  assert.equal(observed.dataMode, "OBSERVED");
+  assert.equal(observed.verifiedDocuments, 360);
+  assert.equal(observed.documents.length, 60);
+  const source = observed.sources.find((item) => item.id === "hn_algolia");
+  assert.ok(source);
+  const evidence = observed.documents as import("../lib/types.ts").Evidence[];
+  const community = filterEvidence(evidence, source.name, "community");
+  assert.ok(community.length > 0);
+  assert.ok(community.every((item) => item.sourceId === source.id));
+  assert.equal(filterEvidence(evidence, "definitely-no-such-document", "all").length, 0);
+  assert.equal(history.snapshots.length, 1);
+  assert.equal(history.trendStatus, "insufficient_data");
+  assert.equal(history.snapshots[0].observationDate, observed.observationDate);
+  assert.equal(history.snapshots[0].entityMatchedDocuments, observed.verifiedDocuments);
+  assert.equal(runs.scheduleStatus, "not_yet_observed");
+  assert.equal(runs.records.length, 0);
 });
 
 test("missing cross-market terms return no comparison", () => {

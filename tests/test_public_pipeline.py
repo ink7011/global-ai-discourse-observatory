@@ -11,7 +11,8 @@ from pipeline.processing.normalize import deduplicate, make_document
 from pipeline.review_report import summarize_annotations
 from pipeline.review_sample import create_review_sample, sample_documents
 from pipeline.run import build_snapshot
-from pipeline.storage.publish import assert_published_snapshot_current, publish_snapshot, validate_snapshot
+from pipeline.storage.publish import assert_public_copies, assert_published_snapshot_current, build_history_index, publish_snapshot, validate_snapshot, write_history_index
+from pipeline.workflow_record import record_run
 
 COLLECTED_AT = "2026-12-08T00:00:00Z"
 SOURCE = {"id": "qwen_blog_rss", "name": "Qwen Blog", "source_type": "official", "discourse_region": "cn", "owner_entity": "alibaba_qwen", "expected_channel_host": "qwenlm.github.io", "allowed_hosts": ["qwenlm.github.io"]}
@@ -152,7 +153,7 @@ class SnapshotTest(unittest.TestCase):
         source = {**SOURCE, "enabled": True}
         configured_sources = json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text())
         sources = [{**candidate} for candidate in configured_sources]
-        results = [{"source_id": candidate["id"], "status": "ok" if candidate["id"] == source["id"] else "not_integrated", "collected_at": COLLECTED_AT} for candidate in sources]
+        results = [{"source_id": candidate["id"], "status": "not_integrated" if not candidate.get("enabled") else "ok", "collected_at": COLLECTED_AT} for candidate in sources]
         return build_snapshot(documents=[matched_document], sources=sources, entities=ENTITIES, dictionary=DICTIONARY, window_start=datetime(2026, 12, 7, tzinfo=timezone.utc), window_end=datetime(2026, 12, 8, tzinfo=timezone.utc), source_results=results)
 
     def test_dated_snapshot_is_not_silently_overwritten(self):
@@ -279,6 +280,71 @@ class SnapshotTest(unittest.TestCase):
             snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "retained review text"):
                 create_review_sample(snapshot_path, path / "sample.csv")
+
+    def test_publication_rejects_invalid_window_or_inconsistent_complete_ledger(self):
+        sources = json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text())
+        snapshot = self.snapshot()
+        snapshot["documents"][0]["publishedAt"] = "2026-12-09T00:00:00Z"
+        with self.assertRaisesRegex(ValueError, "in-window|window"):
+            validate_snapshot(snapshot, sources)
+        snapshot = self.snapshot()
+        snapshot["reviewDocuments"][0]["topics"] = []
+        with self.assertRaisesRegex(ValueError, "complete review ledger"):
+            validate_snapshot(snapshot, sources)
+        snapshot = self.snapshot()
+        snapshot["regions"]["cn"]["documents"] = 2
+        with self.assertRaisesRegex(ValueError, "unique entity/topic evidence"):
+            validate_snapshot(snapshot, sources)
+        snapshot = self.snapshot()
+        snapshot["activeSources"] = 2
+        with self.assertRaisesRegex(ValueError, "Active source count"):
+            validate_snapshot(snapshot, sources)
+
+    def test_history_index_includes_only_formal_observations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            dated = publish_snapshot(self.snapshot(), path, latest_path=path / "latest.json")
+            index = build_history_index(path, path / "latest.json")
+            self.assertEqual(index["trendStatus"], "insufficient_data")
+            self.assertEqual(index["snapshots"][0]["observationDate"], "2026-12-08")
+            self.assertEqual(index["snapshots"][0]["url"], "/api/v1/snapshots/2026-12-08")
+            self.assertEqual(index["snapshots"][0].keys(), {"observationDate", "lastSuccessfulUpdate", "entityMatchedDocuments", "entityAndTopicDocuments", "activeSources", "comparisonStatus", "sha256", "url"})
+            self.assertNotIn("reviewDocuments", index["snapshots"][0])
+            public = path / "public" / "history.json"
+            write_history_index(path, public, path / "latest.json")
+            (public.parent / "latest.json").write_bytes((path / "latest.json").read_bytes())
+            assert_public_copies(path, path / "latest.json", public)
+            copy = public.parent / "snapshots" / "2026-12-08.json"
+            copy.write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "immutable digest"):
+                assert_public_copies(path, path / "latest.json", public)
+            with self.assertRaisesRegex(ValueError, "differs from history"):
+                write_history_index(path, public, path / "latest.json")
+            copy.write_bytes(dated.read_bytes())
+            (path / "2026-13-01.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "filenames"):
+                build_history_index(path, path / "latest.json")
+            self.assertTrue(dated.exists())
+
+    def test_workflow_records_distinguish_schedule_and_manual_dispatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            parameters = dict(run_id="48000000001", run_started_at="2026-12-08T08:00:00Z", run_url="https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/48000000001", observation_date="2026-12-08", outcome="success", publication_status="existing_snapshot_verified", collection_status="success", frontend_status="success", commit_sha="abc123", destination=path, public_index=path / "public" / "runs.json")
+            record = record_run(event="workflow_dispatch", **parameters)
+            self.assertEqual(record["scheduleEvidence"], "manual_dispatch_not_schedule_evidence")
+            index = json.loads((path / "manifest.json").read_text())
+            self.assertEqual(index["scheduleStatus"], "not_yet_observed")
+            record_run(**{**parameters, "run_id": "48000000002", "run_url": "https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/48000000002", "event": "schedule", "outcome": "failure"})
+            index = json.loads((path / "public" / "runs.json").read_text())
+            self.assertEqual(index["scheduleStatus"], "natural_schedule_observed")
+            self.assertEqual(index["successfulScheduleStatus"], "not_yet_observed")
+            self.assertEqual(index["records"][0]["outcome"], "failure")
+            self.assertFalse(index["records"][0]["event"] == "workflow_dispatch")
+            record_run(event="workflow_dispatch", **parameters)
+            with self.assertRaisesRegex(ValueError, "idempotent retry"):
+                record_run(**{**parameters, "event": "workflow_dispatch", "outcome": "failure"})
+            with self.assertRaisesRegex(ValueError, "match its GitHub run ID"):
+                record_run(**{**parameters, "run_id": "48000000003", "event": "schedule"})
 
     def test_registry_extension_does_not_require_rewriting_published_history(self):
         snapshot = self.snapshot()

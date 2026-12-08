@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "dataMode": "OBSERVED",
+  "scope": "Formally published immutable snapshots only; review candidates are excluded.",
+  "trendStatus": "insufficient_data",
+  "trendNote": "Two dates alone do not establish a trend. Differences must account for source and window changes.",
+  "latestObservationDate": "2026-12-08",
+  "snapshots": [
+    {
+      "observationDate": "2026-12-08",
+      "lastSuccessfulUpdate": "2026-12-08T04:04:00Z",
+      "entityMatchedDocuments": 360,
+      "entityAndTopicDocuments": {
+        "cn": 0,
+        "global": 72
+      },
+      "activeSources": 3,
+      "comparisonStatus": "insufficient_data",
+      "sha256": "92eeede73fbeaa9f1b29433aa38a28d5fad4f668e8adad3782e3fadd222a252d",
+      "url": "/api/v1/snapshots/2026-12-08"
+    }
+  ]
+}

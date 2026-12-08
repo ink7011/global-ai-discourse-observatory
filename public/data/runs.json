@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "status": "no_committed_workflow_records",
+  "scheduleStatus": "not_yet_observed",
+  "successfulScheduleStatus": "not_yet_observed",
+  "records": [],
+  "scope": "Only real workflow executions committed by GitHub Actions appear here. A configured cron is not proof that it ran; previous manual successes are recorded in README and the public Actions log."
+}

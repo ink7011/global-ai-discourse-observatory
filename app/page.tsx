@@ -8,8 +8,11 @@ import { KeywordDetail } from "./components/KeywordDetail";
 import { Comparison } from "./components/Comparison";
 import { SourceList, Footer } from "./components/SourceList";
 import { EvidenceList } from "./components/EvidenceList";
+import { ResearchAccess } from "./components/ResearchAccess";
 import { getObservatoryData } from "../lib/data";
-import type { Keyword, Region } from "../lib/types";
+import history from "../public/data/history.json";
+import runs from "../public/data/runs.json";
+import type { HistoryIndex, Keyword, Region, WorkflowIndex } from "../lib/types";
 
 export default function Home() {
   const { metadata, regions, documents } = getObservatoryData();
@@ -34,8 +37,9 @@ export default function Home() {
           <SectionHeading number="03" eyebrow="Cross-market comparison" title={<>A shared vocabulary.<br /><em className="text-[#315ddd]">An honest baseline.</em></>} description="Relative attention is shown only when both source regions meet the minimum sample. Current collection does not support a broad China–global conclusion." />
           <div className="mt-12"><Comparison cn={regions.cn} global={regions.global} onSelect={selectComparisonKeyword} /></div>
         </section>
-        <EvidenceList documents={documents} />
+        <EvidenceList documents={documents} entityMatchedDocuments={metadata.verifiedDocuments} />
         <section id="sources" className="section-rule scroll-mt-24 bg-[#f1f4f8] py-[78px]"><div className="page-shell"><SourceList metadata={metadata} /></div></section>
+        <ResearchAccess history={history as HistoryIndex} runs={runs as WorkflowIndex} />
       </main>
       <Footer onAbout={() => setAboutOpen(true)} />
       {selected && <KeywordDetail keyword={selected.keyword} region={selected.region} onClose={() => setSelected(null)} />}

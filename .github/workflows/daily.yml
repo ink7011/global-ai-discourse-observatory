@@ -29,29 +29,60 @@ jobs:
       - name: Test offline pipeline
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Collect observed data and validate immutable publication
+        id: collection
         run: |
           if [ -f "data/snapshots/$(date -u +%F).json" ]; then
             python pipeline/run.py --days 30 --dry-run
             python pipeline/storage/publish.py --verify-existing
+            echo "status=existing_snapshot_verified" >> "$GITHUB_OUTPUT"
           else
             python pipeline/run.py --days 30
-            python pipeline/storage/publish.py "data/candidates/$(date -u +%F).json"
+            echo "status=candidate_ready" >> "$GITHUB_OUTPUT"
           fi
       - name: Verify frontend and production build
+        id: frontend
         run: |
           npm ci --include=dev
           npm run typecheck
           npm test
           npm run build
+      - name: Publish the validated candidate
+        id: publish
+        if: steps.collection.outputs.status == 'candidate_ready'
+        run: python pipeline/storage/publish.py "data/candidates/$(date -u +%F).json"
+      - name: Record auditable workflow outcome
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_EVENT: ${{ github.event_name }}
+          RUN_STARTED_AT: ${{ github.run_started_at }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OBSERVATION_DATE: ${{ steps.collection.outputs.observation_date }}
+          PUBLICATION_STATUS: ${{ steps.publish.outcome == 'success' && 'new_snapshot_published' || steps.collection.outputs.status }}
+          COLLECTION_STATUS: ${{ steps.collection.outcome }}
+          FRONTEND_STATUS: ${{ steps.frontend.outcome }}
+          WORKFLOW_OUTCOME: ${{ job.status }}
+          PUBLISH_STATUS: ${{ steps.publish.outcome }}
+          INPUT_COMMIT: ${{ github.sha }}
+        run: |
+          OUTCOME="$WORKFLOW_OUTCOME"
+          if [ "$COLLECTION_STATUS" = "failure" ] || [ "$FRONTEND_STATUS" = "failure" ] || [ "$PUBLISH_STATUS" = "failure" ]; then OUTCOME="failure"; fi
+          python pipeline/workflow_record.py \
+            --run-id "$RUN_ID" --event "$RUN_EVENT" --run-started-at "$RUN_STARTED_AT" \
+            --run-url "$RUN_URL" --observation-date "${OBSERVATION_DATE:-$(date -u +%F)}" \
+            --outcome "$OUTCOME" --publication-status "${PUBLICATION_STATUS:-not_completed}" \
+            --collection-status "${COLLECTION_STATUS:-not_completed}" --frontend-status "${FRONTEND_STATUS:-not_completed}" \
+            --commit-sha "$INPUT_COMMIT"
       - name: Commit only validated new snapshots
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots public/data/latest.json
+          git add data/snapshots data/runs public/data
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "No validated snapshot changes"
           else
-            git commit -m "data: observed snapshot $(date -u +%F)"
+            git commit -m "data: observed snapshot and workflow record $(date -u +%F)"
             git push
           fi
