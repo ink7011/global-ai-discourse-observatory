@@ -6,7 +6,22 @@ import observed from "../public/data/latest.json" with { type: "json" };
 import history from "../public/data/history.json" with { type: "json" };
 import runs from "../public/data/runs.json" with { type: "json" };
 import { regionalData } from "../lib/demo-data.ts";
-import type { RegionalData } from "../lib/types.ts";
+import type { RegionalData, WorkflowIndex } from "../lib/types.ts";
+
+export function assertWorkflowIndex(index: WorkflowIndex): void {
+  const runIds = index.records.map((record) => record.runId);
+  assert.equal(new Set(runIds).size, runIds.length, "workflow run IDs must be unique");
+  for (const record of index.records) {
+    assert.match(record.runId, /^\d+$/);
+    assert.ok(record.runUrl.endsWith(`/actions/runs/${record.runId}`));
+    assert.equal(record.scheduleEvidence, record.event === "schedule" ? "natural_schedule_observed" : "manual_dispatch_not_schedule_evidence");
+    assert.ok(Number.isFinite(Date.parse(record.runStartedAt)));
+  }
+  assert.equal(index.scheduleStatus, index.records.some((record) => record.event === "schedule") ? "natural_schedule_observed" : "not_yet_observed");
+  assert.equal(index.successfulScheduleStatus, index.records.some((record) => record.event === "schedule" && record.outcome === "success") ? "natural_schedule_succeeded" : "not_yet_observed");
+  if (!index.records.length) assert.equal(index.status, "no_committed_workflow_records");
+  else assert.equal(index.status, "observed_workflow_records");
+}
 
 test("registry preserves the 10 named China teams and 13 global teams", () => {
   const entities = JSON.parse(readFileSync(new URL("../data/dictionaries/entities.json", import.meta.url), "utf8"));
@@ -60,8 +75,11 @@ test("public evidence filtering and download indexes preserve observed boundarie
   assert.equal(history.trendStatus, "insufficient_data");
   assert.equal(history.snapshots[0].observationDate, observed.observationDate);
   assert.equal(history.snapshots[0].entityMatchedDocuments, observed.verifiedDocuments);
-  assert.equal(runs.scheduleStatus, "not_yet_observed");
-  assert.equal(runs.records.length, 0);
+  assertWorkflowIndex(runs as WorkflowIndex);
+  for (const record of runs.records) {
+    assert.equal(record.observationDate, observed.observationDate);
+    assert.equal(record.publicationStatus, "existing_snapshot_verified");
+  }
 });
 
 test("missing cross-market terms return no comparison", () => {
