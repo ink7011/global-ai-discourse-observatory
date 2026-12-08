@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: observed-discourse-snapshots
@@ -51,11 +52,14 @@ jobs:
         if: steps.collection.outputs.status == 'candidate_ready'
         run: python pipeline/storage/publish.py "data/candidates/$(date -u +%F).json"
       - name: Record auditable workflow outcome
+        id: record
         if: always()
         env:
           RUN_ID: ${{ github.run_id }}
           RUN_EVENT: ${{ github.event_name }}
           RUN_STARTED_AT: ${{ github.run_started_at }}
+          RUN_API_URL: ${{ github.api_url }}
+          GITHUB_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           OBSERVATION_DATE: ${{ steps.collection.outputs.observation_date }}
           PUBLICATION_STATUS: ${{ steps.publish.outcome == 'success' && 'new_snapshot_published' || steps.collection.outputs.status }}
@@ -63,12 +67,17 @@ jobs:
           FRONTEND_STATUS: ${{ steps.frontend.outcome }}
           WORKFLOW_OUTCOME: ${{ job.status }}
           PUBLISH_STATUS: ${{ steps.publish.outcome }}
+          RECORD_STATUS: ${{ steps.record.outcome }}
           INPUT_COMMIT: ${{ github.sha }}
         run: |
           OUTCOME="$WORKFLOW_OUTCOME"
           if [ "$COLLECTION_STATUS" = "failure" ] || [ "$FRONTEND_STATUS" = "failure" ] || [ "$PUBLISH_STATUS" = "failure" ]; then OUTCOME="failure"; fi
+          STARTED_AT="$RUN_STARTED_AT"
+          if [ -z "$STARTED_AT" ]; then
+            GITHUB_API_URL="$RUN_API_URL" STARTED_AT="$(python -c 'from pipeline.workflow_record import workflow_start_from_environment; print(workflow_start_from_environment())')"
+          fi
           python pipeline/workflow_record.py \
-            --run-id "$RUN_ID" --event "$RUN_EVENT" --run-started-at "$RUN_STARTED_AT" \
+            --run-id "$RUN_ID" --event "$RUN_EVENT" --run-started-at "$STARTED_AT" \
             --run-url "$RUN_URL" --observation-date "${OBSERVATION_DATE:-$(date -u +%F)}" \
             --outcome "$OUTCOME" --publication-status "${PUBLICATION_STATUS:-not_completed}" \
             --collection-status "${COLLECTION_STATUS:-not_completed}" --frontend-status "${FRONTEND_STATUS:-not_completed}" \
@@ -78,11 +87,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots data/runs public/data
+          git add data/snapshots public/data
+          if [ -d data/runs ]; then git add data/runs; fi
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "No validated snapshot changes"
           else
+            if [ "$RECORD_STATUS" != "success" ]; then
+              echo "Refusing to commit snapshot changes without a successfully recorded workflow outcome"
+              exit 1
+            fi
             git commit -m "data: observed snapshot and workflow record $(date -u +%F)"
             git push
           fi

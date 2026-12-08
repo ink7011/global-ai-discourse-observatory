@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -11,10 +14,47 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def parse_iso(value: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Workflow timestamp must be a non-empty ISO timestamp")
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
         raise ValueError("Workflow timestamps must be timezone-aware")
     return value
+
+
+def workflow_start_from_environment() -> str:
+    """Read the current run's canonical start time; never substitute a clock reading."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    token = os.environ.get("GITHUB_TOKEN", "")
+    api_url = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+    if not run_id.isdigit() or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        raise ValueError("A numeric run ID and owner/repository are required")
+    if not token:
+        raise ValueError("GITHUB_TOKEN is required to read this run's official metadata")
+    if api_url != "https://api.github.com":
+        raise ValueError("Workflow metadata retrieval currently supports GitHub.com only")
+    endpoint = f"{api_url}/repos/{repository}/actions/runs/{run_id}"
+    request = urllib.request.Request(endpoint, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "shuamone-workflow-audit",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if response.status != 200:
+                raise ValueError(f"Unexpected workflow metadata HTTP status: {response.status}")
+            payload = json.load(response)
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"Unable to retrieve canonical workflow metadata: {error}") from error
+    if str(payload.get("id")) != run_id:
+        raise ValueError("Workflow metadata run ID does not match this execution")
+    if payload.get("event") != os.environ.get("GITHUB_EVENT_NAME"):
+        raise ValueError("Workflow metadata event does not match this execution")
+    if payload.get("head_sha") != os.environ.get("GITHUB_SHA"):
+        raise ValueError("Workflow metadata commit does not match this execution")
+    return parse_iso(payload.get("run_started_at"))
 
 
 def write_atomic(path: Path, content: str) -> None:
@@ -64,7 +104,6 @@ def record_run(*, run_id: str, event: str, run_started_at: str, run_url: str,
             raise ValueError(f"Workflow record differs on an idempotent retry: {path}")
     else:
         write_atomic(path, json.dumps(record, ensure_ascii=False, indent=2) + "\n")
-    write_atomic(path, json.dumps(record, ensure_ascii=False, indent=2) + "\n")
     records = []
     if public_index.parent == destination and public_index.name == "runs.json":
         raise ValueError("Public run index must not share the record directory")

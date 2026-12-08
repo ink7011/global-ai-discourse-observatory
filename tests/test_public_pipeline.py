@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from pipeline.collectors.public_sources import collect_source, parse_deepseek_news, parse_hacker_news, parse_rss
 from pipeline.processing.analyze import aggregate, contains_alias, match_document
@@ -12,7 +13,7 @@ from pipeline.review_report import summarize_annotations
 from pipeline.review_sample import create_review_sample, sample_documents
 from pipeline.run import build_snapshot
 from pipeline.storage.publish import assert_public_copies, assert_published_snapshot_current, build_history_index, publish_snapshot, validate_snapshot, write_history_index
-from pipeline.workflow_record import record_run
+from pipeline.workflow_record import parse_iso, record_run, workflow_start_from_environment
 
 COLLECTED_AT = "2026-12-08T00:00:00Z"
 SOURCE = {"id": "qwen_blog_rss", "name": "Qwen Blog", "source_type": "official", "discourse_region": "cn", "owner_entity": "alibaba_qwen", "expected_channel_host": "qwenlm.github.io", "allowed_hosts": ["qwenlm.github.io"]}
@@ -345,6 +346,42 @@ class SnapshotTest(unittest.TestCase):
                 record_run(**{**parameters, "event": "workflow_dispatch", "outcome": "failure"})
             with self.assertRaisesRegex(ValueError, "match its GitHub run ID"):
                 record_run(**{**parameters, "run_id": "48000000003", "event": "schedule"})
+
+    def test_workflow_timestamp_fallback_uses_verified_current_run_metadata(self):
+        environment = {
+            "GITHUB_RUN_ID": "48023300927",
+            "GITHUB_REPOSITORY": "ink7011/global-ai-discourse-observatory",
+            "GITHUB_TOKEN": "test-token",
+            "GITHUB_EVENT_NAME": "workflow_dispatch",
+            "GITHUB_SHA": "64fb6c19a19aa0898b01ea6c624713f7ca5447d5",
+        }
+        payload = {
+            "id": 48023300927,
+            "event": "workflow_dispatch",
+            "head_sha": environment["GITHUB_SHA"],
+            "run_started_at": "2026-12-08T08:49:45Z",
+        }
+
+        class Response:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return json.dumps(payload).encode()
+
+        with patch.dict("os.environ", environment, clear=True), patch("urllib.request.urlopen", return_value=Response()) as request:
+            self.assertEqual(workflow_start_from_environment(), "2026-12-08T08:49:45Z")
+        payload["event"] = "schedule"
+        with patch.dict("os.environ", environment, clear=True), patch("urllib.request.urlopen", return_value=Response()):
+            with self.assertRaisesRegex(ValueError, "event does not match"):
+                workflow_start_from_environment()
+        with self.assertRaisesRegex(ValueError, "non-empty ISO"):
+            parse_iso("")
 
     def test_registry_extension_does_not_require_rewriting_published_history(self):
         snapshot = self.snapshot()
