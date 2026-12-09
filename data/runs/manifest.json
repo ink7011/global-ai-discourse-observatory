@@ -1,9 +1,19 @@
 {
   "schemaVersion": "1.0",
   "status": "observed_workflow_records",
-  "scheduleStatus": "not_yet_observed",
+  "scheduleStatus": "natural_schedule_observed",
   "successfulScheduleStatus": "not_yet_observed",
   "records": [
+    {
+      "runId": "48267428102",
+      "event": "schedule",
+      "outcome": "failure",
+      "runStartedAt": "2026-12-09T09:07:03Z",
+      "runUrl": "https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/48267428102",
+      "observationDate": "2026-12-09",
+      "publicationStatus": "candidate_ready",
+      "scheduleEvidence": "natural_schedule_observed"
+    },
     {
       "runId": "48026604246",
       "event": "workflow_dispatch",
