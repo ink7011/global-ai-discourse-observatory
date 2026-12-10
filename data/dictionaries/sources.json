@@ -81,6 +81,27 @@
     "notes": "Chinese media/developer publication. Only title, canonical article URL and publication date are used. The feed's link-only description is not an editorial summary. robots.txt disallows /feed/, not this separately verified /feed.xml; that distinction is checked on each collection. Newest supplied timestamps have been observed to exceed UTC collection time, consistent with an ambiguous source timezone; future/window-outside items are skipped and counted, never rewritten."
   },
   {
+    "id": "v2ex_hot_atom",
+    "name": "V2EX 热门主题",
+    "kind": "rss",
+    "source_type": "community",
+    "discourse_region": "cn",
+    "enabled": true,
+    "url": "https://www.v2ex.com/feed/tab/hot.xml",
+    "allowed_hosts": ["www.v2ex.com"],
+    "expected_channel_host": "www.v2ex.com",
+    "expected_content_type": "application/atom+xml",
+    "require_non_empty_feed": true,
+    "item_path_prefix": "/t/",
+    "language": "mixed",
+    "access": "public_atom_title_metadata",
+    "verification": "official_domain_atom_robots_and_entry_metadata_checked_2026-12-10",
+    "policy_url": "https://www.v2ex.com/robots.txt",
+    "check_robots": true,
+    "summary_mode": "title_only",
+    "notes": "V2EX hot-topic Atom is a small Chinese developer-community source, not representative Chinese public opinion. Only title, supplied publication time, stable same-host /t/ topic URL and entry ID are retained. The feed contains post bodies, but title-only mode discards them before document creation and analysis; no article page is fetched. The verified hot feed must be non-empty; the separately probed /feed/ai.xml returned an empty body and is not integrated. Chinese and English titles may both occur; language counts require title-level inspection rather than assuming every document is Chinese."
+  },
+  {
     "id": "huggingface_blog_rss",
     "name": "Hugging Face Blog",
     "kind": "rss",

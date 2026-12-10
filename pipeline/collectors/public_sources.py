@@ -61,6 +61,11 @@ def fetch_url(url: str, opener=None, *, source: dict[str, Any], max_bytes: int =
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/json, application/xml, text/html"})
     with (opener or DEFAULT_OPENER.open)(request, timeout=25) as response:
         allowed_url(response.geturl(), source)
+        content_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+        if url == source.get("url"):
+            expected_content_type = source.get("expected_content_type")
+            if expected_content_type and content_type != expected_content_type:
+                raise ValueError("Response Content-Type does not match the verified feed format")
         content_length = response.headers.get("Content-Length")
         if content_length and int(content_length) > max_bytes:
             raise ValueError("Response exceeds collection size limit")
@@ -93,6 +98,8 @@ def parse_rss(payload: bytes, source: dict[str, Any], collected_at: str) -> tupl
     expected_host = source.get("expected_channel_host")
     if not expected_host or urlsplit(channel_link).hostname != expected_host:
         raise ValueError("Feed identity does not match the verified source")
+    if source.get("require_non_empty_feed") and not items:
+        raise ValueError("Verified feed returned no items; do not report an empty response as successful coverage")
     documents = []
     skipped_invalid = 0
     for item in items:
@@ -104,6 +111,9 @@ def parse_rss(payload: bytes, source: dict[str, Any], collected_at: str) -> tupl
             skipped_invalid += 1
             continue
         url = verified_item_url(url, source)
+        item_path_prefix = source.get("item_path_prefix")
+        if item_path_prefix and not urlsplit(url).path.startswith(item_path_prefix):
+            raise ValueError("Item URL is outside this source's verified article route")
         if source.get("summary_mode") == "title_only":
             text = ""
         documents.append(make_document(
@@ -111,6 +121,7 @@ def parse_rss(payload: bytes, source: dict[str, Any], collected_at: str) -> tupl
             external_id=external_id or url, url=url, title=title, text=text,
             published_at=published_at, collected_at=collected_at,
             discourse_region=source["discourse_region"], owner_entity=source.get("owner_entity"),
+            language=source.get("language", "unknown"),
         ))
     return documents, skipped_invalid
 

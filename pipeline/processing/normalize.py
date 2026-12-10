@@ -84,7 +84,7 @@ def make_document(
         "retrieval_query": retrieval_query,
         "text_scope": text_scope,
         "content_sha256": digest,
-        "matching": {"scope": "title_and_public_feed_summary"},
+        "matching": {"scope": text_scope},
     }
 
 

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from pipeline.collectors.public_sources import collect_source, parse_deepseek_news, parse_hacker_news, parse_rss
+from pipeline.collectors.public_sources import collect_source, fetch_url, parse_deepseek_news, parse_hacker_news, parse_rss
 from pipeline.processing.analyze import aggregate, contains_alias, match_document
 from pipeline.processing.normalize import deduplicate, make_document
 from pipeline.review_report import summarize_annotations
@@ -91,6 +91,62 @@ class PublicSourceTest(unittest.TestCase):
         for url in ("http://example.com/news/1", "http://www.geekpark.net/about", "http://www.geekpark.net/news/1?x=1"):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 parse_rss(payload.replace(b"http://www.geekpark.net/news/375030", url.encode()), source, COLLECTED_AT)
+
+    def test_v2ex_atom_retains_title_metadata_but_never_post_body(self):
+        source = json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text())
+        source = next(item for item in source if item["id"] == "v2ex_hot_atom")
+        payload = """<feed xmlns="http://www.w3.org/2005/Atom"><title>V2EX - 最热</title><link rel="alternate" href="https://www.v2ex.com/"/><entry><id>tag:www.v2ex.com,2026-12-09:/t/1263243</id><title>MiniMax 开源模型讨论</title><link rel="alternate" href="https://www.v2ex.com/t/1263243#reply1"/><published>2026-12-07T01:40:38Z</published><updated>2026-12-07T02:00:00Z</updated><content type="html">Secret full post body about GPT safety.</content></entry></feed>""".encode()
+        document = parse_rss(payload, source, COLLECTED_AT)[0][0]
+        self.assertEqual(document["url"], "https://www.v2ex.com/t/1263243")
+        self.assertEqual(document["external_id"], "tag:www.v2ex.com,2026-12-09:/t/1263243")
+        self.assertEqual(document["published_at"], "2026-12-07T01:40:38Z")
+        self.assertEqual(document["language"], "mixed")
+        self.assertEqual(document["text_scope"], "title_only")
+        self.assertEqual(document["text"], "MiniMax 开源模型讨论")
+        self.assertEqual(document["matching"], {"scope": "title_only"})
+        self.assertNotIn("Secret full post body", document["text"])
+        matched = match_document(document, ENTITIES + [{"id": "minimax", "name": "MiniMax", "region": "cn", "match_aliases": ["MiniMax"]}], DICTIONARY)
+        self.assertEqual(matched["entity_ids"], ["minimax"])
+        self.assertEqual(matched["keyword_ids"], ["open-source"])
+
+    def test_v2ex_rejects_empty_wrong_route_and_future_atom(self):
+        source = next(item for item in json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text()) if item["id"] == "v2ex_hot_atom")
+        payload = b"""<feed xmlns="http://www.w3.org/2005/Atom"><link rel="alternate" href="https://www.v2ex.com/"/><entry><title>MiniMax</title><link rel="alternate" href="https://www.v2ex.com/t/1"/><published>2026-12-07T01:40:38Z</published></entry></feed>"""
+        empty = b"""<feed xmlns="http://www.w3.org/2005/Atom"><link rel="alternate" href="https://www.v2ex.com/"/></feed>"""
+        with self.assertRaisesRegex(ValueError, "no items"):
+            parse_rss(empty, source, COLLECTED_AT)
+        with self.assertRaisesRegex(ValueError, "verified article route"):
+            parse_rss(payload.replace(b"https://www.v2ex.com/t/1", b"https://www.v2ex.com/other/1"), source, COLLECTED_AT)
+        self.assertEqual(parse_rss(payload.replace(b"2026-12-07T01:40:38Z", b"2026-12-08T01:40:38Z"), source, COLLECTED_AT), ([], 1))
+
+    def test_v2ex_feed_content_type_is_checked_before_parsing(self):
+        class Response:
+            headers = {"Content-Type": "text/html"}
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def geturl(self): return "https://www.v2ex.com/feed/tab/hot.xml"
+            def read(self, limit): return b""
+        source = next(item for item in json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text()) if item["id"] == "v2ex_hot_atom")
+        with self.assertRaisesRegex(ValueError, "Content-Type"):
+            fetch_url(source["url"], lambda *args, **kwargs: Response(), source=source)
+        self.assertEqual(fetch_url(source["policy_url"], lambda *args, **kwargs: Response(), source=source), b"")
+
+    def test_v2ex_robots_policy_is_not_mistaken_for_atom(self):
+        class Response:
+            def __init__(self, url, body, content_type):
+                self.url, self.body = url, body
+                self.headers = {"Content-Type": content_type}
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def geturl(self): return self.url
+            def read(self, limit): return self.body[:limit]
+        source = next(item for item in json.loads((Path(__file__).parents[1] / "data" / "dictionaries" / "sources.json").read_text()) if item["id"] == "v2ex_hot_atom")
+        feed = """<feed xmlns="http://www.w3.org/2005/Atom"><title>V2EX - 最热</title><link rel="alternate" href="https://www.v2ex.com/"/><entry><title>MiniMax 开源模型</title><link rel="alternate" href="https://www.v2ex.com/t/1"/><published>2026-12-07T01:40:38Z</published></entry></feed>""".encode()
+        responses = {source["policy_url"]: Response(source["policy_url"], b"User-agent: *\nDisallow: /signin\n", "text/plain"), source["url"]: Response(source["url"], feed, "application/atom+xml;charset=UTF-8")}
+        result = collect_source(source, window_start="2026-12-01T00:00:00Z", window_end=COLLECTED_AT, collected_at=COLLECTED_AT, entities=[], opener=lambda request, timeout: responses[request.full_url])
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["raw_document_count"], 1)
+        self.assertEqual(result["documents"][0]["text"], "MiniMax 开源模型")
 
     def test_disabled_source_is_never_requested(self):
         source = {"id": "reddit_data_api", "name": "Reddit", "source_type": "community", "enabled": False, "url": "https://oauth.reddit.com", "allowed_hosts": ["oauth.reddit.com"], "policy_url": "https://oauth.reddit.com/robots.txt", "notes": "OAuth required"}

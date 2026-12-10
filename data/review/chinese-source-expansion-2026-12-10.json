@@ -1,0 +1,133 @@
+{
+  "audit": "chinese_source_expansion",
+  "reviewDate": "2026-12-10",
+  "status": "locally_validated_isolated_candidate_not_published",
+  "candidate": "data/review/chinese-expansion-2026-12-10.json",
+  "candidateSha256": "a634de28943fe6572f7427bcf18a55961a90e627bc4ac860e730883b4b6b6876",
+  "observationWindow": {
+    "start": "2026-11-10T07:43:36Z",
+    "end": "2026-12-10T07:43:36Z",
+    "timezone": "UTC",
+    "days": 30
+  },
+  "sourceVerification": [
+    {
+      "sourceId": "v2ex_hot_atom",
+      "status": "enabled_after_direct_verification",
+      "feed": "https://www.v2ex.com/feed/tab/hot.xml",
+      "robots": "https://www.v2ex.com/robots.txt",
+      "observedAt": "2026-12-10T07:37:21Z",
+      "httpStatus": 200,
+      "contentType": "application/atom+xml;charset=UTF-8",
+      "responseBytes": 88131,
+      "responseSha256": "d6d199ac8c280b38de034403824dcf261f1566aa564b7c9f4b86967aed1ed525",
+      "channelIdentity": "V2EX - 最热 - 2026-12-09",
+      "channelAlternate": "https://www.v2ex.com/",
+      "scope": "title_only",
+      "sourceType": "community",
+      "sourceRegion": "cn",
+      "language": "mixed",
+      "rawInWindowDocuments": 40,
+      "entityMatchedDocuments": 8,
+      "hanTitleEntityMatchedDocuments": 8,
+      "entityAndTopicDocuments": 1,
+      "hanTitleEntityAndTopicDocuments": 1,
+      "notes": "Direct official-host Atom returned title, published/updated timestamps, stable /t/ topic links and HTML content. Robots does not disallow this path; no authentication or access-control bypass was used. Only title, supplied publication time, canonical same-host topic URL and entry ID are retained. Post bodies are discarded before document creation and matching; no article page is fetched. A non-empty Atom feed and /t/ route are required. Language counts use Han-character title presence, not a claim that every V2EX post is Chinese or that the sample represents Chinese public opinion."
+    },
+    {
+      "sourceId": "v2ex_ai_feed_candidate",
+      "url": "https://www.v2ex.com/feed/ai.xml",
+      "status": "not_integrated",
+      "notes": "HTTP 200 with an empty body was observed. Empty success is not accepted as source coverage."
+    },
+    {
+      "sourceId": "linux_do_feed_candidate",
+      "status": "not_integrated",
+      "notes": "The official /latest.rss and /tag/ai.rss returned HTTP 403. No retry loop, mirror or access-control bypass was attempted."
+    },
+    {
+      "sourceId": "kimi_forum_announcement_candidate",
+      "status": "not_integrated",
+      "notes": "The announcement RSS returned valid RSS over HTTP, but the site's robots disallows /c/*.rss. Robots takes precedence over the successful response; no collection was performed."
+    },
+    {
+      "sourceId": "huxiu_cn_rss",
+      "status": "not_integrated",
+      "notes": "The feed read timed out again. This is not interpreted as a permanent prohibition."
+    },
+    {
+      "sourceId": "qbitai_feed",
+      "status": "not_integrated",
+      "notes": "Robots was read successfully, but the previously observed direct-feed HTTP 403 was not superseded by a newly verified accessible feed. It remains disabled."
+    },
+    {
+      "sourceId": "zhipu_research_candidate",
+      "status": "verification_incomplete_not_integrated",
+      "notes": "An HTML page returned HTTP 200, but stable structured titles, dates and article URLs have not been accepted. No documents were inferred from the status code."
+    },
+    {
+      "sourceId": "minimax_blog_candidate",
+      "status": "verification_incomplete_not_integrated",
+      "notes": "An HTML page returned HTTP 200, but a stable public index contract has not been verified. No production collection was enabled."
+    },
+    {
+      "sourceId": "z_ai_blog_candidate",
+      "status": "not_integrated",
+      "notes": "https://z.ai/blog returned HTTP 404. No guessed replacement index was introduced."
+    }
+  ],
+  "candidateCounts": {
+    "rawDocuments": 998,
+    "uniqueDocuments": 923,
+    "entityMatchedDocuments": 363,
+    "duplicateUrlDocuments": 41,
+    "duplicateContentDocuments": 34,
+    "cnEntityAndTopicDocuments": 5,
+    "globalEntityAndTopicDocuments": 68,
+    "successfulSources": 8,
+    "comparisonStatus": "insufficient_data"
+  },
+  "v2exEntityAndTopicEvidence": {
+    "title": "[程序员] MiniMax 开源的 MFlashKV，号称可以用 SSD 代替 HBM，这是真的吗？这岂不是超级利空 HBM 厂家？",
+    "url": "https://www.v2ex.com/t/1263243",
+    "publishedAt": "2026-12-09T01:40:38Z",
+    "entity": "minimax",
+    "topic": "open-source",
+    "textScope": "title_only",
+    "publicSummary": "",
+    "interpretation": "A single public V2EX title supports the visible entity and open-source label. It does not verify the technical claims in that title, classify the post's sentiment or prove wider public opinion."
+  },
+  "limitations": [
+    "This is a live 30-day candidate, not a same-window rerun of the already published 2026-12-10 snapshot. Global and other-source counts can change as rolling-window items expire or feeds update; the one additional China topic document is attributable to V2EX, but total corpus changes are not all new Chinese records.",
+    "The candidate has 8 successful sources; the earlier published observation had 7. Source-count changes are collection results, not proof of stable source coverage over time.",
+    "China has 5 entity/topic documents, below the required 10. Global lacks media source-space evidence. Cross-regional comparison therefore remains insufficient_data.",
+    "Source region is not entity nationality or language. V2EX can discuss global companies; official Chinese-company English posts are not Chinese public discussion.",
+    "Han-character title presence is a transparent title-level count, not a general-purpose language classifier or representative-population estimate.",
+    "No full-article precision, recall, sentiment, causal conclusion or population representativeness is claimed. No independent human review was added to the MVP gate."
+  ],
+  "immutableHistory": {
+    "historyRewritten": false,
+    "candidatePublished": false,
+    "publicLatestModified": false,
+    "deploymentPerformed": false,
+    "snapshots": {
+      "2026-12-08": "92eeede73fbeaa9f1b29433aa38a28d5fad4f668e8adad3782e3fadd222a252d",
+      "2026-12-09": "ec14be3e05734ec96f4f56b919b0513227d52278881813f2a3c34185fca906ce",
+      "2026-12-10": "e5f8c17923c113e72cadef06fce4218c44972dd9b122023dba9cbcf87bc7f007"
+    }
+  },
+  "validation": {
+    "candidatePublicationSchemaAndReferences": "passed",
+    "publicPipelineTests": "32/32",
+    "historyVerification": "passed_read_only",
+    "fullPythonRegression": "57/57",
+    "frontendStatistics": "7/7",
+    "localBrowser": "4/4",
+    "lint": "passed",
+    "typecheck": "passed",
+    "isolatedProductionBuild": "passed",
+    "buildNote": "The default .next build was blocked by the environment's bulk generated-file deletion guard. An isolated, ignored NEXT_DIST_DIR was used and the build completed successfully; no build files or published history were manually deleted.",
+    "ecosystemSnapshotVerification": "passed_read_only"
+  },
+  "nextPublicationBoundary": "This candidate remains review-only. A later UTC-date workflow may collect with this enabled source and publish a new immutable observation. Publishing this candidate over today's immutable history requires an explicit, separately documented correction decision; it is not performed automatically."
+}
