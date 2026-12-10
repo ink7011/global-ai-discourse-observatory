@@ -22,6 +22,14 @@ The operational acceptance target is a natural scheduled run or a new UTC date c
 
 **Operational audit — 2026-12-10:** natural schedule [run 48267428102](https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/48267428102) ran on 2026-12-09. Collection and frontend build succeeded, but publication failed because the public history guard rejected a legitimate new-date append. That run committed its canonical 2026-12-09 snapshot and operations record but not the public history index or dated public copy. The recovered formal history now includes 2026-12-08 and 2026-12-09; their original snapshot bytes are unchanged. The history guard now permits only append-only growth, rejects removed or altered prior entries, and the commit gate refuses incomplete public copies. The failed schedule remains a failure; a successful natural schedule is still `not_yet_observed` until a later real run proves it.
 
+## Independent Global AI Ecosystem Intelligence module
+
+**R1 bounded three-sample slice — 2026-12-10:** OpenAI, Alibaba/Qwen and DeepSeek now have a locally validated evidence chain from public source to entity, evidence, release event and static read. The immutable public projection is under `/data/ecosystem/latest.json`, with a dated snapshot and SHA-256 manifest. It contains **9 entities, 3 verified maintenance relationships, 3 model-release events and 7 public evidence records**. It is a manual bounded public-evidence review, not production collection, an automated schedule, a complete knowledge graph or a company comparison. No adoption counters or inferred relationships enter the default fact projection.
+
+The R1 projection is linked from the main page as an evidence-data entry, not presented as a finished four-view application. Its six Draft-07 schemas and full research design are in `research/ecosystem/`; `pipeline/ecosystem/publish.py` validates and derives the static data without network access. Ajv 6.15.0 is explicitly pinned in `devDependencies` for reproducible clean-environment validation. The daily workflow installs dependencies before Python tests and verifies the existing ecosystem snapshot read-only; this does not enable ecosystem collection.
+
+**Current discourse coverage clarification:** the 2026-12-10 China source region has **4 entity-and-topic documents and 3 visible topics**, not an empty dataset. All are from the verified GeekPark title sample. China Community has no retained entity/topic documents, and other registered Chinese sources remain explicitly unintegrated. The cross-market view therefore stays `insufficient_data`; no synthetic records are added. The regional card now states the retained sample, visible topic count, Media/Community composition and comparison status separately. These counts are unchanged from the published historical snapshot.
+
 ## Phase 5 — public research access and verifiable operations
 
 ### Phase 5 implementation — 2026-12-08

@@ -27,8 +27,12 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Install reproducible validation dependencies
+        run: npm ci --include=dev
       - name: Test offline pipeline
         run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Verify bounded ecosystem snapshot
+        run: python pipeline/ecosystem/publish.py --verify-existing
       - name: Collect observed data and validate immutable publication
         id: collection
         run: |
@@ -43,7 +47,6 @@ jobs:
       - name: Verify frontend and production build
         id: frontend
         run: |
-          npm ci --include=dev
           npm run typecheck
           npm test
           npm run build

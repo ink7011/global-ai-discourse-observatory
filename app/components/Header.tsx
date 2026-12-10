@@ -20,6 +20,7 @@ export function Header({ onAbout }: { onAbout: () => void }) {
           <a href="#comparison" className="transition hover:text-[#315ddd]">Cross-market</a>
           <a href="#sources" className="transition hover:text-[#315ddd]">Data sources</a>
           <a href="#research" className="transition hover:text-[#315ddd]">Research access</a>
+          <a href="#ecosystem" className="transition hover:text-[#315ddd]">Ecosystem slice</a>
           <button onClick={onAbout} className="transition hover:text-[#315ddd]">Methodology</button>
         </nav>
         <div className="flex items-center gap-4">

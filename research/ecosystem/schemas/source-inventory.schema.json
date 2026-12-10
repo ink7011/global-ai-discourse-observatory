@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/source-inventory.schema.json",
+  "title": "Ecosystem source registry design contract",
+  "description": "Source registration is not production collection or proof of a relationship. Only verified official/platform links may enable future read-only collection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "researchStatus", "scope", "verificationPrinciples", "platformAccessReferences", "sources"],
+  "properties": {
+    "schemaVersion": {"const": "ecosystem-source-inventory-v1"},
+    "researchStatus": {"const": "design_only_no_production_collection"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["internationalCompanyCount", "chinaCompanyCount", "prioritySamples", "sourceMapCoverage"],
+      "properties": {
+        "internationalCompanyCount": {"const": 5},
+        "chinaCompanyCount": {"const": 10},
+        "prioritySamples": {"const": ["openai", "alibaba_qwen", "deepseek"]},
+        "sourceMapCoverage": {"const": "all_15_companies"}
+      }
+    },
+    "verificationPrinciples": {"type": "array", "items": {"type": "string"}, "minItems": 3},
+    "platformAccessReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "documentationUrl", "confirmedReadAccess", "authorization", "history", "frequencyFeasibility", "constraints"],
+        "properties": {
+          "platform": {"type": "string"},
+          "documentationUrl": {"type": "string", "pattern": "^https://"},
+          "confirmedReadAccess": {"type": "string"},
+          "authorization": {"type": "string"},
+          "history": {"type": "string"},
+          "frequencyFeasibility": {"type": "string"},
+          "constraints": {"type": "string"}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "companyIds", "name", "url", "category", "sourceClass", "ownershipStatus", "expectedFields", "accessMethod", "apiAvailability", "authorization", "historyAvailability", "frequencyFeasibility", "legalAndPlatformConstraints", "verificationStatus", "accessVerification", "enabledForCollection", "checkedAt"],
+        "properties": {
+          "sourceId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+          "companyIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "minItems": 1},
+          "name": {"type": "string"},
+          "url": {"anyOf": [{"type": "string", "pattern": "^https://"}, {"const": null}]},
+          "category": {"enum": ["developer_portal", "community", "github", "huggingface", "events", "research", "integrations", "partnerships", "documentation", "public_discussion", "third_party"]},
+          "sourceClass": {"enum": ["official_first_party", "platform_native_first_party", "third_party", "platform_metadata", "unconfirmed"]},
+          "ownershipStatus": {"enum": ["officially_confirmed", "platform_native_confirmed", "third_party", "unconfirmed"]},
+          "expectedFields": {"type": "array", "items": {"type": "string"}},
+          "accessMethod": {"enum": ["documented_api", "observed_public_api", "official_rss", "manual_public_page", "conditional_review", "not_integrated"]},
+          "apiAvailability": {"type": "string"},
+          "authorization": {"type": "string"},
+          "historyAvailability": {"type": "string"},
+          "frequencyFeasibility": {"type": "string"},
+          "legalAndPlatformConstraints": {"type": "string"},
+          "verificationStatus": {"enum": ["officially_linked", "platform_native_verified", "third_party_reachable", "candidate_not_verified", "unconfirmed"]},
+          "accessVerification": {"enum": ["directly_read", "official_index_only", "limited_read", "not_checked"]},
+          "enabledForCollection": {"const": false},
+          "checkedAt": {"type": "string", "format": "date"},
+          "missingInformation": {"type": "string"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"verificationStatus": {"const": "unconfirmed"}}},
+            "then": {"properties": {"url": {"const": null}, "sourceClass": {"const": "unconfirmed"}, "ownershipStatus": {"const": "unconfirmed"}, "accessMethod": {"const": "not_integrated"}, "accessVerification": {"const": "not_checked"}}, "required": ["missingInformation"]}
+          },
+          {
+            "if": {"properties": {"verificationStatus": {"enum": ["officially_linked", "platform_native_verified", "third_party_reachable"]}}},
+            "then": {"properties": {"url": {"type": "string", "pattern": "^https://"}}}
+          }
+        ]
+      }
+    }
+  }
+}

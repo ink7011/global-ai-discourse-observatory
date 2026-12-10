@@ -13,6 +13,7 @@ import { getObservatoryData } from "../lib/data";
 import history from "../public/data/history.json";
 import runs from "../public/data/runs.json";
 import type { HistoryIndex, Keyword, Region, WorkflowIndex } from "../lib/types";
+import ecosystem from "../public/data/ecosystem/latest.json";
 
 export default function Home() {
   const { metadata, regions, documents } = getObservatoryData();
@@ -40,6 +41,24 @@ export default function Home() {
         <EvidenceList documents={documents} entityMatchedDocuments={metadata.verifiedDocuments} />
         <section id="sources" className="section-rule scroll-mt-24 bg-[#f1f4f8] py-[78px]"><div className="page-shell"><SourceList metadata={metadata} /></div></section>
         <ResearchAccess history={history as HistoryIndex} runs={runs as WorkflowIndex} />
+        <section id="ecosystem" className="section-rule bg-[#f7f8fa] py-[78px]">
+          <div className="page-shell grid gap-8 md:grid-cols-[1fr_2fr]">
+            <div>
+              <span className="eyebrow">07 · Ecosystem evidence</span>
+              <h2 className="serif mt-5 text-[38px] leading-[1.12]">A bounded slice.<br /><em className="text-[#315ddd]">Every claim sourced.</em></h2>
+            </div>
+            <div className="self-end">
+              <p className="max-w-[570px] text-[12px] leading-6 text-[#7b889a]">Global AI Ecosystem Intelligence · R1 三样本有界证据切片。OpenAI、Alibaba/Qwen、DeepSeek 各一条模型发布链及公开项目维护证据；不是公司排名、完整知识图谱或持续采集。</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#dce4ee] pt-5 text-[10px] text-[#75869b]">
+                <span className="font-mono text-[#315ddd]">{ecosystem.staticRead.coverage.entityCount} entities · {ecosystem.staticRead.coverage.relationshipCount} relationships · {ecosystem.staticRead.coverage.eventCount} events · {ecosystem.staticRead.coverage.evidenceCount} evidence</span>
+                <a href="/data/ecosystem/latest.json" target="_blank" className="text-[#315ddd] hover:underline">Read the evidence JSON ↗</a>
+                <a href="/data/ecosystem/manifest.json" target="_blank" className="hover:text-[#315ddd]">Snapshot manifest ↗</a>
+                <a href="https://github.com/ink7011/global-ai-discourse-observatory/blob/main/research/ecosystem/RESEARCH_DELIVERY.md" target="_blank" rel="noreferrer" className="hover:text-[#315ddd]">Method and limitations ↗</a>
+              </div>
+              <p className="mt-4 font-mono text-[9px] leading-5 text-[#927345]">OBSERVED {ecosystem.observationDate} · NOT INDEPENDENTLY HUMAN REVIEWED · INSUFFICIENT DATA FOR TRENDS OR COMPARISON</p>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer onAbout={() => setAboutOpen(true)} />
       {selected && <KeywordDetail keyword={selected.keyword} region={selected.region} onClose={() => setSelected(null)} />}

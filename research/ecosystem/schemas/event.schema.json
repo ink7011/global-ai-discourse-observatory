@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/event.schema.json",
+  "title": "Ecosystem event design contract",
+  "description": "Publication, update and observation timestamps remain distinct; temporal adjacency does not establish causality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "eventType", "title", "eventTime", "observedAt", "participantEntityIds", "relatedRelationshipIds", "evidenceIds", "assertionStatus"],
+  "properties": {
+    "schemaVersion": {"const": "ecosystem-event-v1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "eventType": {"enum": ["model_release", "community_launch", "hackathon", "open_source_release", "third_party_integration", "research_publication", "partnership_announcement", "developer_contribution", "community_feedback", "product_update"]},
+    "title": {"type": "string", "minLength": 1},
+    "eventTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "precision", "semantics"],
+      "properties": {
+        "start": {"type": ["string", "null"], "format": "date-time"},
+        "end": {"type": ["string", "null"], "format": "date-time"},
+        "precision": {"enum": ["datetime", "date", "month", "year", "unknown"]},
+        "semantics": {"enum": ["published_at", "effective_at", "updated_at", "event_occurred_at", "interval", "unknown"]}
+      }
+    },
+    "observedAt": {"type": "string", "format": "date-time"},
+    "researchNote": {"type": "string", "minLength": 1},
+    "participantEntityIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "relatedRelationshipIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "evidenceIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "assertionStatus": {"enum": ["verified_fact", "inferred_relationship", "research_hypothesis", "missing_information"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"eventTime": {"properties": {"precision": {"const": "unknown"}}}}},
+      "then": {"properties": {"eventTime": {"properties": {"precision": {"const": "unknown"}, "semantics": {"const": "unknown"}, "start": {"const": null}, "end": {"const": null}}}}}
+    },
+    {
+      "if": {"properties": {"eventTime": {"properties": {"semantics": {"const": "unknown"}}}}},
+      "then": {"properties": {"eventTime": {"properties": {"precision": {"const": "unknown"}, "start": {"const": null}, "end": {"const": null}}}}}
+    },
+    {
+      "if": {"properties": {"eventTime": {"properties": {"precision": {"const": "date"}}}}},
+      "then": {"properties": {"eventTime": {"properties": {"start": {"pattern": "T00:00:00(?:\\.000)?Z$"}, "end": {"pattern": "T23:59:59(?:\\.999)?Z$"}}}}}
+    },
+    {
+      "if": {"properties": {"assertionStatus": {"const": "verified_fact"}}},
+      "then": {"properties": {"evidenceIds": {"minItems": 1}, "participantEntityIds": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"assertionStatus": {"enum": ["inferred_relationship", "research_hypothesis", "missing_information"]}}},
+      "then": {"required": ["researchNote"], "properties": {"researchNote": {"type": "string", "minLength": 1}}}
+    }
+  ]
+}

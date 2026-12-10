@@ -20,6 +20,20 @@ export function RegionalObservation({ region, onSelect }: { region: RegionalData
         <FilterButton active={source === "all"} onClick={() => setSource("all")} label="All sources" />
         {(Object.keys(sourceTypeLabels) as SourceType[]).map((type) => <FilterButton key={type} active={source === type} onClick={() => setSource(type)} label={sourceTypeLabels[type]} />)}
       </div>
+      <div className="border-b border-[#e5eaf1] bg-[#f7f9fc] px-7 py-4" data-testid={`${region.region}-coverage-status`}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="eyebrow text-[#315ddd]">Observed topic sample</span>
+          <span className="font-mono text-[10px] text-[#526b87]">{keywords.reduce((sum, keyword) => sum + keyword.documentCount, 0)} filtered topic docs · {keywords.length} visible {keywords.length === 1 ? "topic" : "topics"}</span>
+          {region.comparisonStatus === "insufficient_data" && <span className="rounded-[3px] bg-[#faf2e6] px-2 py-1 font-mono text-[9px] text-[#927345]">COMPARISON: INSUFFICIENT DATA</span>}
+        </div>
+        <p className="mt-2 text-[10px] leading-5 text-[#718298]">
+          {source === "all"
+            ? region.documents > 0
+              ? `Only ${region.documents} documents match both a tracked entity and topic in this source region. ${region.comparisonEvidence ? `Media ${region.comparisonEvidence.sourceTypes.media ? "observed" : "not observed"} · Community ${region.comparisonEvidence.sourceTypes.community ? "observed" : "not observed"}.` : "Historical source-composition metadata is unavailable."} These topics are visible below; cross-region comparison remains unavailable.`
+              : "No entity-and-topic documents were retained. Missing observation is not zero discussion."
+            : `Filtered by ${sourceTypeLabels[source]}: ${keywords.reduce((sum, keyword) => sum + keyword.documentCount, 0)} topic-linked documents. No result means no retained match, not zero discussion.`}
+        </p>
+      </div>
       <div className="px-6 pt-3"><WordCloud keywords={keywords} onSelect={(keyword) => onSelect(keyword, region.region)} /></div>
       <div className="border-t border-[#e5eaf1] px-7 pb-7 pt-5">
         <div className="mb-2 flex items-center justify-between"><span className="eyebrow">Top 20 by document count</span><span className="text-[9px] text-[#9ba6b5]">DOCS / SOURCES</span></div>

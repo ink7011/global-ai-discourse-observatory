@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/entity.schema.json",
+  "title": "Ecosystem entity design contract",
+  "description": "An entity is a research object, not evidence of a relationship, partnership or adoption. Design examples and bounded research slices share this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "entityType", "canonicalName", "aliases", "roles", "lifecycleStatus", "assertionStatus", "externalIdentifiers", "observedAt", "evidenceIds"],
+  "properties": {
+    "schemaVersion": {"const": "ecosystem-entity-v1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "entityType": {"enum": ["company", "model_family", "model_version", "community", "developer", "open_source_project", "third_party_application", "research_institution", "researcher", "media", "kol", "enterprise_partner"]},
+    "canonicalName": {"type": "string", "minLength": 1},
+    "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "roles": {"description": "Multiple roles are allowed; they do not imply relationships.", "type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "lifecycleStatus": {"enum": ["active", "inactive", "unknown"]},
+    "assertionStatus": {"enum": ["verified_fact", "inferred_relationship", "research_hypothesis", "missing_information"]},
+    "externalIdentifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "value", "url", "ownershipStatus"],
+        "properties": {
+          "platform": {"type": "string", "minLength": 1},
+          "value": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "^https://"},
+          "ownershipStatus": {"enum": ["official_first_party", "platform_native_first_party", "third_party", "unconfirmed"]}
+        }
+      }
+    },
+    "attributes": {"description": "Type-specific public metadata only; no private contact details or member profiling.", "type": "object"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "researchNote": {"type": "string", "minLength": 1},
+    "evidenceIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"assertionStatus": {"const": "verified_fact"}}},
+      "then": {"properties": {"evidenceIds": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"assertionStatus": {"enum": ["inferred_relationship", "research_hypothesis", "missing_information"]}}},
+      "then": {"required": ["researchNote"], "properties": {"researchNote": {"type": "string", "minLength": 1}}}
+    }
+  ]
+}

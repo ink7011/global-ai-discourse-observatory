@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/relationship.schema.json",
+  "title": "Ecosystem relationship design contract",
+  "description": "Public interaction, a platform account or repository presence does not by itself establish a commercial or organizational relationship.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "category", "predicate", "sourceEntityId", "targetEntityId", "description", "directed", "validFrom", "validTo", "observedAt", "evidenceIds", "assertionStatus", "verificationStatus", "evidenceQuality"],
+  "properties": {
+    "schemaVersion": {"const": "ecosystem-relationship-v1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "category": {"enum": ["organizational", "community", "development", "model_ecosystem", "research", "commercial", "information_flow", "feedback"]},
+    "predicate": {"enum": ["operates_community", "maintains_project", "contributes_to_project", "uses_model", "derived_from_model", "integrates_model", "affiliated_with", "publishes_research", "reports_on", "cites", "commercial_partner_with", "responds_to", "discusses", "other_explicitly_described"]},
+    "sourceEntityId": {"type": "string"},
+    "targetEntityId": {"type": "string"},
+    "description": {"type": "string", "minLength": 1},
+    "directed": {"type": "boolean"},
+    "validFrom": {"type": ["string", "null"], "format": "date-time"},
+    "validTo": {"type": ["string", "null"], "format": "date-time"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "researchNote": {"type": "string", "minLength": 1},
+    "evidenceIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "assertionStatus": {"enum": ["verified_fact", "inferred_relationship", "research_hypothesis", "missing_information"]},
+    "verificationStatus": {"enum": ["verified_direct_evidence", "corroborated_report", "needs_review", "unresolved"]},
+    "evidenceQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["directness", "sourceClass", "limitations"],
+      "properties": {
+        "directness": {"enum": ["explicit_statement", "structured_public_record", "contextual_inference", "unresolved"]},
+        "sourceClass": {"enum": ["official_first_party", "platform_native_first_party", "third_party", "platform_metadata"]},
+        "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"assertionStatus": {"const": "verified_fact"}}},
+      "then": {"properties": {"evidenceIds": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"category": {"const": "commercial"}, "assertionStatus": {"const": "verified_fact"}}},
+      "then": {"properties": {"evidenceQuality": {"properties": {"directness": {"const": "explicit_statement"}}}}}
+    },
+    {
+      "if": {"properties": {"assertionStatus": {"enum": ["inferred_relationship", "research_hypothesis", "missing_information"]}}},
+      "then": {"required": ["researchNote"], "properties": {"researchNote": {"type": "string", "minLength": 1}}}
+    }
+  ]
+}

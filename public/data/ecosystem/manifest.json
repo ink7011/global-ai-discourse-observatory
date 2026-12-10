@@ -1,0 +1,11 @@
+{
+  "dataMode": "BOUNDED_PUBLIC_EVIDENCE",
+  "isAutomatedSchedule": false,
+  "isProductionCollection": false,
+  "latest": "2026-12-10.json",
+  "observationDate": "2026-12-10",
+  "persistentWebArchive": false,
+  "schemaVersion": "ecosystem-static-manifest-v1",
+  "sha256": "9c4fe03f06340b90ffd7c8f61f9c1c6c7b6f36a832c4e54394a6ea3c3fa8072c",
+  "sliceId": "r1-three-sample-2026-12-10"
+}

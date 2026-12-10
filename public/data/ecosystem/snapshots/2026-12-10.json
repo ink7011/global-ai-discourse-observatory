@@ -1,0 +1,749 @@
+{
+  "collection": {
+    "credentialsUsed": false,
+    "description": "A one-time, bounded review of seven public official or platform-native responses. It is not a scheduled crawler or an exhaustive company history.",
+    "isAutomatedSchedule": false,
+    "isProductionCollection": false,
+    "mode": "manual_bounded_public_evidence_review",
+    "reviewStatus": "schema_and_reference_validated_not_independently_human_reviewed"
+  },
+  "companyIds": [
+    "openai",
+    "alibaba_qwen",
+    "deepseek"
+  ],
+  "entities": [
+    {
+      "aliases": [],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "evidenceScope": "Official developer changelog and model documentation; no corporate registry review."
+      },
+      "canonicalName": "OpenAI",
+      "entityType": "company",
+      "evidenceIds": [
+        "ev-openai-changelog-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "official_first_party",
+          "platform": "official_developer_site",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "value": "developers.openai.com"
+        }
+      ],
+      "id": "openai",
+      "lifecycleStatus": "active",
+      "observedAt": "2026-12-10T05:05:03Z",
+      "roles": [
+        "model_developer",
+        "developer_platform"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [
+        "gpt-6.1-terra"
+      ],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "apiModelId": "gpt-6.1-terra",
+        "documentedInterfaces": [
+          "v1/responses",
+          "v1/chat/completions"
+        ],
+        "familyMembership": "not_established_in_this_slice",
+        "openSourceStatus": "not_established_in_this_slice"
+      },
+      "canonicalName": "GPT-6.1 Terra",
+      "entityType": "model_version",
+      "evidenceIds": [
+        "ev-openai-changelog-2026-12-10",
+        "ev-openai-gpt-6.1-terra-doc-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "official_first_party",
+          "platform": "official_model_documentation",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "value": "gpt-6.1-terra"
+        }
+      ],
+      "id": "openai-gpt-6.1-terra",
+      "lifecycleStatus": "unknown",
+      "observedAt": "2026-12-10T05:06:01Z",
+      "roles": [
+        "api_model"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [
+        "OpenAI Python SDK"
+      ],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "createdAt": "2020-10-25T23:23:54Z",
+        "defaultBranch": "main",
+        "description": "The official Python library for the OpenAI API",
+        "licenseSpdxId": "Apache-2.0",
+        "modelRelationship": "not_established_in_this_slice",
+        "ownerLogin": "openai",
+        "platformUpdatedAt": "2026-12-10T03:27:13Z"
+      },
+      "canonicalName": "openai/openai-python",
+      "entityType": "open_source_project",
+      "evidenceIds": [
+        "ev-openai-python-repository-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "platform_native_first_party",
+          "platform": "github",
+          "url": "https://github.com/openai/openai-python",
+          "value": "307213173"
+        }
+      ],
+      "id": "github-openai-openai-python",
+      "lifecycleStatus": "active",
+      "observedAt": "2026-12-10T05:05:03Z",
+      "roles": [
+        "official_api_client_library"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [
+        "QwenTeam"
+      ],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "evidenceScope": "Qwen official article identifies the publisher as QwenTeam; Alibaba Group attribution is corroborated by the verified QwenLM organization profile.",
+        "legalEntityBoundary": "This research ID is a scoped company/team mapping, not a corporate legal-entity assertion."
+      },
+      "canonicalName": "Alibaba / Qwen",
+      "entityType": "company",
+      "evidenceIds": [
+        "ev-qwen-image-2.1-release-2026-12-10",
+        "ev-qwen-image-2.1-repository-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "official_first_party",
+          "platform": "official_research_site",
+          "url": "https://qwen.ai/blog?id=qwen-image-2.1",
+          "value": "qwen.ai"
+        }
+      ],
+      "id": "alibaba_qwen",
+      "lifecycleStatus": "active",
+      "observedAt": "2026-12-10T05:05:04Z",
+      "roles": [
+        "model_developer",
+        "research_publisher"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "family": "Qwen",
+        "openSourceStatement": "The official article explicitly says 'open-source'; license terms remain separately applicable.",
+        "performanceClaimsIndependentlyVerified": false,
+        "publisherDescription": "Unified text-to-image generation and image editing model in the Qwen family",
+        "visualGenerationParameters": "7B (publisher-reported)"
+      },
+      "canonicalName": "Qwen-Image-2.1",
+      "entityType": "model_version",
+      "evidenceIds": [
+        "ev-qwen-image-2.1-release-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "official_first_party",
+          "platform": "official_release_article",
+          "url": "https://qwen.ai/blog?id=qwen-image-2.1",
+          "value": "qwen-image-2.1"
+        },
+        {
+          "ownershipStatus": "platform_native_first_party",
+          "platform": "github",
+          "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+          "value": "QwenLM/Qwen-Image-2.1"
+        }
+      ],
+      "id": "qwen-image-2.1",
+      "lifecycleStatus": "unknown",
+      "observedAt": "2026-12-10T05:05:04Z",
+      "roles": [
+        "image_generation_model",
+        "image_editing_model"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "createdAt": "2026-09-14T04:12:17Z",
+        "defaultBranch": "main",
+        "description": "Qwen's most powerful open-source image generation model",
+        "displayedLicense": "Qwen Research License Agreement",
+        "licenseInterpretation": "The platform's NOASSERTION is not rewritten as a standard open-source license; the repository-specific agreement governs.",
+        "licenseSpdxId": "NOASSERTION",
+        "ownerLogin": "QwenLM",
+        "platformUpdatedAt": "2026-12-10T02:25:48Z"
+      },
+      "canonicalName": "QwenLM/Qwen-Image-2.1",
+      "entityType": "open_source_project",
+      "evidenceIds": [
+        "ev-qwen-image-2.1-release-2026-12-10",
+        "ev-qwen-image-2.1-repository-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "platform_native_first_party",
+          "platform": "github",
+          "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+          "value": "1369262910"
+        }
+      ],
+      "id": "github-qwenlm-qwen-image-2.1",
+      "lifecycleStatus": "active",
+      "observedAt": "2026-12-10T05:05:05Z",
+      "roles": [
+        "model_repository"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [
+        "deepseek-ai"
+      ],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "evidenceScope": "Official news article and its directly linked Hugging Face repository; no corporate registry review."
+      },
+      "canonicalName": "DeepSeek",
+      "entityType": "company",
+      "evidenceIds": [
+        "ev-deepseek-v3.2-release-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "official_first_party",
+          "platform": "official_news_site",
+          "url": "https://www.deepseek.com/news/deepseek-v3-2/",
+          "value": "deepseek.com"
+        },
+        {
+          "ownershipStatus": "platform_native_first_party",
+          "platform": "huggingface",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+          "value": "deepseek-ai"
+        }
+      ],
+      "id": "deepseek",
+      "lifecycleStatus": "active",
+      "observedAt": "2026-12-10T05:05:05Z",
+      "roles": [
+        "model_developer",
+        "research_publisher"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "baseModelLineage": "not_established_as_a_verified_relationship_in_this_slice",
+        "modelCardTitle": "DeepSeek-V3.2: Efficient Reasoning & Agentic AI",
+        "performanceClaimsIndependentlyVerified": false,
+        "publisherDescription": "Formal model release with a directly linked model-weight repository"
+      },
+      "canonicalName": "DeepSeek-V3.2",
+      "entityType": "model_version",
+      "evidenceIds": [
+        "ev-deepseek-v3.2-release-2026-12-10",
+        "ev-deepseek-v3.2-repository-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "official_first_party",
+          "platform": "official_release_article",
+          "url": "https://www.deepseek.com/news/deepseek-v3-2/",
+          "value": "deepseek-v3-2"
+        },
+        {
+          "ownershipStatus": "platform_native_first_party",
+          "platform": "huggingface",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+          "value": "deepseek-ai/DeepSeek-V3.2"
+        }
+      ],
+      "id": "deepseek-v3.2",
+      "lifecycleStatus": "unknown",
+      "observedAt": "2026-12-10T05:05:05Z",
+      "roles": [
+        "reasoning_model",
+        "agentic_model"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    },
+    {
+      "aliases": [],
+      "assertionStatus": "verified_fact",
+      "attributes": {
+        "author": "deepseek-ai",
+        "countersExcluded": [
+          "downloads",
+          "likes"
+        ],
+        "createdAt": "2025-12-01T02:34:49Z",
+        "fileListingIsComplete": false,
+        "gated": false,
+        "lastModified": "2025-12-01T11:04:59Z",
+        "license": "mit",
+        "observedFileMetadata": [
+          "README.md",
+          "LICENSE",
+          "assets/paper.pdf",
+          "config.json",
+          "model-00001-of-000163.safetensors"
+        ],
+        "private": false,
+        "repositoryId": "deepseek-ai/DeepSeek-V3.2"
+      },
+      "canonicalName": "deepseek-ai/DeepSeek-V3.2",
+      "entityType": "open_source_project",
+      "evidenceIds": [
+        "ev-deepseek-v3.2-release-2026-12-10",
+        "ev-deepseek-v3.2-repository-2026-12-10"
+      ],
+      "externalIdentifiers": [
+        {
+          "ownershipStatus": "platform_native_first_party",
+          "platform": "huggingface",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+          "value": "692cfec93b25b81d09307b94"
+        }
+      ],
+      "id": "huggingface-deepseek-v3.2",
+      "lifecycleStatus": "active",
+      "observedAt": "2026-12-10T05:05:06Z",
+      "roles": [
+        "model_weight_repository",
+        "model_card"
+      ],
+      "schemaVersion": "ecosystem-entity-v1"
+    }
+  ],
+  "events": [
+    {
+      "assertionStatus": "verified_fact",
+      "eventTime": {
+        "end": "2026-10-26T23:59:59Z",
+        "precision": "date",
+        "semantics": "published_at",
+        "start": "2026-10-26T00:00:00Z"
+      },
+      "eventType": "model_release",
+      "evidenceIds": [
+        "ev-openai-changelog-2026-12-10"
+      ],
+      "id": "event-openai-gpt-6.1-terra-release-2026-10-26",
+      "observedAt": "2026-12-10T05:05:03Z",
+      "participantEntityIds": [
+        "openai",
+        "openai-gpt-6.1-terra"
+      ],
+      "relatedRelationshipIds": [],
+      "schemaVersion": "ecosystem-event-v1",
+      "title": "OpenAI changelog: Released GPT-6.1 Terra"
+    },
+    {
+      "assertionStatus": "verified_fact",
+      "eventTime": {
+        "end": "2026-09-20T23:59:59Z",
+        "precision": "date",
+        "semantics": "published_at",
+        "start": "2026-09-20T00:00:00Z"
+      },
+      "eventType": "model_release",
+      "evidenceIds": [
+        "ev-qwen-image-2.1-release-2026-12-10"
+      ],
+      "id": "event-qwen-image-2.1-release-2026-09-20",
+      "observedAt": "2026-12-10T05:05:04Z",
+      "participantEntityIds": [
+        "alibaba_qwen",
+        "qwen-image-2.1",
+        "github-qwenlm-qwen-image-2.1"
+      ],
+      "relatedRelationshipIds": [
+        "rel-qwen-maintains-qwen-image-2.1-repository"
+      ],
+      "schemaVersion": "ecosystem-event-v1",
+      "title": "Qwen-Image-2.1: Compact, Efficient, and Unified Image Creation"
+    },
+    {
+      "assertionStatus": "verified_fact",
+      "eventTime": {
+        "end": "2025-12-01T23:59:59Z",
+        "precision": "date",
+        "semantics": "published_at",
+        "start": "2025-12-01T00:00:00Z"
+      },
+      "eventType": "model_release",
+      "evidenceIds": [
+        "ev-deepseek-v3.2-release-2026-12-10"
+      ],
+      "id": "event-deepseek-v3.2-release-2025-12-01",
+      "observedAt": "2026-12-10T05:05:05Z",
+      "participantEntityIds": [
+        "deepseek",
+        "deepseek-v3.2",
+        "huggingface-deepseek-v3.2"
+      ],
+      "relatedRelationshipIds": [
+        "rel-deepseek-maintains-v3.2-repository"
+      ],
+      "schemaVersion": "ecosystem-event-v1",
+      "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理"
+    }
+  ],
+  "evidence": [
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "text/html; charset=utf-8",
+        "finalUrl": "https://developers.openai.com/api/docs/changelog",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 595365,
+        "persistentArchive": false,
+        "requestedUrl": "https://developers.openai.com/changelog",
+        "semanticCheck": "passed_changelog_entry_matches_model_and_release_wording",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The Oct 26, 2026 entry explicitly says 'Released GPT-6.1 Terra' and labels the model gpt-6.1-terra with Responses API and Chat Completions.",
+      "contentScope": "exact_excerpt",
+      "contentSha256": "bc2ddb4e5a34e960a762fd1ff581c1281d32e57b0622c5afcc3d474ce6cb5429",
+      "evidenceId": "ev-openai-changelog-2026-12-10",
+      "limitations": [
+        "Date-only changelog display; normalized to a UTC date boundary without asserting exact time.",
+        "The entry does not claim that GPT-6.1 Terra is open source or connect it to the OpenAI Python SDK."
+      ],
+      "observedAt": "2026-12-10T05:05:03Z",
+      "publishedAt": "2026-10-26T00:00:00Z",
+      "publisher": "OpenAI",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "official_first_party",
+      "sourceId": "openai_developers",
+      "title": "Changelog — October 2026, Oct 26: Released GPT-6.1 Terra",
+      "url": "https://developers.openai.com/api/docs/changelog"
+    },
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "text/html",
+        "finalUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 498835,
+        "persistentArchive": false,
+        "requestedUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+        "semanticCheck": "passed_model_documentation_matches_model_identity",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The official model page displays the name GPT-6.1 Terra and API model identifier gpt-6.1-terra.",
+      "contentScope": "metadata",
+      "contentSha256": "88645c2c7de559395cace240875246f01a2bbeadb432a30af65ff06df26bb84a",
+      "evidenceId": "ev-openai-gpt-6.1-terra-doc-2026-12-10",
+      "limitations": [
+        "No release date is displayed on this model page.",
+        "The displayed Jun 01, 2026 knowledge cutoff is not a release date."
+      ],
+      "observedAt": "2026-12-10T05:06:01Z",
+      "publishedAt": null,
+      "publisher": "OpenAI",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "official_first_party",
+      "sourceId": "openai_developers",
+      "title": "GPT-6.1 Terra",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+    },
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "application/json; charset=utf-8",
+        "finalUrl": "https://api.github.com/repos/openai/openai-python",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 6379,
+        "persistentArchive": false,
+        "requestedUrl": "https://api.github.com/repos/openai/openai-python",
+        "semanticCheck": "passed_repository_full_name_and_owner_match",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The public GitHub record identifies repository ID 307213173 under owner openai, describes it as the official Python library for the OpenAI API, and reports Apache-2.0 licensing.",
+      "contentScope": "metadata",
+      "contentSha256": "bb6f6feed196bd153b53bcade2cfa44521f5217779208ee7875a2c50683b1a23",
+      "evidenceId": "ev-openai-python-repository-2026-12-10",
+      "limitations": [
+        "Repository created_at, updated_at and pushed_at have different meanings and are not model release dates.",
+        "No stars, forks or other counters are used as adoption measures.",
+        "The record does not connect this SDK to GPT-6.1 Terra as a model implementation."
+      ],
+      "observedAt": "2026-12-10T05:05:03Z",
+      "publishedAt": null,
+      "publisher": "GitHub / openai",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "platform_native_first_party",
+      "sourceId": "openai_github",
+      "title": "openai/openai-python public repository metadata",
+      "url": "https://github.com/openai/openai-python"
+    },
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "text/html; charset=utf-8",
+        "finalUrl": "https://qwen.ai/blog?id=qwen-image-2.1",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 89714,
+        "persistentArchive": false,
+        "requestedUrl": "https://qwen.ai/blog?id=qwen-image-2.1",
+        "semanticCheck": "passed_article_title_model_date_and_repository_link_match",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The official article displays 2026/09/20, explicitly says it is open-sourcing Qwen-Image-2.1, places it in the Qwen family and directly links QwenLM/Qwen-Image-2.1 on GitHub.",
+      "contentScope": "full_text",
+      "contentSha256": "8850a401f39808e515368cc6d4363e4f2838812a079fce77fcae5727e0dfac6a",
+      "evidenceId": "ev-qwen-image-2.1-release-2026-12-10",
+      "limitations": [
+        "The article's capability and benchmark descriptions are publisher claims, not independent performance verification.",
+        "The phrase 'open-source' does not override the repository-specific Qwen Research License Agreement.",
+        "The displayed date is date-only and normalized to a UTC date boundary."
+      ],
+      "observedAt": "2026-12-10T05:05:04Z",
+      "publishedAt": "2026-09-20T00:00:00Z",
+      "publisher": "QwenTeam",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "official_first_party",
+      "sourceId": "qwen_research",
+      "title": "Qwen-Image-2.1: Compact, Efficient, and Unified Image Creation",
+      "url": "https://qwen.ai/blog?id=qwen-image-2.1"
+    },
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "application/json; charset=utf-8",
+        "finalUrl": "https://api.github.com/repos/QwenLM/Qwen-Image-2.1",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 6241,
+        "persistentArchive": false,
+        "requestedUrl": "https://api.github.com/repos/QwenLM/Qwen-Image-2.1",
+        "semanticCheck": "passed_repository_full_name_owner_and_license_review",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The public record identifies repository ID 1369262910 under QwenLM and describes it as Qwen's open-source image generation model; repository review displays the Qwen Research License Agreement.",
+      "contentScope": "metadata",
+      "contentSha256": "79ea7bf05f7bff7d5259a1c112ac7b015664bebc384050939658c82f2289bf12",
+      "evidenceId": "ev-qwen-image-2.1-repository-2026-12-10",
+      "limitations": [
+        "GitHub reports license NOASSERTION; this is not rewritten as a standard SPDX open-source license.",
+        "Repository created_at is not used as the model publication date.",
+        "Stars, forks and update counters are excluded."
+      ],
+      "observedAt": "2026-12-10T05:05:05Z",
+      "publishedAt": null,
+      "publisher": "GitHub / QwenLM",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "platform_native_first_party",
+      "sourceId": "qwen_github",
+      "title": "QwenLM/Qwen-Image-2.1 public repository metadata",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1"
+    },
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "text/html",
+        "finalUrl": "https://www.deepseek.com/news/deepseek-v3-2/",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 125688,
+        "persistentArchive": false,
+        "requestedUrl": "https://www.deepseek.com/news/deepseek-v3-2/",
+        "semanticCheck": "passed_announcement_model_date_and_huggingface_link_match",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The official article displays 2025-12-01, announces the formal DeepSeek-V3.2 release and directly links the deepseek-ai/DeepSeek-V3.2 Hugging Face repository in its open-source section.",
+      "contentScope": "full_text",
+      "contentSha256": "48cd61056c44f0992f181183f1786355c572aaa7fc8a23aa437630b6664392a1",
+      "evidenceId": "ev-deepseek-v3.2-release-2026-12-10",
+      "limitations": [
+        "Performance, competition and comparison statements are publisher claims and are not independently verified here.",
+        "The displayed date is date-only and normalized to a UTC date boundary.",
+        "The article does not establish commercial partnerships with named tool providers."
+      ],
+      "observedAt": "2026-12-10T05:05:05Z",
+      "publishedAt": "2025-12-01T00:00:00Z",
+      "publisher": "DeepSeek",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "official_first_party",
+      "sourceId": "deepseek_news",
+      "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+      "url": "https://www.deepseek.com/news/deepseek-v3-2/"
+    },
+    {
+      "accessStatus": "retrieved",
+      "accessStatusDetail": {
+        "contentType": "application/json; charset=utf-8",
+        "finalUrl": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
+        "hashScope": "complete_retrieved_http_response_body",
+        "httpStatus": 200,
+        "observedBodyBytes": 14315,
+        "persistentArchive": false,
+        "requestedUrl": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
+        "semanticCheck": "passed_model_repository_id_author_card_and_file_metadata_match",
+        "urlIsEvidenceLocator": true
+      },
+      "claimSupport": "The public model record identifies deepseek-ai/DeepSeek-V3.2, repository ID 692cfec93b25b81d09307b94, MIT license metadata and public model-card/file metadata.",
+      "contentScope": "metadata",
+      "contentSha256": "c37d746346a22b9a9eed53137234c72ae9d424be98d55e2e853c5bac73314003",
+      "evidenceId": "ev-deepseek-v3.2-repository-2026-12-10",
+      "limitations": [
+        "Observed public API fields are not promised as a permanent endpoint schema.",
+        "createdAt and lastModified are platform timestamps, not automatically model release or training dates.",
+        "Self-reported base_model tags are not promoted to verified lineage relationships.",
+        "Downloads, likes and provider labels are excluded from adoption and partnership claims."
+      ],
+      "observedAt": "2026-12-10T05:05:06Z",
+      "publishedAt": null,
+      "publisher": "Hugging Face / deepseek-ai",
+      "schemaVersion": "ecosystem-evidence-v1",
+      "sourceClass": "platform_native_first_party",
+      "sourceId": "deepseek_huggingface",
+      "title": "DeepSeek-V3.2: Efficient Reasoning & Agentic AI",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+    }
+  ],
+  "limitations": [
+    "The three samples are methodological pilots, not a representative sample of fifteen companies.",
+    "One model and one public repository per company do not measure ecosystem size, quality, adoption or comparative performance.",
+    "A release announcement supports the publisher's statement and displayed date, not independent verification of benchmark or capability claims.",
+    "Repository maintenance evidence does not establish model lineage, model open-source status, commercial partnership or product integration.",
+    "Date-only displayed dates are normalized to UTC date boundaries solely for machine comparison; no exact publication time is asserted.",
+    "Response hashes cover the bytes retrieved during this review, not a permanent web archive or future page stability."
+  ],
+  "observationDate": "2026-12-10",
+  "relationships": [
+    {
+      "assertionStatus": "verified_fact",
+      "category": "development",
+      "description": "The GitHub public record places the repository under the OpenAI organization and describes it as the official Python library for the OpenAI API.",
+      "directed": true,
+      "evidenceIds": [
+        "ev-openai-python-repository-2026-12-10"
+      ],
+      "evidenceQuality": {
+        "directness": "structured_public_record",
+        "limitations": [
+          "Supports current repository ownership and description only; does not establish model implementation, adoption or full maintenance history."
+        ],
+        "sourceClass": "platform_native_first_party"
+      },
+      "id": "rel-openai-maintains-openai-python",
+      "observedAt": "2026-12-10T05:05:03Z",
+      "predicate": "maintains_project",
+      "schemaVersion": "ecosystem-relationship-v1",
+      "sourceEntityId": "openai",
+      "targetEntityId": "github-openai-openai-python",
+      "validFrom": null,
+      "validTo": null,
+      "verificationStatus": "verified_direct_evidence"
+    },
+    {
+      "assertionStatus": "verified_fact",
+      "category": "development",
+      "description": "The official Qwen release article directly links the QwenLM/Qwen-Image-2.1 repository; the public repository record is under QwenLM.",
+      "directed": true,
+      "evidenceIds": [
+        "ev-qwen-image-2.1-release-2026-12-10",
+        "ev-qwen-image-2.1-repository-2026-12-10"
+      ],
+      "evidenceQuality": {
+        "directness": "explicit_statement",
+        "limitations": [
+          "Supports the article-linked official repository and current public metadata, not a complete contributor or maintenance history."
+        ],
+        "sourceClass": "official_first_party"
+      },
+      "id": "rel-qwen-maintains-qwen-image-2.1-repository",
+      "observedAt": "2026-12-10T05:05:05Z",
+      "predicate": "maintains_project",
+      "schemaVersion": "ecosystem-relationship-v1",
+      "sourceEntityId": "alibaba_qwen",
+      "targetEntityId": "github-qwenlm-qwen-image-2.1",
+      "validFrom": null,
+      "validTo": null,
+      "verificationStatus": "verified_direct_evidence"
+    },
+    {
+      "assertionStatus": "verified_fact",
+      "category": "development",
+      "description": "The official DeepSeek-V3.2 announcement directly links this deepseek-ai Hugging Face model repository in its open-source section.",
+      "directed": true,
+      "evidenceIds": [
+        "ev-deepseek-v3.2-release-2026-12-10",
+        "ev-deepseek-v3.2-repository-2026-12-10"
+      ],
+      "evidenceQuality": {
+        "directness": "explicit_statement",
+        "limitations": [
+          "Supports current article-linked repository ownership; does not prove independent adoption or a complete repository history."
+        ],
+        "sourceClass": "official_first_party"
+      },
+      "id": "rel-deepseek-maintains-v3.2-repository",
+      "observedAt": "2026-12-10T05:05:06Z",
+      "predicate": "maintains_project",
+      "schemaVersion": "ecosystem-relationship-v1",
+      "sourceEntityId": "deepseek",
+      "targetEntityId": "huggingface-deepseek-v3.2",
+      "validFrom": null,
+      "validTo": null,
+      "verificationStatus": "verified_direct_evidence"
+    }
+  ],
+  "researchStage": "R1_BOUNDED_EVIDENCE_SLICE",
+  "schemaVersion": "ecosystem-slice-v1",
+  "sliceId": "r1-three-sample-2026-12-10",
+  "staticRead": {
+    "comparisonStatus": "not_applicable_no_company_ranking",
+    "coverage": {
+      "companyCount": 3,
+      "entityCount": 9,
+      "entityTypes": {
+        "company": 3,
+        "model_version": 3,
+        "open_source_project": 3
+      },
+      "eventCount": 3,
+      "evidenceCount": 7,
+      "note": "Counts describe this bounded slice only; no adoption, ecosystem strength or trend is inferred.",
+      "relationshipCount": 3,
+      "verifiedRelationshipCount": 3
+    },
+    "dataMode": "BOUNDED_PUBLIC_EVIDENCE",
+    "isAutomatedSchedule": false,
+    "isCompleteKnowledgeGraph": false,
+    "isProductionCollection": false,
+    "schemaVersion": "ecosystem-public-slice-v1",
+    "trendStatus": "insufficient_data",
+    "unknownTimeEvents": []
+  }
+}

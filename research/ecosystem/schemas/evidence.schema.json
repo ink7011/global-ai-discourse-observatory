@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/evidence.schema.json",
+  "title": "Ecosystem evidence design contract",
+  "description": "An HTTP 200 response verifies reachability, not ownership or the truth of a claim. Access records describe a bounded observation, not permanent availability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "evidenceId", "sourceId", "url", "publisher", "title", "publishedAt", "observedAt", "sourceClass", "contentScope", "accessStatus", "claimSupport", "limitations"],
+  "properties": {
+    "schemaVersion": {"const": "ecosystem-evidence-v1"},
+    "evidenceId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "sourceId": {"type": "string"},
+    "url": {"type": "string", "pattern": "^https://"},
+    "publisher": {"type": ["string", "null"]},
+    "title": {"type": ["string", "null"]},
+    "publishedAt": {"type": ["string", "null"], "format": "date-time"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "sourceClass": {"enum": ["official_first_party", "platform_native_first_party", "third_party", "platform_metadata"]},
+    "contentScope": {"enum": ["full_text", "title_summary", "metadata", "exact_excerpt"]},
+    "accessStatus": {"enum": ["retrieved", "metadata_only", "not_retrieved", "access_restricted"]},
+    "claimSupport": {"type": "string", "description": "Short factual explanation of what the source directly supports; never an inferred causal claim."},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "contentSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "archiveUrl": {"type": "string", "pattern": "^https://"},
+    "access": {
+      "description": "Observed transport and semantic checks for a bounded public read; not a promise of future availability.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requestedUrl", "finalUrl", "httpStatus", "contentType", "semanticCheck", "observedBodyBytes", "hashScope"],
+      "properties": {
+        "requestedUrl": {"type": "string", "pattern": "^https://"},
+        "finalUrl": {"type": "string", "pattern": "^https://"},
+        "httpStatus": {"type": "integer", "minimum": 100, "maximum": 599},
+        "contentType": {"type": "string", "minLength": 1},
+        "semanticCheck": {"type": "string", "pattern": "^passed_(?!.*(?:homepage_fallback|unrelated|error_page|wrong_))[a-z0-9_]+$"},
+        "observedBodyBytes": {"type": "integer", "minimum": 0},
+        "hashScope": {"const": "complete_retrieved_http_response_body"}
+      }
+    }
+  }
+}
