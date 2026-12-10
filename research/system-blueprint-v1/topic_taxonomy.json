@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "topic-taxonomy-v1",
+  "status": "proposed_research_taxonomy_not_deployed_in_production",
+  "asOf": "2026-12-10",
+  "principles": [
+    "Technology, industry and communication-framing taxonomies are separate namespaces and can be independently versioned.",
+    "An alias hit supports only the visible text scope; it does not prove document primary topic, stance, technical implementation or causality.",
+    "Multiple labels are allowed; document count is deduplicated within a facet and never summed across topics as a unique total.",
+    "Unknown and unclassified remain visible; do not force a document into a category to improve coverage.",
+    "Existing aliases.json is a legacy flat matching dictionary and requires an explicit mapping/version migration."
+  ],
+  "facets": [
+    {
+      "facetId": "technology",
+      "name": "Technology topics",
+      "purpose": "What technical object or method is explicitly discussed?",
+      "level1": [
+        {
+          "id": "tech.model_architecture",
+          "label": "Model Architecture",
+          "level2": [
+            {"id": "architecture.transformer_variant", "label": "Transformer variants", "level3": ["attention mechanism", "mixture of experts", "state space or recurrent architecture"]},
+            {"id": "architecture.modality_interface", "label": "Modality interfaces", "level3": ["tokenization", "encoder decoder connector", "unified architecture"]}
+          ]
+        },
+        {
+          "id": "tech.model_training",
+          "label": "Model Training",
+          "level2": [
+            {"id": "training.pretraining", "label": "Pre-training", "level3": ["data mixture", "scaling procedure", "curriculum"]},
+            {"id": "training.post_training", "label": "Post-training", "level3": ["supervised fine-tuning", "reinforcement learning", "preference optimization", "distillation"]}
+          ]
+        },
+        {
+          "id": "tech.reasoning",
+          "label": "Reasoning",
+          "level2": [
+            {"id": "reasoning.inference_time_compute", "label": "Inference-time compute", "level3": ["deliberate reasoning", "search", "verification"]},
+            {"id": "reasoning.task_capability", "label": "Reasoning tasks", "level3": ["mathematics", "logic", "scientific reasoning"]}
+          ]
+        },
+        {
+          "id": "tech.agent",
+          "label": "Agent",
+          "level2": [
+            {"id": "agent.orchestration", "label": "Agent orchestration", "level3": ["planning", "multi-agent coordination", "memory"]},
+            {"id": "agent.tool_use", "label": "Tool use", "level3": ["function calling", "computer use", "code execution"]}
+          ]
+        },
+        {
+          "id": "tech.inference",
+          "label": "Inference",
+          "level2": [
+            {"id": "inference.serving", "label": "Serving", "level3": ["batching", "caching", "quantization", "scheduling"]},
+            {"id": "inference.efficiency", "label": "Efficiency", "level3": ["latency", "throughput", "memory use", "energy"]}
+          ]
+        },
+        {
+          "id": "tech.multimodal",
+          "label": "Multimodal",
+          "level2": [
+            {"id": "multimodal.understanding", "label": "Understanding", "level3": ["image", "audio", "video", "document"]},
+            {"id": "multimodal.generation", "label": "Generation", "level3": ["image generation", "speech", "video generation", "cross-modal generation"]}
+          ]
+        },
+        {
+          "id": "tech.ai_infrastructure",
+          "label": "AI Infrastructure",
+          "level2": [
+            {"id": "infrastructure.platform", "label": "Platforms", "level3": ["model serving", "observability", "orchestration", "storage"]},
+            {"id": "infrastructure.security", "label": "Infrastructure security", "level3": ["isolation", "access control", "supply chain security"]}
+          ]
+        },
+        {
+          "id": "tech.compute_chips",
+          "label": "Compute & Chips",
+          "level2": [
+            {"id": "compute.hardware", "label": "Hardware", "level3": ["accelerators", "memory", "interconnect"]},
+            {"id": "compute.capacity", "label": "Capacity", "level3": ["training clusters", "inference capacity", "cloud allocation"]}
+          ]
+        },
+        {
+          "id": "tech.evaluation",
+          "label": "Evaluation",
+          "level2": [
+            {"id": "evaluation.capability", "label": "Capability evaluation", "level3": ["benchmark", "human evaluation", "task suite"]},
+            {"id": "evaluation.safety_reliability", "label": "Safety and reliability evaluation", "level3": ["robustness", "hallucination", "red teaming", "alignment evaluation"]}
+          ]
+        },
+        {
+          "id": "tech.data",
+          "label": "Data",
+          "level2": [
+            {"id": "data.training_data", "label": "Training data", "level3": ["curation", "synthetic data", "licensing", "provenance"]},
+            {"id": "data.retrieval_context", "label": "Retrieval and context", "level3": ["retrieval augmented generation", "long context", "context engineering"]}
+          ]
+        }
+      ]
+    },
+    {
+      "facetId": "industry",
+      "name": "Industry and market topics",
+      "purpose": "What product, organizational, market or governance issue is explicitly discussed?",
+      "level1": [
+        {
+          "id": "industry.ai_products",
+          "label": "AI Products",
+          "level2": [
+            {"id": "products.model_access", "label": "Model access", "level3": ["API", "open weights", "hosted service", "on-device"]},
+            {"id": "products.application", "label": "Applications", "level3": ["consumer assistant", "developer tool", "enterprise workflow", "vertical application"]}
+          ]
+        },
+        {
+          "id": "industry.commercialization",
+          "label": "Commercialization",
+          "level2": [
+            {"id": "commercialization.pricing_revenue", "label": "Pricing and revenue", "level3": ["pricing", "subscription", "procurement", "reported revenue"]},
+            {"id": "commercialization.adoption_partnership", "label": "Adoption claims and partnerships", "level3": ["explicit deployment announcement", "explicit partnership", "migration", "customer story"]}
+          ]
+        },
+        {
+          "id": "industry.developer_ecosystem",
+          "label": "Developer Ecosystem",
+          "level2": [
+            {"id": "ecosystem.projects_integrations", "label": "Projects and integrations", "level3": ["open source project", "third party integration", "model derivative", "SDK"]},
+            {"id": "ecosystem.people_research", "label": "People and research", "level3": ["maintainer", "research collaboration", "public feedback", "community program"]}
+          ]
+        },
+        {
+          "id": "industry.regulation_governance",
+          "label": "Regulation & Governance",
+          "level2": [
+            {"id": "governance.regulation", "label": "Regulation", "level3": ["market access", "content rules", "data protection", "export control"]},
+            {"id": "governance.organizational_policy", "label": "Organizational policy", "level3": ["usage policy", "model governance", "copyright policy", "safety governance"]}
+          ]
+        },
+        {
+          "id": "industry.social_impact",
+          "label": "Social Impact",
+          "level2": [
+            {"id": "impact.work_education", "label": "Work and education", "level3": ["labor", "skills", "learning", "professional practice"]},
+            {"id": "impact.rights_environment", "label": "Rights and environment", "level3": ["privacy", "copyright", "misinformation", "energy and environment"]}
+          ]
+        }
+      ]
+    },
+    {
+      "facetId": "communication_framing",
+      "name": "Communication and narrative coding",
+      "purpose": "How does an identified speaker frame an evidenced statement? This is not a technology label or sentiment score.",
+      "level1": [
+        {
+          "id": "framing.capability_progress",
+          "label": "Capability and progress framing",
+          "level2": [
+            {"id": "framing.capability_claim", "label": "Capability claim", "level3": ["performance claim", "limitation acknowledgement", "comparative claim"]},
+            {"id": "framing.openness_control", "label": "Openness and control", "level3": ["open ecosystem framing", "sovereignty", "centralization", "access restriction"]}
+          ]
+        },
+        {
+          "id": "framing.risk_responsibility",
+          "label": "Risk and responsibility framing",
+          "level2": [
+            {"id": "framing.risk", "label": "Risk framing", "level3": ["safety", "security", "social risk", "environmental risk"]},
+            {"id": "framing.responsibility", "label": "Responsibility framing", "level3": ["company responsibility", "developer responsibility", "regulatory responsibility", "user responsibility"]}
+          ]
+        },
+        {
+          "id": "framing.market_competition",
+          "label": "Market and competition framing",
+          "level2": [
+            {"id": "framing.value_adoption", "label": "Value and adoption framing", "level3": ["productivity", "business value", "cost", "adoption claim"]},
+            {"id": "framing.competition_identity", "label": "Competition and identity", "level3": ["competitive positioning", "regional identity", "ecosystem identity", "trust"]}
+          ]
+        }
+      ]
+    }
+  ],
+  "legacyMapping": [
+    {"legacyTermId": "open-source", "targetFacet": "industry", "targetId": "ecosystem.projects_integrations", "note": "Open-source and open-weights remain distinct."},
+    {"legacyTermId": "agents", "targetFacet": "technology", "targetId": "tech.agent", "note": "Requires explicit agent vocabulary in the available text."},
+    {"legacyTermId": "reasoning", "targetFacet": "technology", "targetId": "tech.reasoning", "note": "Not every use of Chinese 推理 means model reasoning capability."},
+    {"legacyTermId": "inference", "targetFacet": "technology", "targetId": "tech.inference", "note": "Separate reasoning from serving and inference compute."},
+    {"legacyTermId": "benchmark", "targetFacet": "technology", "targetId": "tech.evaluation", "note": "Mention count is not a benchmark result."},
+    {"legacyTermId": "enterprise", "targetFacet": "industry", "targetId": "commercialization.adoption_partnership", "note": "A generic enterprise mention is not evidence of adoption."}
+  ]
+}

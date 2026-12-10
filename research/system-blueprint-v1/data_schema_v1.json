@@ -1,0 +1,321 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/research/data-schema-v1.json",
+  "title": "Global AI Discourse Observatory bounded research evidence package v1",
+  "description": "Target design contract for a bounded evidence package, not a claim that a unified production pipeline is deployed. Public projections contain verified facts only; inference, hypotheses and missing information remain separate research records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "researchQuestionIds",
+    "projection",
+    "taxonomyVersion",
+    "observationWindow",
+    "sourceSet",
+    "collection",
+    "limitations",
+    "sources",
+    "documents",
+    "entities",
+    "topics",
+    "technologies",
+    "events",
+    "narratives",
+    "relationships",
+    "evidence",
+    "corrections"
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+    "idList": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "requiredIdList": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true, "minItems": 1},
+    "url": {"type": "string", "pattern": "^https://"},
+    "assertionStatus": {"enum": ["verified_fact", "inferred_relationship", "research_hypothesis", "missing_information"]},
+    "observedTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "semantics", "precision", "status"],
+      "properties": {
+        "value": {"type": ["string", "null"], "format": "date-time"},
+        "semantics": {"enum": ["published_at", "updated_at", "effective_at", "event_occurred_at", "observed_at", "interval", "unknown"]},
+        "precision": {"enum": ["datetime", "date", "month", "year", "unknown"]},
+        "status": {"enum": ["observed", "not_collected", "unknown"]},
+        "timezoneNote": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"enum": ["not_collected", "unknown"]}}}, "then": {"properties": {"value": {"const": null}}}},
+        {"if": {"properties": {"status": {"const": "observed"}}}, "then": {"properties": {"value": {"type": "string", "minLength": 1}, "semantics": {"not": {"const": "unknown"}}, "precision": {"not": {"const": "unknown"}}}}}
+      ]
+    },
+    "evidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceId", "documentId", "scope", "supports"],
+      "properties": {
+        "evidenceId": {"$ref": "#/$defs/id"},
+        "documentId": {"$ref": "#/$defs/id"},
+        "scope": {"enum": ["title_only", "public_summary", "title_and_public_summary", "metadata", "exact_excerpt", "bounded_full_text"]},
+        "supports": {"type": "string", "minLength": 1}
+      }
+    },
+    "entity": {
+      "allOf": [
+        {"$ref": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/entity.schema.json"},
+        {"properties": {"assertionStatus": {"const": "verified_fact"}, "attributes": {"description": "For company records, optional registryId links the existing company registry without merging model and company identities.", "type": "object", "properties": {"registryId": {"type": "string"}}, "additionalProperties": true}}}
+      ]
+    },
+    "topicAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assignmentId", "documentId", "topicId", "facet", "method", "methodVersion", "codingStatus", "evidenceRefs"],
+      "properties": {
+        "assignmentId": {"$ref": "#/$defs/id"},
+        "documentId": {"$ref": "#/$defs/id"},
+        "topicId": {"$ref": "#/$defs/id"},
+        "facet": {"enum": ["technology", "industry", "communication_framing"]},
+        "method": {"enum": ["deterministic_alias", "explicit_human_coding"]},
+        "methodVersion": {"type": "string", "minLength": 1},
+        "matchedAliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "codingStatus": {"enum": ["rule_match", "human_coded", "unclassified", "unknown"]},
+        "researchNote": {"type": "string", "minLength": 1},
+        "evidenceRefs": {"type": "array", "items": {"$ref": "#/$defs/evidenceReference"}, "minItems": 1}
+      }
+    },
+    "event": {"allOf": [{"$ref": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/event.schema.json"}, {"properties": {"assertionStatus": {"const": "verified_fact"}}}]},
+    "relationship": {"allOf": [{"$ref": "https://global-ai-discourse-observatory.vercel.app/schemas/ecosystem/relationship.schema.json"}, {"properties": {"assertionStatus": {"const": "verified_fact"}}}]}
+  },
+  "properties": {
+    "schemaVersion": {"const": "research-evidence-package-v1"},
+    "packageId": {"$ref": "#/$defs/id"},
+    "researchQuestionIds": {"type": "array", "items": {"enum": ["TQ-01", "TQ-02", "TQ-03", "NQ-01", "NQ-02", "NQ-03", "CQ-01", "CQ-02", "CQ-03", "EQ-01", "EQ-02", "EQ-03", "MQ-01", "MQ-02", "MQ-03", "TT-01", "TT-02", "TT-03"]}, "uniqueItems": true, "minItems": 1},
+    "projection": {"const": "verified_fact"},
+    "taxonomyVersion": {"const": "topic-taxonomy-v1"},
+    "observationWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "timezone", "basis"],
+      "properties": {
+        "start": {"type": "string", "format": "date-time"},
+        "end": {"type": "string", "format": "date-time"},
+        "timezone": {"const": "UTC"},
+        "basis": {"enum": ["published_at", "observed_at", "explicit_event_time"]}
+      }
+    },
+    "sourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceIds", "sourceSetHash", "sourceRegistryVersion", "comparabilityStatus"],
+      "properties": {
+        "sourceIds": {"$ref": "#/$defs/idList"},
+        "sourceSetHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "sourceRegistryVersion": {"const": "source-registry-v1"},
+        "comparabilityStatus": {"enum": ["bounded_observation", "same_source_set", "source_set_changed", "insufficient_data"]}
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "isProductionCollection", "isAutomatedSchedule", "credentialsUsed", "reviewStatus", "observedAt", "runRef"],
+      "properties": {
+        "mode": {"enum": ["automated_public_metadata", "manual_bounded_public_evidence_review"]},
+        "isProductionCollection": {"type": "boolean"},
+        "isAutomatedSchedule": {"type": "boolean"},
+        "credentialsUsed": {"const": false},
+        "reviewStatus": {"enum": ["rule_validated_not_independently_human_reviewed", "human_coded_single_reviewer", "schema_and_reference_validated_not_independently_human_reviewed"]},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "runRef": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "name", "url", "sourceType", "publisherClass", "discourseRegion", "language", "collectionMethod", "collectionStatus", "accessLimits", "observedAt", "inventoryRef"],
+        "properties": {
+          "sourceId": {"$ref": "#/$defs/id"},
+          "name": {"type": "string", "minLength": 1},
+          "url": {"anyOf": [{"$ref": "#/$defs/url"}, {"const": null}]},
+          "sourceType": {"enum": ["official", "media", "social", "community", "research", "repository"]},
+          "publisherClass": {"enum": ["official_first_party", "platform_native_first_party", "platform_curated_community", "independent_third_party", "platform_metadata", "unconfirmed"]},
+          "discourseRegion": {"enum": ["cn", "global", null]},
+          "language": {"type": "string", "minLength": 1},
+          "collectionMethod": {"type": "string", "minLength": 1},
+          "collectionStatus": {"enum": ["ok", "failed", "not_integrated", "manual_bounded_review"]},
+          "accessLimits": {"type": "string", "minLength": 1},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "inventoryRef": {"type": "string", "minLength": 1},
+          "availableFields": {"type": "string", "minLength": 1},
+          "entityScope": {"type": ["string", "null"]},
+          "knownGaps": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["documentId", "sourceId", "externalId", "url", "title", "language", "publicationTime", "observedAt", "textScope", "publicSummary", "exactExcerpt", "contentSha256", "evidenceIds", "topicAssignments", "entityMentions", "assertionStatus"],
+        "properties": {
+          "documentId": {"$ref": "#/$defs/id"},
+          "sourceId": {"$ref": "#/$defs/id"},
+          "externalId": {"type": "string", "minLength": 1},
+          "url": {"$ref": "#/$defs/url"},
+          "title": {"type": "string", "minLength": 1},
+          "language": {"type": "string", "minLength": 1},
+          "publicationTime": {"$ref": "#/$defs/observedTime"},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "textScope": {"enum": ["title_only", "public_summary", "title_and_public_summary", "metadata", "exact_excerpt", "bounded_full_text"]},
+          "publicSummary": {"type": ["string", "null"]},
+          "exactExcerpt": {"type": ["string", "null"]},
+          "contentSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "evidenceIds": {"$ref": "#/$defs/idList"},
+          "topicAssignments": {"type": "array", "items": {"$ref": "#/$defs/topicAssignment"}},
+          "entityMentions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["entityId", "matchedAlias", "field", "method"],
+              "properties": {
+                "entityId": {"$ref": "#/$defs/id"},
+                "matchedAlias": {"type": "string", "minLength": 1},
+                "field": {"enum": ["title", "public_summary", "exact_excerpt", "metadata"]},
+                "method": {"const": "deterministic_alias"}
+              }
+            }
+          },
+          "assertionStatus": {"const": "verified_fact"}
+        },
+        "allOf": [
+          {"if": {"properties": {"textScope": {"const": "title_only"}}}, "then": {"properties": {"publicSummary": {"const": null}, "exactExcerpt": {"const": null}}}},
+          {"if": {"properties": {"textScope": {"const": "metadata"}}}, "then": {"properties": {"publicSummary": {"const": null}, "exactExcerpt": {"const": null}}}}
+        ]
+      }
+    },
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["topicId", "facet", "label", "taxonomyVersion"],
+        "properties": {
+          "topicId": {"$ref": "#/$defs/id"},
+          "facet": {"enum": ["technology", "industry", "communication_framing"]},
+          "label": {"type": "string", "minLength": 1},
+          "taxonomyVersion": {"const": "topic-taxonomy-v1"}
+        }
+      }
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["technologyId", "name", "topicId", "description", "versionContext", "observedAt", "evidenceIds", "assertionStatus"],
+        "properties": {
+          "technologyId": {"$ref": "#/$defs/id"},
+          "name": {"type": "string", "minLength": 1},
+          "topicId": {"$ref": "#/$defs/id"},
+          "description": {"type": "string", "minLength": 1},
+          "versionContext": {"type": ["string", "null"]},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "evidenceIds": {"$ref": "#/$defs/idList"},
+          "assertionStatus": {"const": "verified_fact"}
+        }
+      }
+    },
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "narratives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["narrativeId", "actorEntityId", "documentId", "exactExcerpt", "framingTopicId", "claimScope", "codingStatus", "codingMethod", "codingVersion", "observedAt", "evidenceIds", "assertionStatus"],
+        "properties": {
+          "narrativeId": {"$ref": "#/$defs/id"},
+          "actorEntityId": {"$ref": "#/$defs/id"},
+          "documentId": {"$ref": "#/$defs/id"},
+          "exactExcerpt": {"type": "string", "minLength": 1},
+          "framingTopicId": {"$ref": "#/$defs/id"},
+          "eventId": {"$ref": "#/$defs/id"},
+          "claimScope": {"type": "string", "minLength": 1},
+          "codingStatus": {"const": "human_coded_single_reviewer"},
+          "codingMethod": {"const": "explicit_human_coding"},
+          "codingVersion": {"type": "string", "minLength": 1},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "researchNote": {"type": "string", "minLength": 1},
+          "evidenceIds": {"$ref": "#/$defs/idList"},
+          "assertionStatus": {"const": "verified_fact"}
+        }
+      }
+    },
+    "relationships": {"type": "array", "items": {"$ref": "#/$defs/relationship"}},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schemaVersion", "evidenceId", "sourceId", "documentId", "url", "publisher", "title", "publishedTime", "observedAt", "sourceClass", "contentScope", "accessStatus", "claimSupport", "limitations", "contentSha256"],
+        "properties": {
+          "schemaVersion": {"const": "research-evidence-v1"},
+          "evidenceId": {"$ref": "#/$defs/id"},
+          "sourceId": {"$ref": "#/$defs/id"},
+          "documentId": {"$ref": "#/$defs/id"},
+          "url": {"$ref": "#/$defs/url"},
+          "publisher": {"type": ["string", "null"]},
+          "title": {"type": ["string", "null"]},
+          "publishedTime": {"$ref": "#/$defs/observedTime"},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "sourceClass": {"enum": ["official_first_party", "platform_native_first_party", "third_party", "platform_metadata"]},
+          "contentScope": {"enum": ["full_text", "title_summary", "metadata", "exact_excerpt"]},
+          "accessStatus": {"enum": ["retrieved", "metadata_only", "not_retrieved", "access_restricted"]},
+          "claimSupport": {"type": "string", "minLength": 1},
+          "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+          "contentSha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "archiveUrl": {"$ref": "#/$defs/url"},
+          "access": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["requestedUrl", "finalUrl", "httpStatus", "contentType", "semanticCheck", "observedBodyBytes", "hashScope"],
+            "properties": {
+              "requestedUrl": {"$ref": "#/$defs/url"},
+              "finalUrl": {"$ref": "#/$defs/url"},
+              "httpStatus": {"type": "integer", "minimum": 100, "maximum": 599},
+              "contentType": {"type": "string", "minLength": 1},
+              "semanticCheck": {"type": "string", "pattern": "^passed_(?!.*(?:homepage_fallback|unrelated|error_page|wrong_))[a-z0-9_]+$"},
+              "observedBodyBytes": {"type": "integer", "minimum": 0},
+              "hashScope": {"const": "complete_retrieved_http_response_body"}
+            }
+          }
+        },
+        "allOf": [
+          {"if": {"required": ["access"]}, "then": {"required": ["contentSha256"], "properties": {"contentSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+          {"if": {"properties": {"contentScope": {"const": "exact_excerpt"}, "accessStatus": {"const": "retrieved"}}}, "then": {"properties": {"title": {"type": "string", "minLength": 1}}}}
+        ]
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["correctionId", "targetType", "targetId", "supersedesId", "reason", "observedAt", "newEvidenceIds", "status"],
+        "properties": {
+          "correctionId": {"$ref": "#/$defs/id"},
+          "targetType": {"enum": ["document", "entity", "topic_assignment", "technology", "event", "narrative", "relationship", "evidence"]},
+          "targetId": {"$ref": "#/$defs/id"},
+          "supersedesId": {"$ref": "#/$defs/id"},
+          "reason": {"type": "string", "minLength": 1},
+          "observedAt": {"type": "string", "format": "date-time"},
+          "newEvidenceIds": {"$ref": "#/$defs/idList"},
+          "status": {"enum": ["correction_proposed", "corrected_in_new_version", "withdrawn"]}
+        }
+      }
+    }
+  }
+}

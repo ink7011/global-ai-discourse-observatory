@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "company-registry-v1",
+  "status": "audited_identity_registry_not_company_ranking",
+  "asOf": "2026-12-10",
+  "scope": {
+    "discourseChinaCompanies": 10,
+    "discourseGlobalCompanies": 13,
+    "ecosystemInitialCompanies": 15,
+    "scopesAreSeparate": true
+  },
+  "rules": [
+    "Aliases are deterministic matching candidates, not automatic identity-merging evidence.",
+    "Company region is registry metadata; document discourse_region is source-space metadata.",
+    "Official domains are only populated where the original registry records verification.",
+    "No company quality, market share, ecosystem score or adoption conclusion is included."
+  ],
+  "companies": [
+    {
+      "companyId": "deepseek",
+      "canonicalName": "DeepSeek",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "DeepSeek",
+        "深度求索"
+      ],
+      "modelAliases": [
+        "DeepSeek"
+      ],
+      "officialDomains": [
+        "www.deepseek.com"
+      ],
+      "identityVerificationStatus": "official_domain_verified",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": true,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "zhipu",
+      "canonicalName": "Zhipu AI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "Zhipu AI",
+        "Z.ai",
+        "GLM",
+        "智谱"
+      ],
+      "modelAliases": [
+        "GLM"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "alibaba_qwen",
+      "canonicalName": "Alibaba / Qwen",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "Qwen",
+        "通义",
+        "千问",
+        "阿里大模型",
+        "Alibaba Qwen"
+      ],
+      "modelAliases": [
+        "Qwen"
+      ],
+      "officialDomains": [
+        "qwenlm.github.io"
+      ],
+      "identityVerificationStatus": "official_domain_verified",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": true,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "bytedance_seed",
+      "canonicalName": "ByteDance / Seed",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "ByteDance Seed",
+        "ByteDance",
+        "字节跳动",
+        "豆包大模型"
+      ],
+      "modelAliases": [
+        "Seed",
+        "Doubao"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "moonshot",
+      "canonicalName": "Moonshot AI / Kimi",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "Moonshot AI",
+        "Moonshot",
+        "Kimi",
+        "月之暗面"
+      ],
+      "modelAliases": [
+        "Kimi"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "minimax",
+      "canonicalName": "MiniMax",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "MiniMax",
+        "稀宇科技"
+      ],
+      "modelAliases": [
+        "MiniMax"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "xiaomi_mimo",
+      "canonicalName": "Xiaomi / MiMo",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "Xiaomi MiMo",
+        "小米MiMo",
+        "小米大模型"
+      ],
+      "modelAliases": [
+        "MiMo"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "baidu",
+      "canonicalName": "Baidu / ERNIE",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "Baidu",
+        "ERNIE",
+        "文心一言",
+        "百度"
+      ],
+      "modelAliases": [
+        "ERNIE"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "tencent",
+      "canonicalName": "Tencent / Hunyuan",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "Tencent",
+        "Hunyuan",
+        "腾讯",
+        "混元"
+      ],
+      "modelAliases": [
+        "Hunyuan"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "stepfun",
+      "canonicalName": "StepFun",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "cn",
+      "active": true,
+      "aliases": [
+        "StepFun",
+        "阶跃星辰"
+      ],
+      "modelAliases": [
+        "Step"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "openai",
+      "canonicalName": "OpenAI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "OpenAI",
+        "ChatGPT",
+        "GPT"
+      ],
+      "modelAliases": [
+        "GPT",
+        "ChatGPT"
+      ],
+      "officialDomains": [
+        "openai.com"
+      ],
+      "identityVerificationStatus": "official_domain_verified",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": true,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "anthropic",
+      "canonicalName": "Anthropic",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Anthropic",
+        "Claude"
+      ],
+      "modelAliases": [
+        "Claude"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "google_deepmind",
+      "canonicalName": "Google DeepMind",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Google DeepMind",
+        "Gemini"
+      ],
+      "modelAliases": [
+        "Gemini"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "meta_ai",
+      "canonicalName": "Meta AI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Meta AI",
+        "Llama"
+      ],
+      "modelAliases": [
+        "Llama"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "xai",
+      "canonicalName": "xAI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "xAI",
+        "Grok"
+      ],
+      "modelAliases": [
+        "Grok"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "mistral",
+      "canonicalName": "Mistral AI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Mistral AI"
+      ],
+      "modelAliases": [
+        "Mistral"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": true,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": "research/ecosystem/COMPANY_SOURCE_MAP.md"
+    },
+    {
+      "companyId": "cohere",
+      "canonicalName": "Cohere",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Cohere"
+      ],
+      "modelAliases": [
+        "Command"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "ai21",
+      "canonicalName": "AI21 Labs",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "AI21 Labs",
+        "AI21",
+        "Jamba"
+      ],
+      "modelAliases": [
+        "Jamba"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "nvidia",
+      "canonicalName": "NVIDIA",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Nemotron"
+      ],
+      "modelAliases": [
+        "Nemotron"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "amazon_nova",
+      "canonicalName": "Amazon Nova",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Amazon Nova"
+      ],
+      "modelAliases": [
+        "Nova"
+      ],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "reflection_ai",
+      "canonicalName": "Reflection AI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Reflection AI"
+      ],
+      "modelAliases": [],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "sakana",
+      "canonicalName": "Sakana AI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Sakana AI"
+      ],
+      "modelAliases": [],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    },
+    {
+      "companyId": "reka",
+      "canonicalName": "Reka AI",
+      "registryScope": "discourse_fixed_10_cn_13_global",
+      "region": "global",
+      "active": true,
+      "aliases": [
+        "Reka AI"
+      ],
+      "modelAliases": [],
+      "officialDomains": [],
+      "identityVerificationStatus": "pending_verification",
+      "ecosystemScope": false,
+      "ecosystemR1BoundedSlice": false,
+      "sourceMapRef": null
+    }
+  ]
+}
