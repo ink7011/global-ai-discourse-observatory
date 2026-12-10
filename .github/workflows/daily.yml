@@ -89,6 +89,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python pipeline/workflow_record.py --verify-commit --run-id "$RUN_ID" --event "$RUN_EVENT"
+          # Never commit a partial new-date publication or an inconsistent public history.
+          python pipeline/storage/publish.py --verify-existing
           git add data/snapshots public/data
           if [ -d data/runs ]; then git add data/runs; fi
           git diff --cached --check

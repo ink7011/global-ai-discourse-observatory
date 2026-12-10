@@ -87,8 +87,11 @@ def main() -> None:
     parser.add_argument("--fixtures", type=Path, help="Offline fixture directory; performs no network requests")
     parser.add_argument("--output", type=Path, help="Candidate JSON path, outside published data by default")
     parser.add_argument("--dry-run", action="store_true", help="Analyze and print results without writing candidates")
+    parser.add_argument("--validate-only", action="store_true", help="Validate the candidate and report eligibility without writing a dated snapshot or latest")
     parser.add_argument("--replace-candidate", action="store_true", help="Re-run today's unpublished candidate; never affects immutable history")
     args = parser.parse_args()
+    if args.dry_run and args.validate_only:
+        parser.error("Choose either --dry-run or --validate-only")
     if args.days < 1 or args.days > 365:
         parser.error("--days must be between 1 and 365")
     sources = read_json(ROOT / "data" / "dictionaries" / "sources.json")
@@ -114,15 +117,22 @@ def main() -> None:
             documents.append({**document, **matches})
     snapshot = build_snapshot(documents=documents, sources=sources, entities=entities, dictionary=dictionary, window_start=window_start, window_end=window_end, source_results=results)
     snapshot["collection"] = {"rawDocuments": len(raw_documents), "uniqueDocuments": len(unique), "matchedDocuments": len(documents), **duplicate_counts, "sourceResults": [{key: value for key, value in result.items() if key != "documents"} for result in results]}
+    if args.validate_only:
+        from pipeline.storage.publish import validate_snapshot
+        validate_snapshot(snapshot, sources)
     output = args.output or ROOT / "data" / "candidates" / f"{snapshot['observationDate']}.json"
-    if not args.dry_run:
+    if not args.dry_run and not args.validate_only:
         if output.parent == ROOT / "data" / "candidates" and (ROOT / "data" / "snapshots" / f"{snapshot['observationDate']}.json").exists():
             raise FileExistsError("Today's immutable snapshot exists; use an explicit review output outside the default candidate path")
         if output.exists() and not args.replace_candidate:
             raise FileExistsError(f"Candidate already exists: {output}; inspect or use --replace-candidate for an unpublished retry")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"mode": snapshot["dataMode"], "documents": len(documents), "regions": {region: data["documents"] for region, data in snapshot["regions"].items()}, "sources": {source["id"]: source["status"] for source in snapshot["sources"]}, "comparison": snapshot["comparison"]["status"], "candidate": None if args.dry_run else str(output.relative_to(ROOT))}, ensure_ascii=False, indent=2))
+    try:
+        candidate_path = str(output.relative_to(ROOT))
+    except ValueError:
+        candidate_path = str(output)
+    print(json.dumps({"mode": snapshot["dataMode"], "validation": "passed" if args.validate_only else "not_run", "documents": len(documents), "regions": {region: data["documents"] for region, data in snapshot["regions"].items()}, "sources": {source["id"]: source["status"] for source in snapshot["sources"]}, "comparison": snapshot["comparison"]["status"], "candidate": None if args.dry_run or args.validate_only else candidate_path}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

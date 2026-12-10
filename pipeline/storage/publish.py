@@ -192,8 +192,18 @@ def write_history_index(destination: Path, history_path: Path, latest_path: Path
         copy = archive / source.name
         if copy.exists() and copy.read_bytes() != source.read_bytes():
             raise ValueError(f"Public immutable snapshot differs from history: {copy}")
-    if history_path.exists() and json.loads(history_path.read_text(encoding="utf-8")) != index:
-        raise ValueError("Refusing to rewrite a divergent public history index")
+    if history_path.exists():
+        previous = json.loads(history_path.read_text(encoding="utf-8"))
+        retained = previous.get("snapshots")
+        if not isinstance(retained, list):
+            raise ValueError("Published history index is malformed")
+        current_by_date = {item["observationDate"]: item for item in index["snapshots"]}
+        retained_dates = [item.get("observationDate") for item in retained if isinstance(item, dict)]
+        if len(retained_dates) != len(retained) or len(retained_dates) != len(set(retained_dates)):
+            raise ValueError("Published history contains invalid or duplicate observation dates")
+        for item in retained:
+            if current_by_date.get(item["observationDate"]) != item:
+                raise ValueError("Refusing to remove or modify an immutable public history entry")
     for item in index["snapshots"]:
         source = destination / f"{item['observationDate']}.json"
         copy = archive / source.name
@@ -240,6 +250,9 @@ def publish_snapshot(snapshot: dict[str, Any], destination: Path, *, latest_path
     write_atomic(destination / "manifest.json", json.dumps({"latest": dated.name, "sha256": digest, "observationDate": snapshot["observationDate"]}, indent=2) + "\n")
     if history_path is not None:
         write_history_index(destination, history_path, latest_path)
+        public_latest = history_path.parent / "latest.json"
+        if public_latest != latest_path:
+            write_atomic(public_latest, serialized)
         assert_public_copies(destination, latest_path, history_path)
     return dated
 

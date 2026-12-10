@@ -39,12 +39,16 @@ test("mobile layout has no horizontal overflow and methodology reflects real sta
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
   await page.getByRole("button", { name: "Data", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Methodology and limitations" })).toBeVisible();
-  await expect(page.getByText(/Current status: Phase 5/)).toBeVisible();
+  await expect(page.getByText(/Current status: minimum MVP/)).toBeVisible();
 });
 
 test("evidence search, downloads, history and read-only APIs retain their scope", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByText("PHASE 5 / OBSERVED", { exact: true })).toBeVisible();
+  await expect(page.getByText("MINIMUM MVP / PUBLISHED OBSERVATION", { exact: true })).toBeVisible();
+  const latest = await (await request.get("/data/latest.json")).json();
+  const history = await (await request.get("/data/history.json")).json();
+  expect(history.latestObservationDate).toBe(latest.observationDate);
+  expect(history.snapshots.length).toBeGreaterThanOrEqual(2);
   await expect(page.getByText("Media + Community", { exact: false })).toHaveCount(0);
   await expect(page.locator("#comparison").getByText(/Media 与 Community/)).toBeVisible();
   await page.getByRole("textbox", { name: "Search evidence" }).fill("OpenAI");
@@ -52,9 +56,10 @@ test("evidence search, downloads, history and read-only APIs retain their scope"
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download filtered CSV" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("observed-evidence-2026-12-08.csv");
-  await expect(page.locator("#research")).toContainText("Only one formal observation exists; no trend chart is shown.");
-  await expect(page.locator("#research")).toContainText("not_yet_observed");
+  expect(download.suggestedFilename()).toBe(`observed-evidence-${latest.observationDate}.csv`);
+  await expect(page.locator("#research")).toContainText("multiple_observations_available");
+  await expect(page.locator("#research")).toContainText("Two dates alone do not establish a trend.");
+  await expect(page.locator("#research")).toContainText("natural_schedule_observed");
   const response = await request.get("/api/v1/evidence?q=OpenAI&sourceType=official&limit=2");
   expect(response.ok()).toBeTruthy();
   const data = await response.json();
@@ -71,5 +76,8 @@ test("evidence search, downloads, history and read-only APIs retain their scope"
   expect(snapshot.ok()).toBeTruthy();
   expect(snapshot.headers()["x-content-sha256"]).toBe("92eeede73fbeaa9f1b29433aa38a28d5fad4f668e8adad3782e3fadd222a252d");
   expect((await snapshot.json()).verifiedDocuments).toBe(360);
-  expect((await request.get("/api/v1/snapshots/2026-12-09")).status()).toBe(404);
+  const nextSnapshot = await request.get("/api/v1/snapshots/2026-12-09");
+  expect(nextSnapshot.ok()).toBeTruthy();
+  expect(nextSnapshot.headers()["x-content-sha256"]).toBe(history.snapshots.find((item: { observationDate: string }) => item.observationDate === "2026-12-09").sha256);
+  expect((await request.get("/api/v1/snapshots/2099-01-01")).status()).toBe(404);
 });

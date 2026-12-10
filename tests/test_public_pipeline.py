@@ -1,5 +1,7 @@
 """Offline tests for the public collection and deterministic analysis pipeline."""
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -156,6 +158,29 @@ class SnapshotTest(unittest.TestCase):
         sources = [{**candidate} for candidate in configured_sources]
         results = [{"source_id": candidate["id"], "status": "not_integrated" if not candidate.get("enabled") else "ok", "collected_at": COLLECTED_AT} for candidate in sources]
         return build_snapshot(documents=[matched_document], sources=sources, entities=ENTITIES, dictionary=DICTIONARY, window_start=datetime(2026, 12, 7, tzinfo=timezone.utc), window_end=datetime(2026, 12, 8, tzinfo=timezone.utc), source_results=results)
+
+    def test_explicit_isolated_candidate_path_does_not_fail_logging(self):
+        root = Path(__file__).parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            fixtures = path / "fixtures"
+            fixtures.mkdir()
+            sources = json.loads((root / "data" / "dictionaries" / "sources.json").read_text())
+            for source in sources:
+                result = {"source_id": source["id"], "source_name": source["name"], "source_type": source["source_type"], "status": "not_integrated" if not source.get("enabled") else "ok", "collected_at": COLLECTED_AT, "documents": []}
+                if source["id"] == "qwen_blog_rss":
+                    result["documents"] = [ProcessingTest().document()]
+                (fixtures / f"{source['id']}.json").write_text(json.dumps(result), encoding="utf-8")
+            output = path / "isolated-candidate.json"
+            completed = subprocess.run([sys.executable, str(root / "pipeline" / "run.py"), "--days", "30", "--fixtures", str(fixtures), "--output", str(output)], capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(completed.stdout)["candidate"], str(output))
+            self.assertEqual(json.loads(output.read_text())["verifiedDocuments"], 1)
+            latest = (root / "public" / "data" / "latest.json").read_bytes()
+            validated = subprocess.run([sys.executable, str(root / "pipeline" / "run.py"), "--days", "30", "--fixtures", str(fixtures), "--output", str(path / "must-not-exist.json"), "--validate-only"], capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(validated.stdout)["validation"], "passed")
+            self.assertIsNone(json.loads(validated.stdout)["candidate"])
+            self.assertFalse((path / "must-not-exist.json").exists())
+            self.assertEqual((root / "public" / "data" / "latest.json").read_bytes(), latest)
 
     def test_dated_snapshot_is_not_silently_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -326,6 +351,38 @@ class SnapshotTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "filenames"):
                 build_history_index(path, path / "latest.json")
             self.assertTrue(dated.exists())
+
+    def test_history_can_append_a_new_date_without_modifying_previous_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            public = path / "public" / "history.json"
+            first = self.snapshot()
+            second = json.loads(json.dumps(first).replace("2026-12-08T00:00:00Z", "2026-12-09T00:00:00Z").replace("2026-12-07T00:00:00Z", "2026-12-08T00:00:00Z"))
+            second["observationDate"] = "2026-12-09"
+            second["lastSuccessfulUpdate"] = "2026-12-09T00:00:00Z"
+            second["window"].update(start="2026-12-08T00:00:00Z", end="2026-12-09T00:00:00Z")
+            first_dated = publish_snapshot(first, path, latest_path=path / "latest.json", history_path=public)
+            old_copy = public.parent / "snapshots" / first_dated.name
+            old_history = public.read_bytes()
+            old_digest = json.loads(old_history)["snapshots"][0]
+            second_dated = publish_snapshot(second, path, latest_path=path / "latest.json", history_path=public)
+            index = json.loads(public.read_text())
+            self.assertEqual(index["trendStatus"], "multiple_observations_available")
+            self.assertEqual(index["snapshots"][1], old_digest)
+            self.assertEqual(first_dated.read_bytes(), old_copy.read_bytes())
+            self.assertEqual(second_dated.read_bytes(), (public.parent / "snapshots" / second_dated.name).read_bytes())
+            assert_public_copies(path, path / "latest.json", public)
+            # Recreate the failed 2026-12-09 state: canonical new date, one-day public history.
+            (public.parent / "snapshots" / second_dated.name).unlink()
+            public.write_bytes(old_history)
+            write_history_index(path, public, path / "latest.json")
+            assert_public_copies(path, path / "latest.json", public)
+            self.assertEqual(first_dated.read_bytes(), old_copy.read_bytes())
+            tampered = json.loads(public.read_text())
+            tampered["snapshots"][1]["sha256"] = "0" * 64
+            public.write_text(json.dumps(tampered), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "remove or modify"):
+                write_history_index(path, public, path / "latest.json")
 
     def test_workflow_records_distinguish_schedule_and_manual_dispatch(self):
         with tempfile.TemporaryDirectory() as directory:

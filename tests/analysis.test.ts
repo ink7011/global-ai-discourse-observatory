@@ -62,7 +62,7 @@ test("insufficient samples cannot produce an attention gap", () => {
 
 test("public evidence filtering and download indexes preserve observed boundaries", () => {
   assert.equal(observed.dataMode, "OBSERVED");
-  assert.equal(observed.verifiedDocuments, 360);
+  assert.ok(observed.verifiedDocuments > 0);
   assert.equal(observed.documents.length, 60);
   const source = observed.sources.find((item) => item.id === "hn_algolia");
   assert.ok(source);
@@ -71,14 +71,15 @@ test("public evidence filtering and download indexes preserve observed boundarie
   assert.ok(community.length > 0);
   assert.ok(community.every((item) => item.sourceId === source.id));
   assert.equal(filterEvidence(evidence, "definitely-no-such-document", "all").length, 0);
-  assert.equal(history.snapshots.length, 1);
-  assert.equal(history.trendStatus, "insufficient_data");
+  assert.ok(history.snapshots.length >= 2);
+  assert.equal(history.trendStatus, "multiple_observations_available");
   assert.equal(history.snapshots[0].observationDate, observed.observationDate);
   assert.equal(history.snapshots[0].entityMatchedDocuments, observed.verifiedDocuments);
+  assert.equal(new Set(history.snapshots.map((snapshot) => snapshot.observationDate)).size, history.snapshots.length);
+  assert.ok(history.snapshots.every((snapshot, index) => index === 0 || snapshot.observationDate < history.snapshots[index - 1].observationDate));
   assertWorkflowIndex(runs as WorkflowIndex);
   for (const record of runs.records) {
-    assert.equal(record.observationDate, observed.observationDate);
-    assert.equal(record.publicationStatus, "existing_snapshot_verified");
+    assert.ok(["existing_snapshot_verified", "candidate_ready", "new_snapshot_published"].includes(record.publicationStatus));
   }
 });
 
