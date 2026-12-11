@@ -1,0 +1,7 @@
+decision,termId,alias,rationale,boundary,misclassificationRisk,observedPhrase,exampleTitle,sourceFile,reason,suggestedAction
+adopt_in_v3_candidate,coding,AI 写代码,明确描述 AI 辅助编程；精确短语含 'AI ' 前缀，不与一般软件开发或代码托管混淆。,不匹配裸 '写代码'、'代码' 或 'Git'；coding 与 tool-use、deployment 保持独立。,low,,Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？,data/snapshots/2026-12-11.json,,
+adopt_in_v3_candidate,agents,企业级 Agent,标题描述厂商开放企业级 AI Agent；精确短语避免裸 'Agent' 与裸 '企业级' 的泛化。,不匹配裸 'Agent'、'插件' 或 '企业级'；enterprise 主题需另按 '企业应用/产业落地' 判断。,low_medium,,谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件,data/snapshots/2026-12-11.json,,
+adopt_in_v3_candidate,benchmark,跑分,中文 AI 模型评测的常用表述，与 '模型评测/基准测试' 同义；标题语境为模型能力对比。,可能匹配手机/硬件跑分标题；标注为 medium 风险，需在下一轮抽样人工检查误匹配，不扩展为 '实测'。,medium,,跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力,data/snapshots/2026-12-11.json,,
+not_adopted,,,,,,上云 / 迁移 / 备份,Claude 写了 800 行脚本完成迁移，备份却挂了 48 小时：Yelp 复盘 EKS 上云的隐藏风险,data/snapshots/2026-12-11.json,deployment 中文别名是 '本地部署/私有化部署'，'上云' 语义相反；迁移与备份属运维事件而非模型部署。,不作为 deployment 别名。
+not_adopted,,,,,,429 / 中转链路 / token 用量,[程序员] 中转链路通过 cli-proxy-api 接入 Antigravity 调 Gemini 一直报 429，求排查思路,data/snapshots/2026-12-11.json,属 API 限流与使用量问题，efficiency/inference 中文别名未覆盖，且裸数字与缩写易误匹配。,需专门术语与人工判读。
+not_adopted,,,,,,猝死 / 注冊 / 风控,[Claude] Claude、Claude Team 注冊、风控、使用心得,data/snapshots/2026-12-11.json,账号与服务可用性话题，不对应任何现有主题 term。,记录为社区话题缺口，不扩别名。

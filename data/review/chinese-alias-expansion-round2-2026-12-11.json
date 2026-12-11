@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.0",
+  "audit": "chinese_alias_expansion_round2",
+  "reviewDate": "2026-12-11",
+  "status": "locally_validated_isolated_candidate_not_published",
+  "baseline": {
+    "dictionary": "data/dictionaries/aliases.json",
+    "version": "2.0",
+    "matchingRuleVersion": "deterministic_rules_v2",
+    "matcher": "pipeline/processing/analyze.py:match_document"
+  },
+  "candidate": {
+    "version": "3.0-candidate",
+    "reviewStatus": "human_reviewed_chinese_alias_expansion_round2_2026-12-11",
+    "matchingRuleVersion": "deterministic_rules_v3",
+    "termCount": 20,
+    "addedAliasCount": 3,
+    "dictionary": {
+      "version": "3.0-candidate",
+      "review_status": "human_reviewed_chinese_alias_expansion_round2_2026-12-11",
+      "matching_scope": "title_and_public_feed_summary",
+      "matchingRuleVersion": "deterministic_rules_v3",
+      "terms": [
+        {
+          "id": "open-source",
+          "canonical": "Open Source",
+          "chinese": "开源",
+          "aliases": [
+            "open source",
+            "open-source",
+            "open sourced",
+            "开源",
+            "开放源代码"
+          ],
+          "distinct_from": [
+            "open-weights"
+          ]
+        },
+        {
+          "id": "open-weights",
+          "canonical": "Open Weights",
+          "chinese": "开放权重",
+          "aliases": [
+            "open weights",
+            "open-weight",
+            "open-weight models",
+            "开放权重"
+          ],
+          "distinct_from": [
+            "open-source"
+          ]
+        },
+        {
+          "id": "reasoning",
+          "canonical": "Reasoning",
+          "chinese": "推理能力",
+          "aliases": [
+            "reasoning",
+            "reasoning models",
+            "deep reasoning",
+            "推理能力",
+            "思考推理"
+          ],
+          "distinct_from": [
+            "inference"
+          ]
+        },
+        {
+          "id": "inference",
+          "canonical": "Inference",
+          "chinese": "推理计算",
+          "aliases": [
+            "inference",
+            "model serving",
+            "推理计算",
+            "推理部署"
+          ],
+          "distinct_from": [
+            "reasoning"
+          ]
+        },
+        {
+          "id": "agents",
+          "canonical": "AI Agents",
+          "chinese": "智能体",
+          "aliases": [
+            "ai agent",
+            "ai agents",
+            "agentic",
+            "智能体",
+            "智能体模型",
+            "Agent 能力",
+            "Agent 上下文",
+            "企业级 Agent"
+          ]
+        },
+        {
+          "id": "coding",
+          "canonical": "Coding",
+          "chinese": "编程",
+          "aliases": [
+            "coding",
+            "code generation",
+            "agentic coding",
+            "编程",
+            "代码生成",
+            "AI 写代码"
+          ]
+        },
+        {
+          "id": "multimodal",
+          "canonical": "Multimodal",
+          "chinese": "多模态",
+          "aliases": [
+            "multimodal",
+            "multi-modal",
+            "vision language",
+            "多模态"
+          ]
+        },
+        {
+          "id": "long-context",
+          "canonical": "Long Context",
+          "chinese": "长上下文",
+          "aliases": [
+            "long context",
+            "context window",
+            "长上下文",
+            "长文本"
+          ]
+        },
+        {
+          "id": "benchmark",
+          "canonical": "Benchmark & Evaluation",
+          "chinese": "模型评测",
+          "aliases": [
+            "benchmark",
+            "benchmarks",
+            "model evaluation",
+            "模型评测",
+            "基准测试",
+            "跑分"
+          ]
+        },
+        {
+          "id": "fine-tuning",
+          "canonical": "Fine-tuning",
+          "chinese": "微调",
+          "aliases": [
+            "fine-tuning",
+            "fine tuning",
+            "fine-tuned",
+            "sft",
+            "微调"
+          ]
+        },
+        {
+          "id": "model-release",
+          "canonical": "Model Releases",
+          "chinese": "模型发布",
+          "aliases": [
+            "model release",
+            "new model",
+            "模型发布",
+            "大模型正式发布"
+          ]
+        },
+        {
+          "id": "safety",
+          "canonical": "Safety & Alignment",
+          "chinese": "安全对齐",
+          "aliases": [
+            "ai safety",
+            "safety",
+            "alignment",
+            "安全对齐",
+            "模型安全"
+          ]
+        },
+        {
+          "id": "efficiency",
+          "canonical": "Efficiency",
+          "chinese": "效率",
+          "aliases": [
+            "training efficiency",
+            "inference efficiency",
+            "latency",
+            "训练效率",
+            "推理效率"
+          ]
+        },
+        {
+          "id": "deployment",
+          "canonical": "Deployment",
+          "chinese": "部署",
+          "aliases": [
+            "deployment",
+            "model deployment",
+            "private deployment",
+            "本地部署",
+            "私有化部署"
+          ]
+        },
+        {
+          "id": "enterprise",
+          "canonical": "Enterprise Adoption",
+          "chinese": "企业应用",
+          "aliases": [
+            "enterprise ai",
+            "enterprise adoption",
+            "business adoption",
+            "企业应用",
+            "产业落地"
+          ]
+        },
+        {
+          "id": "knowledge",
+          "canonical": "Knowledge Retrieval",
+          "chinese": "知识检索",
+          "aliases": [
+            "retrieval augmented generation",
+            "retrieval-augmented",
+            "rag",
+            "知识检索",
+            "检索增强"
+          ]
+        },
+        {
+          "id": "distillation",
+          "canonical": "Distillation",
+          "chinese": "蒸馏",
+          "aliases": [
+            "distillation",
+            "model distillation",
+            "知识蒸馏",
+            "模型蒸馏"
+          ]
+        },
+        {
+          "id": "tool-use",
+          "canonical": "Tool Use",
+          "chinese": "工具调用",
+          "aliases": [
+            "tool use",
+            "tool-use",
+            "function calling",
+            "tool calling",
+            "工具调用"
+          ]
+        },
+        {
+          "id": "context-engineering",
+          "canonical": "Context Engineering",
+          "chinese": "上下文工程",
+          "aliases": [
+            "context engineering",
+            "context management",
+            "上下文工程"
+          ]
+        },
+        {
+          "id": "edge",
+          "canonical": "On-device AI",
+          "chinese": "端侧模型",
+          "aliases": [
+            "on-device ai",
+            "edge models",
+            "local models",
+            "端侧模型",
+            "端侧智能"
+          ]
+        }
+      ]
+    }
+  },
+  "corpus": {
+    "source": "data/snapshots/2026-12-11.json reviewDocuments where region=cn",
+    "uniqueCnTitles": 13,
+    "scope": "Real Chinese-source entity-matched titles persisted by the 12-11 observation; title-only matching, no public summary replay.",
+    "limitation": "Unmatched raw Chinese titles are still not persisted; this is the entity-matched CN subset, not the full collected Chinese title set."
+  },
+  "proposedAliases": [
+    {
+      "termId": "coding",
+      "alias": "AI 写代码",
+      "rationale": "明确描述 AI 辅助编程；精确短语含 'AI ' 前缀，不与一般软件开发或代码托管混淆。",
+      "boundary": "不匹配裸 '写代码'、'代码' 或 'Git'；coding 与 tool-use、deployment 保持独立。",
+      "misclassificationRisk": "low",
+      "exampleTitle": "Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？",
+      "sourceFile": "data/snapshots/2026-12-11.json",
+      "decision": "adopt_in_v3_candidate"
+    },
+    {
+      "termId": "agents",
+      "alias": "企业级 Agent",
+      "rationale": "标题描述厂商开放企业级 AI Agent；精确短语避免裸 'Agent' 与裸 '企业级' 的泛化。",
+      "boundary": "不匹配裸 'Agent'、'插件' 或 '企业级'；enterprise 主题需另按 '企业应用/产业落地' 判断。",
+      "misclassificationRisk": "low_medium",
+      "exampleTitle": "谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件",
+      "sourceFile": "data/snapshots/2026-12-11.json",
+      "decision": "adopt_in_v3_candidate"
+    },
+    {
+      "termId": "benchmark",
+      "alias": "跑分",
+      "rationale": "中文 AI 模型评测的常用表述，与 '模型评测/基准测试' 同义；标题语境为模型能力对比。",
+      "boundary": "可能匹配手机/硬件跑分标题；标注为 medium 风险，需在下一轮抽样人工检查误匹配，不扩展为 '实测'。",
+      "misclassificationRisk": "medium",
+      "exampleTitle": "跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力",
+      "sourceFile": "data/snapshots/2026-12-11.json",
+      "decision": "adopt_in_v3_candidate"
+    }
+  ],
+  "observedButNotAdopted": [
+    {
+      "observedPhrase": "上云 / 迁移 / 备份",
+      "exampleTitle": "Claude 写了 800 行脚本完成迁移，备份却挂了 48 小时：Yelp 复盘 EKS 上云的隐藏风险",
+      "reason": "deployment 中文别名是 '本地部署/私有化部署'，'上云' 语义相反；迁移与备份属运维事件而非模型部署。",
+      "suggestedAction": "不作为 deployment 别名。",
+      "sourceFile": "data/snapshots/2026-12-11.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "429 / 中转链路 / token 用量",
+      "exampleTitle": "[程序员] 中转链路通过 cli-proxy-api 接入 Antigravity 调 Gemini 一直报 429，求排查思路",
+      "reason": "属 API 限流与使用量问题，efficiency/inference 中文别名未覆盖，且裸数字与缩写易误匹配。",
+      "suggestedAction": "需专门术语与人工判读。",
+      "sourceFile": "data/snapshots/2026-12-11.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "猝死 / 注冊 / 风控",
+      "exampleTitle": "[Claude] Claude、Claude Team 注冊、风控、使用心得",
+      "reason": "账号与服务可用性话题，不对应任何现有主题 term。",
+      "suggestedAction": "记录为社区话题缺口，不扩别名。",
+      "sourceFile": "data/snapshots/2026-12-11.json",
+      "decision": "not_adopted"
+    }
+  ],
+  "v2VsV3": {
+    "entityAndTopicDocuments": {
+      "v2": 4,
+      "v3": 7
+    },
+    "visibleTopicIds": {
+      "v2": [
+        "agents",
+        "model-release",
+        "open-source"
+      ],
+      "v3": [
+        "agents",
+        "benchmark",
+        "coding",
+        "model-release",
+        "open-source"
+      ]
+    },
+    "newEntityAndTopicDocuments": [
+      {
+        "title": "Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？",
+        "newKeywordIds": [
+          "coding"
+        ]
+      },
+      {
+        "title": "跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力",
+        "newKeywordIds": [
+          "benchmark"
+        ]
+      },
+      {
+        "title": "谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件",
+        "newKeywordIds": [
+          "agents"
+        ]
+      }
+    ],
+    "perTitle": [
+      {
+        "title": "苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道",
+        "sourceId": "geekpark_cn_rss",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "deepseek"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "v3": {
+          "entityIds": [
+            "deepseek"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "MiniMax M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件； ChatGPT 周活用户超 12 亿｜极客早知道",
+        "sourceId": "geekpark_cn_rss",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "deepseek",
+            "minimax",
+            "openai"
+          ],
+          "keywordIds": [
+            "open-source",
+            "model-release"
+          ]
+        },
+        "v3": {
+          "entityIds": [
+            "deepseek",
+            "minimax",
+            "openai"
+          ],
+          "keywordIds": [
+            "open-source",
+            "model-release"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "2.7T 参数，不被高性能 HBM 卡脖子，MiniMax M4 刷新开源模型新纪录了",
+        "sourceId": "geekpark_cn_rss",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "minimax"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "v3": {
+          "entityIds": [
+            "minimax"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "SpaceX 特斯拉合并终止，股价下跌；英伟达微软 OpenAI 建智能体互通联盟；漫威：「复联 5」未用 AI｜极客早知道",
+        "sourceId": "geekpark_cn_rss",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": [
+            "agents"
+          ]
+        },
+        "v3": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": [
+            "agents"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "小米 18 手机发布，5499 起；Anthropic CEO 成《时代》年度人物；谷歌智能眼镜发售，359 美元起",
+        "sourceId": "geekpark_cn_rss",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？",
+        "sourceId": "infoq_cn_feed",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "openai",
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "openai",
+            "anthropic"
+          ],
+          "keywordIds": [
+            "coding"
+          ]
+        },
+        "newKeywordIds": [
+          "coding"
+        ],
+        "newlyEntityAndTopicMatched": true
+      },
+      {
+        "title": "Claude 写了 800 行脚本完成迁移，备份却挂了 48 小时：Yelp 复盘 EKS 上云的隐藏风险",
+        "sourceId": "infoq_cn_feed",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力",
+        "sourceId": "infoq_cn_feed",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": [
+            "benchmark"
+          ]
+        },
+        "newKeywordIds": [
+          "benchmark"
+        ],
+        "newlyEntityAndTopicMatched": true
+      },
+      {
+        "title": "谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件",
+        "sourceId": "infoq_cn_feed",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "openai",
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "openai",
+            "anthropic"
+          ],
+          "keywordIds": [
+            "agents"
+          ]
+        },
+        "newKeywordIds": [
+          "agents"
+        ],
+        "newlyEntityAndTopicMatched": true
+      },
+      {
+        "title": "[Claude] 始于 2026.11.2 猝死 2026.12.10",
+        "sourceId": "v2ex_hot_atom",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[程序员] 中转链路通过 cli-proxy-api 接入 Antigravity 调 Gemini 一直报 429，求排查思路",
+        "sourceId": "v2ex_hot_atom",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[Claude] 我这 token 用量什么水平，",
+        "sourceId": "v2ex_hot_atom",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[Claude] Claude、Claude Team 注冊、风控、使用心得",
+        "sourceId": "v2ex_hot_atom",
+        "sourceFile": "data/snapshots/2026-12-11.json",
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v3": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      }
+    ],
+    "notEquivalentToPublishedSnapshot": true,
+    "reason": "The 12-11 snapshot is immutable and was generated with v2. These figures measure the persisted CN entity-matched subset only and predict, but do not alter, the next observation."
+  },
+  "boundaries": [
+    "No new collection, credentials, robots or access-control bypass.",
+    "The immutable 12-11 snapshot, public/data, latest and history are NOT modified by this review.",
+    "v3 takes effect only for the next dated observation produced by the daily workflow.",
+    "No DEMO, synthetic or inferred titles; every alias is verbatim present in a persisted real title.",
+    "'跑分' carries medium misclassification risk and requires sampled human review in the next round.",
+    "comparison remains insufficient_data until CN has at least 10 entity/topic documents and both media and community source-space evidence."
+  ],
+  "reproduction": "python3 pipeline/review_chinese_aliases_round2.py (replays analyze.match_document on the 12-11 CN review titles)"
+}
