@@ -44,6 +44,22 @@ export type SourceStatus = {
   metadataWarning?: string;
 };
 
+export type ReviewDocument = {
+  id: string;
+  title: string;
+  url: string;
+  sourceId: string;
+  source: string;
+  sourceType: SourceType;
+  publishedAt: string;
+  region: Region;
+  textScope: string;
+  publicSummary: string;
+  entities: string[];
+  topics: string[];
+  reviewStatus: string;
+};
+
 export type Snapshot = {
   schemaVersion: string;
   dataMode: "OBSERVED";
@@ -58,12 +74,14 @@ export type Snapshot = {
   regions: Record<Region, RegionalData>;
   sources: SourceStatus[];
   documents: Evidence[];
+  reviewDocuments?: ReviewDocument[];
 };
 
 export type ObservatoryData = {
   metadata: Snapshot;
   regions: Record<Region, RegionalData>;
   documents: Evidence[];
+  reviewDocuments: ReviewDocument[];
 };
 
 export type RegionalData = {

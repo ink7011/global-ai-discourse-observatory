@@ -16,7 +16,7 @@ import type { HistoryIndex, Keyword, Region, WorkflowIndex } from "../lib/types"
 import ecosystem from "../public/data/ecosystem/latest.json";
 
 export default function Home() {
-  const { metadata, regions, documents } = getObservatoryData();
+  const { metadata, regions, documents, reviewDocuments } = getObservatoryData();
   const [selected, setSelected] = useState<{ keyword: Keyword; region: Region } | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const selectComparisonKeyword = (id: string, region: Region) => {
@@ -31,7 +31,7 @@ export default function Home() {
         <section id="regions" className="scroll-mt-24 bg-[#f0f3f8] py-[78px]">
           <div className="page-shell">
             <SectionHeading number="02" eyebrow="Regional observation" title={<>Two source regions.<br /><em className="text-[#315ddd]">Distinct conversations.</em></>} description="Observed public documents, grouped by source region and separately by source type. Every displayed term links to its underlying documents." />
-            <div className="mt-12 grid gap-6 xl:grid-cols-2"><RegionalObservation region={regions.cn} onSelect={(keyword, region) => setSelected({ keyword, region })} /><RegionalObservation region={regions.global} onSelect={(keyword, region) => setSelected({ keyword, region })} /></div>
+            <div className="mt-12 grid gap-6 xl:grid-cols-2"><RegionalObservation region={regions.cn} reviewDocuments={reviewDocuments} onSelect={(keyword, region) => setSelected({ keyword, region })} /><RegionalObservation region={regions.global} reviewDocuments={reviewDocuments} onSelect={(keyword, region) => setSelected({ keyword, region })} /></div>
           </div>
         </section>
         <section id="comparison" className="page-shell scroll-mt-24 py-[92px]">

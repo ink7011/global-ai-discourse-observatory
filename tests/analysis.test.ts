@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { attentionGap, filterEvidence, filterKeywords } from "../lib/analysis.ts";
+import { attentionGap, filterEvidence, filterKeywords, filterReviewDocuments } from "../lib/analysis.ts";
 import observed from "../public/data/latest.json" with { type: "json" };
 import history from "../public/data/history.json" with { type: "json" };
 import runs from "../public/data/runs.json" with { type: "json" };
@@ -85,4 +85,24 @@ test("public evidence filtering and download indexes preserve observed boundarie
 
 test("missing cross-market terms return no comparison", () => {
   assert.equal(attentionGap(regionalData.cn, regionalData.global, "not-a-term"), null);
+});
+
+test("entity-matched view is a wider labelled metric, not more discussion", () => {
+  const review = (observed as unknown as { reviewDocuments?: import("../lib/types.ts").ReviewDocument[] }).reviewDocuments ?? [];
+  assert.equal(review.length, observed.verifiedDocuments);
+  for (const region of ["cn", "global"] as const) {
+    const scoped = filterReviewDocuments(review, region, "all");
+    const entityAndTopic = observed.regions[region].keywords.flatMap((keyword) => keyword.evidence.map((item) => item.id));
+    const topicDocIds = new Set(entityAndTopic);
+    assert.ok(scoped.length >= topicDocIds.size, "entity-matched scope must be at least as wide as entity+topic");
+    assert.ok(scoped.every((document) => document.region === region));
+    assert.ok(scoped.every((document) => document.entities.length > 0));
+    assert.ok(scoped.some((document) => document.topics.length === 0), "wider scope must include entity-only titles");
+    assert.equal(scoped.filter((document) => document.topics.length > 0).length, topicDocIds.size);
+    for (const sourceType of ["media", "community", "official", "social"] as const) {
+      const filtered = filterReviewDocuments(review, region, sourceType);
+      assert.ok(filtered.every((document) => document.sourceType === sourceType));
+      assert.ok(filtered.every((document) => scoped.includes(document)));
+    }
+  }
 });

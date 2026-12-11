@@ -13,6 +13,9 @@ export function getObservatoryData(): ObservatoryData {
   return {
     metadata: snapshot,
     documents: snapshot.documents,
+    // Complete entity-matched review ledger; a different, wider metric than the
+    // entity-and-topic documents shown in the regional topic views.
+    reviewDocuments: snapshot.reviewDocuments ?? [],
     regions: Object.fromEntries(Object.entries(snapshot.regions).map(([id, region]) => [id, {
       ...region,
       // Older published history predates this composition guard and remains unchanged.

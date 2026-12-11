@@ -1,4 +1,4 @@
-import type { Keyword, RegionalData, SourceType } from "./types.ts";
+import type { Keyword, Region, RegionalData, ReviewDocument, SourceType } from "./types.ts";
 
 export function filterEvidence<T extends { title: string; source: string; sourceId?: string; sourceType: SourceType; entities?: string[] }>(
   documents: T[], query: string, source: SourceType | "all",
@@ -26,6 +26,16 @@ export function filterKeywords(region: RegionalData, source: SourceType | "all")
     })
     .filter((keyword) => keyword.documentCount >= threshold)
     .sort((a, b) => b.documentCount - a.documentCount);
+}
+
+/**
+ * Wider observation scope: entity-matched documents require no topic match.
+ * This is a different metric from the entity-and-topic sample, not more discussion.
+ */
+export function filterReviewDocuments(documents: ReviewDocument[], region: Region, source: SourceType | "all") {
+  return documents.filter((document) =>
+    document.region === region && (source === "all" || document.sourceType === source),
+  );
 }
 
 export function attentionGap(cn: RegionalData, global: RegionalData, keywordId: string) {
