@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "topic-taxonomy-v1",
+  "status": "proposed_research_taxonomy_not_deployed_in_production",
+  "asOf": "2026-12-11",
+  "effectiveFrom": null,
+  "scope": "Research design for bounded public evidence. Existing production flat topics and historical snapshots are not rewritten.",
+  "principles": [
+    "Technology, industry and communication_framing are separate namespaces.",
+    "An alias hit supports only the visible text scope and does not prove document primary topic, stance, implementation, performance or causality.",
+    "Document Count, Mention Count and Source Count are separate measures.",
+    "Unclassified and unknown remain visible; no document is forced into a category.",
+    "Machine clustering creates candidates only; formal topics require explicit human definition and versioned approval."
+  ],
+  "lifecycle": [
+    "observed_unclassified",
+    "candidate_generated",
+    "human_review_pending",
+    "approved",
+    "merged_or_renamed",
+    "rejected",
+    "deprecated"
+  ],
+  "facets": [
+    {
+      "facetId": "technology",
+      "label": "Technology topics",
+      "purpose": "What technical object or method is explicitly visible in the available text?",
+      "status": "proposed",
+      "topics": [
+        {
+          "topicId": "tech.model_architecture",
+          "label": "Model architecture",
+          "definition": "Explicit discussion of model architecture or architectural components.",
+          "includeExamples": ["transformer variants", "mixture of experts", "attention", "state space or recurrent architecture"],
+          "excludeExamples": ["generic model release without architectural detail", "benchmark score without method detail"],
+          "aliases": ["transformer", "mixture of experts", "MoE", "attention mechanism", "state space model"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.model_training",
+          "label": "Model training",
+          "definition": "Explicit discussion of pre-training, post-training, fine-tuning, preference optimization or distillation.",
+          "includeExamples": ["pre-training data mixture", "supervised fine-tuning", "reinforcement learning", "distillation"],
+          "excludeExamples": ["training mentioned only as a generic company activity"],
+          "aliases": ["pretraining", "pre-training", "fine-tuning", "reinforcement learning", "distillation", "post-training"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.reasoning",
+          "label": "Reasoning",
+          "definition": "Explicit discussion of reasoning capability, inference-time computation or reasoning task design.",
+          "includeExamples": ["deliberate reasoning", "search", "verification", "mathematical reasoning"],
+          "excludeExamples": ["Chinese 推理 used only to mean inference or deduction in a non-model context"],
+          "aliases": ["reasoning", "chain of thought", "inference-time compute", "deliberate reasoning"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.agent",
+          "label": "Agent and tool use",
+          "definition": "Explicit discussion of agents, planning, tool use, function calling, computer use or code execution.",
+          "includeExamples": ["agent orchestration", "function calling", "computer use", "code execution"],
+          "excludeExamples": ["generic assistant or chatbot mention without agent behavior"],
+          "aliases": ["agent", "agents", "agentic", "function calling", "computer use", "tool use"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.inference",
+          "label": "Inference and serving",
+          "definition": "Explicit discussion of inference serving, batching, caching, quantization, scheduling, latency or throughput.",
+          "includeExamples": ["serving", "quantization", "KV cache", "latency", "throughput"],
+          "excludeExamples": ["reasoning capability claims without serving detail"],
+          "aliases": ["inference", "serving", "quantization", "batching", "latency", "throughput"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.multimodal",
+          "label": "Multimodal",
+          "definition": "Explicit discussion of understanding or generation across image, audio, video or document modalities.",
+          "includeExamples": ["image understanding", "speech generation", "video generation", "document understanding"],
+          "excludeExamples": ["media company name or generic multimedia product label"],
+          "aliases": ["multimodal", "image understanding", "speech", "audio", "video generation", "document understanding"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.ai_infrastructure",
+          "label": "AI infrastructure",
+          "definition": "Explicit discussion of model serving platforms, observability, orchestration, storage or infrastructure security.",
+          "includeExamples": ["model serving platform", "observability", "isolation", "access control"],
+          "excludeExamples": ["cloud provider mention without infrastructure relevance"],
+          "aliases": ["AI infrastructure", "model serving", "observability", "orchestration", "infrastructure security"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.compute_chips",
+          "label": "Compute and chips",
+          "definition": "Explicit discussion of accelerators, memory, interconnect, training clusters or inference capacity.",
+          "includeExamples": ["GPU", "accelerator", "training cluster", "inference capacity", "interconnect"],
+          "excludeExamples": ["company name alone", "cloud availability without compute detail"],
+          "aliases": ["GPU", "accelerator", "compute", "training cluster", "inference capacity", "interconnect"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.evaluation",
+          "label": "Evaluation",
+          "definition": "Explicit discussion of benchmark, task suite, human evaluation, robustness, safety or reliability evaluation.",
+          "includeExamples": ["benchmark", "task suite", "red teaming", "hallucination evaluation"],
+          "excludeExamples": ["a score copied without task, setting or evaluation evidence"],
+          "aliases": ["benchmark", "evaluation", "red teaming", "robustness", "hallucination"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "tech.data",
+          "label": "Data and context",
+          "definition": "Explicit discussion of training data, data provenance, retrieval, long context or context engineering.",
+          "includeExamples": ["training data", "synthetic data", "data licensing", "retrieval augmented generation", "long context"],
+          "excludeExamples": ["generic dataset or document mention without model-data relevance"],
+          "aliases": ["training data", "synthetic data", "data provenance", "RAG", "retrieval augmented generation", "long context"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        }
+      ]
+    },
+    {
+      "facetId": "industry",
+      "label": "Industry and market topics",
+      "purpose": "What product, organizational, market or governance issue is explicitly visible?",
+      "status": "proposed",
+      "topics": [
+        {
+          "topicId": "industry.ai_products",
+          "label": "AI products and access",
+          "definition": "Explicit discussion of model access, open weights, hosted services, APIs or applications.",
+          "includeExamples": ["API", "open weights", "hosted service", "consumer assistant", "developer tool", "enterprise workflow"],
+          "excludeExamples": ["company or model name alone"],
+          "aliases": ["API", "open weights", "hosted model", "developer tool", "enterprise workflow", "assistant"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "industry.commercialization",
+          "label": "Commercialization",
+          "definition": "Explicit discussion of pricing, subscription, procurement, revenue, adoption claims or partnership announcements.",
+          "includeExamples": ["pricing", "subscription", "customer story", "explicit deployment", "partnership"],
+          "excludeExamples": ["generic enterprise word", "API compatibility without commercial relationship"],
+          "aliases": ["pricing", "subscription", "procurement", "customer story", "partnership", "deployment"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "industry.developer_ecosystem",
+          "label": "Developer ecosystem",
+          "definition": "Explicit discussion of open-source projects, integrations, SDKs, maintainers, research collaboration or developer programs.",
+          "includeExamples": ["open-source project", "SDK", "integration", "maintainer", "developer program"],
+          "excludeExamples": ["repository stars or downloads as a standalone metric"],
+          "aliases": ["open source", "open-source", "SDK", "integration", "maintainer", "developer community"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "industry.regulation_governance",
+          "label": "Regulation and governance",
+          "definition": "Explicit discussion of regulation, standards, usage policy, copyright, data protection, safety governance or market access.",
+          "includeExamples": ["AI Act", "regulation", "model governance", "copyright policy", "safety governance"],
+          "excludeExamples": ["generic responsible AI language without policy or governance content"],
+          "aliases": ["regulation", "governance", "AI Act", "copyright", "data protection", "safety policy"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "industry.social_impact",
+          "label": "Social impact",
+          "definition": "Explicit discussion of work, education, privacy, misinformation, rights, energy or environmental consequences.",
+          "includeExamples": ["labor", "skills", "education", "privacy", "misinformation", "energy"],
+          "excludeExamples": ["marketing claim about productivity without social impact framing"],
+          "aliases": ["labor", "education", "privacy", "misinformation", "energy", "environmental impact"],
+          "status": "proposed",
+          "requiresHumanReview": true
+        }
+      ]
+    },
+    {
+      "facetId": "communication_framing",
+      "label": "Communication and narrative framing",
+      "purpose": "How does an identified actor frame an evidenced statement? This facet is not sentiment and is not generated by alias frequency.",
+      "status": "manual_coding_only",
+      "topics": [
+        {
+          "topicId": "framing.capability_progress",
+          "label": "Capability and progress framing",
+          "definition": "An actor frames a capability, performance, limitation or progress claim.",
+          "includeExamples": ["performance claim", "limitation acknowledgement", "comparative claim"],
+          "excludeExamples": ["topic keyword without a claim excerpt"],
+          "aliases": [],
+          "status": "proposed_manual_only",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "framing.openness_control",
+          "label": "Openness and control framing",
+          "definition": "An actor frames openness, access, sovereignty, centralization or restriction.",
+          "includeExamples": ["open ecosystem framing", "sovereignty", "access restriction"],
+          "excludeExamples": ["open-source keyword without actor framing"],
+          "aliases": [],
+          "status": "proposed_manual_only",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "framing.risk_responsibility",
+          "label": "Risk and responsibility framing",
+          "definition": "An actor frames safety, security, social or environmental risk and responsibility allocation.",
+          "includeExamples": ["company responsibility", "developer responsibility", "regulatory responsibility", "risk"],
+          "excludeExamples": ["a policy page classified without a claim excerpt"],
+          "aliases": [],
+          "status": "proposed_manual_only",
+          "requiresHumanReview": true
+        },
+        {
+          "topicId": "framing.market_competition",
+          "label": "Market and competition framing",
+          "definition": "An actor frames productivity, business value, adoption, competition, regional identity or trust.",
+          "includeExamples": ["productivity", "business value", "adoption claim", "competitive positioning", "trust"],
+          "excludeExamples": ["enterprise keyword without an explicit value or adoption claim"],
+          "aliases": [],
+          "status": "proposed_manual_only",
+          "requiresHumanReview": true
+        }
+      ]
+    }
+  ],
+  "assignmentStates": [
+    "rule_match",
+    "human_coded",
+    "unclassified",
+    "unknown"
+  ],
+  "legacyMapping": [
+    {"legacyTermId": "open-source", "targetFacet": "industry", "targetId": "industry.developer_ecosystem", "note": "Keep open-source and open-weights distinct."},
+    {"legacyTermId": "agents", "targetFacet": "technology", "targetId": "tech.agent", "note": "Requires explicit agent vocabulary in visible text."},
+    {"legacyTermId": "reasoning", "targetFacet": "technology", "targetId": "tech.reasoning", "note": "Do not treat every Chinese 推理 occurrence as model reasoning."},
+    {"legacyTermId": "inference", "targetFacet": "technology", "targetId": "tech.inference", "note": "Separate reasoning from serving and inference compute."},
+    {"legacyTermId": "benchmark", "targetFacet": "technology", "targetId": "tech.evaluation", "note": "A mention is not an evaluation result."},
+    {"legacyTermId": "enterprise", "targetFacet": "industry", "targetId": "industry.commercialization", "note": "Generic enterprise language is not adoption evidence."}
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://global-ai-discourse-observatory.vercel.app/schemas/research/data-schema-v1.json",
+  "title": "Global AI Discourse Observatory unified bounded intelligence package v1",
+  "description": "Target contract for a bounded evidence package. It does not claim that a unified production pipeline is deployed. Default projections contain verified facts only; inferences, hypotheses and missing information remain separately addressable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "researchQuestionIds",
+    "projection",
+    "sourceRegistryVersion",
+    "taxonomyVersion",
+    "canonicalizationVersion",
+    "observationWindow",
+    "sourceSet",
+    "collection",
+    "limitations",
+    "sources",
+    "documents",
+    "entities",
+    "topics",
+    "technologies",
+    "events",
+    "narratives",
+    "relationships",
+    "evidence",
+    "corrections",
+    "metrics"
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+    "idList": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "requiredIdList": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true, "minItems": 1},
+    "url": {"type": "string", "pattern": "^https://"},
+    "assertionStatus": {"enum": ["verified_fact", "inferred_relationship", "research_hypothesis", "missing_information"]},
+    "collectionState": {"enum": ["observed", "not_collected", "unknown", "access_failed", "empty_response", "zero_observed", "no_match", "restricted", "not_production"]},
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "semantics", "precision", "status", "timezoneNote"],
+      "properties": {
+        "value": {"type": ["string", "null"], "format": "date-time"},
+        "semantics": {"enum": ["published_at", "updated_at", "effective_at", "event_occurred_at", "observed_at", "interval", "unknown"]},
+        "precision": {"enum": ["datetime", "date", "month", "year", "unknown"]},
+        "status": {"enum": ["observed", "not_collected", "unknown"]},
+        "timezoneNote": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"enum": ["not_collected", "unknown"]}}}, "then": {"properties": {"value": {"const": null}}}},
+        {"if": {"properties": {"status": {"const": "observed"}}}, "then": {"properties": {"value": {"type": "string", "minLength": 1}, "semantics": {"not": {"const": "unknown"}}, "precision": {"not": {"const": "unknown"}}}}}
+      ]
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceId", "scope", "supports"],
+      "properties": {
+        "evidenceId": {"$ref": "#/$defs/id"},
+        "scope": {"enum": ["title_only", "public_summary", "title_and_public_summary", "metadata", "exact_excerpt", "bounded_full_text"]},
+        "supports": {"type": "string", "minLength": 1}
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assignmentId", "topicId", "facet", "method", "methodVersion", "codingStatus", "evidenceRefs"],
+      "properties": {
+        "assignmentId": {"$ref": "#/$defs/id"},
+        "topicId": {"$ref": "#/$defs/id"},
+        "facet": {"enum": ["technology", "industry", "communication_framing"]},
+        "method": {"enum": ["deterministic_alias", "explicit_human_coding", "unclassified_fallback"]},
+        "methodVersion": {"type": "string", "minLength": 1},
+        "matchedAliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "codingStatus": {"enum": ["rule_match", "human_coded", "unclassified", "unknown"]},
+        "researchNote": {"type": "string", "minLength": 1},
+        "evidenceRefs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}, "minItems": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "name", "url", "sourceType", "publisherClass", "discourseRegion", "language", "collectionMethod", "collectionStatus", "productionRelation", "textScope", "accessLimits", "observedAt", "inventoryRef"],
+      "properties": {
+        "sourceId": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "url": {"anyOf": [{"$ref": "#/$defs/url"}, {"const": null}]},
+        "sourceType": {"enum": ["official", "media", "social", "community", "research", "policy", "repository"]},
+        "publisherClass": {"enum": ["official_first_party", "platform_native_first_party", "platform_curated_community", "independent_third_party", "government_regulator", "independent_research_institution", "platform_metadata", "platform_service", "unconfirmed"]},
+        "discourseRegion": {"type": ["string", "null"], "minLength": 1},
+        "language": {"type": "string", "minLength": 1},
+        "audience": {"type": "string", "minLength": 1},
+        "entityScope": {"type": ["string", "null"]},
+        "collectionMethod": {"type": "string", "minLength": 1},
+        "collectionStatus": {"enum": ["ok", "failed", "not_integrated", "manual_bounded_review", "probe_only"]},
+        "productionRelation": {"enum": ["production_enabled", "research_verified_not_enabled", "disabled_or_probe_only", "research_candidate_not_verified", "probe_only_no_valid_documents"]},
+        "textScope": {"enum": ["title_only", "public_summary", "title_and_public_summary", "metadata", "exact_excerpt", "bounded_full_text", "no_collection"]},
+        "availableFields": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "historicalCoverage": {"type": "string", "minLength": 1},
+        "robotsStatus": {"type": "string", "minLength": 1},
+        "termsStatus": {"type": "string", "minLength": 1},
+        "deletionStatus": {"type": "string", "minLength": 1},
+        "rateLimitStatus": {"type": "string", "minLength": 1},
+        "accessLimits": {"type": "string", "minLength": 1},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "lastVerifiedAt": {"type": "string", "format": "date-time"},
+        "inventoryRef": {"type": "string", "minLength": 1},
+        "evidenceRefs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}},
+        "sourceVersion": {"type": "string", "minLength": 1},
+        "supersedesSourceVersion": {"type": ["string", "null"]},
+        "knownGaps": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["documentId", "sourceId", "externalId", "url", "title", "language", "publicationTime", "observedAt", "textScope", "contentSha256", "evidenceIds", "topicAssignments", "entityMentions", "assertionStatus", "collectionState"],
+      "properties": {
+        "documentId": {"$ref": "#/$defs/id"},
+        "sourceId": {"$ref": "#/$defs/id"},
+        "externalId": {"type": "string", "minLength": 1},
+        "url": {"$ref": "#/$defs/url"},
+        "title": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "minLength": 1},
+        "textScope": {"enum": ["title_only", "public_summary", "title_and_public_summary", "metadata", "exact_excerpt", "bounded_full_text"]},
+        "publicSummary": {"type": ["string", "null"]},
+        "exactExcerpt": {"type": ["string", "null"]},
+        "publicationTime": {"$ref": "#/$defs/time"},
+        "updatedTime": {"$ref": "#/$defs/time"},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "contentSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "canonicalizationVersion": {"type": "string", "minLength": 1},
+        "dedupeKey": {"type": "string", "minLength": 1},
+        "evidenceIds": {"$ref": "#/$defs/idList"},
+        "topicAssignments": {"type": "array", "items": {"$ref": "#/$defs/assignment"}},
+        "entityMentions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["entityId", "matchedAlias", "field", "method"], "properties": {"entityId": {"$ref": "#/$defs/id"}, "matchedAlias": {"type": "string", "minLength": 1}, "field": {"enum": ["title", "public_summary", "exact_excerpt", "metadata"]}, "method": {"const": "deterministic_alias"}}}},
+        "eventRefs": {"$ref": "#/$defs/idList"},
+        "narrativeRefs": {"$ref": "#/$defs/idList"},
+        "assertionStatus": {"const": "verified_fact"},
+        "collectionState": {"$ref": "#/$defs/collectionState"},
+        "correctionRefs": {"$ref": "#/$defs/idList"}
+      },
+      "allOf": [
+        {"if": {"properties": {"textScope": {"const": "title_only"}}}, "then": {"properties": {"publicSummary": {"const": null}, "exactExcerpt": {"const": null}}}},
+        {"if": {"properties": {"textScope": {"const": "metadata"}}}, "then": {"properties": {"publicSummary": {"const": null}, "exactExcerpt": {"const": null}}}}
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entityId", "entityType", "canonicalName", "roles", "identityStatus", "observedAt", "evidenceRefs", "assertionStatus"],
+      "properties": {
+        "entityId": {"$ref": "#/$defs/id"},
+        "entityType": {"enum": ["Company", "ModelFamily", "ModelVersion", "Community", "Developer", "OpenSourceProject", "ThirdPartyApplication", "ResearchInstitution", "Researcher", "Media", "EnterprisePartner", "PolicyOrganization"]},
+        "canonicalName": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "externalIdentifiers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["platform", "value"], "properties": {"platform": {"type": "string", "minLength": 1}, "value": {"type": "string", "minLength": 1}}}},
+        "roles": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+        "identityStatus": {"enum": ["verified", "candidate", "unresolved"]},
+        "validFrom": {"$ref": "#/$defs/time"},
+        "validTo": {"$ref": "#/$defs/time"},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "evidenceRefs": {"type": "array", "items": {"$ref": "#/$defs/evidenceRef"}, "minItems": 1},
+        "assertionStatus": {"$ref": "#/$defs/assertionStatus"},
+        "researchNote": {"type": "string", "minLength": 1}
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topicId", "facet", "label", "definition", "taxonomyVersion", "lifecycleStatus"],
+      "properties": {
+        "topicId": {"$ref": "#/$defs/id"},
+        "facet": {"enum": ["technology", "industry", "communication_framing"]},
+        "label": {"type": "string", "minLength": 1},
+        "definition": {"type": "string", "minLength": 1},
+        "taxonomyVersion": {"type": "string", "minLength": 1},
+        "lifecycleStatus": {"enum": ["observed_unclassified", "candidate_generated", "human_review_pending", "approved", "merged_or_renamed", "rejected", "deprecated"]},
+        "effectiveFrom": {"type": ["string", "null"], "format": "date-time"},
+        "supersedesTopicId": {"type": ["string", "null"]},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "includeExamples": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "excludeExamples": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "requiresHumanReview": {"type": "boolean"}
+      }
+    },
+    "technology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["technologyId", "name", "topicId", "description", "versionContext", "claimScope", "observedAt", "evidenceIds", "assertionStatus"],
+      "properties": {
+        "technologyId": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "topicId": {"$ref": "#/$defs/id"},
+        "description": {"type": "string", "minLength": 1},
+        "versionContext": {"type": ["string", "null"]},
+        "claimScope": {"type": "string", "minLength": 1},
+        "modelOrEntityRefs": {"$ref": "#/$defs/idList"},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "evidenceIds": {"$ref": "#/$defs/idList"},
+        "assertionStatus": {"const": "verified_fact"}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "eventType", "label", "eventTime", "observedAt", "participantEntityIds", "evidenceIds", "assertionStatus"],
+      "properties": {
+        "eventId": {"$ref": "#/$defs/id"},
+        "eventType": {"enum": ["model_release", "product_release", "research_publication", "api_change", "price_change", "license_change", "policy_notice", "partnership_announcement", "third_party_integration", "community_feedback", "correction"]},
+        "label": {"type": "string", "minLength": 1},
+        "eventTime": {"$ref": "#/$defs/time"},
+        "publishedTime": {"$ref": "#/$defs/time"},
+        "effectiveTime": {"$ref": "#/$defs/time"},
+        "updatedTime": {"$ref": "#/$defs/time"},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "participantEntityIds": {"$ref": "#/$defs/idList"},
+        "documentIds": {"$ref": "#/$defs/idList"},
+        "evidenceIds": {"$ref": "#/$defs/idList"},
+        "assertionStatus": {"const": "verified_fact"},
+        "researchNote": {"type": "string", "minLength": 1}
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["narrativeId", "actorEntityId", "documentId", "exactExcerpt", "framingTopicId", "claimScope", "codingStatus", "codingMethod", "codingVersion", "observedAt", "evidenceIds", "assertionStatus"],
+      "properties": {
+        "narrativeId": {"$ref": "#/$defs/id"},
+        "actorEntityId": {"$ref": "#/$defs/id"},
+        "documentId": {"$ref": "#/$defs/id"},
+        "exactExcerpt": {"type": "string", "minLength": 1},
+        "framingTopicId": {"$ref": "#/$defs/id"},
+        "eventId": {"type": ["string", "null"]},
+        "claimScope": {"type": "string", "minLength": 1},
+        "codingStatus": {"enum": ["human_coded_single_reviewer", "human_coded_multi_reviewer", "coding_pending"]},
+        "codingMethod": {"const": "explicit_human_coding"},
+        "codingVersion": {"type": "string", "minLength": 1},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "researchNote": {"type": "string", "minLength": 1},
+        "evidenceIds": {"$ref": "#/$defs/idList"},
+        "assertionStatus": {"const": "verified_fact"}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationshipId", "sourceEntityId", "targetEntityId", "relationshipType", "predicate", "description", "observedAt", "evidenceIds", "evidenceQuality", "assertionStatus"],
+      "properties": {
+        "relationshipId": {"$ref": "#/$defs/id"},
+        "sourceEntityId": {"$ref": "#/$defs/id"},
+        "targetEntityId": {"$ref": "#/$defs/id"},
+        "relationshipType": {"enum": ["organizational", "community", "development", "model_ecosystem", "research", "commercial", "information_flow", "feedback"]},
+        "predicate": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "validFrom": {"$ref": "#/$defs/time"},
+        "validTo": {"$ref": "#/$defs/time"},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "evidenceIds": {"$ref": "#/$defs/idList"},
+        "evidenceQuality": {"enum": ["verified_direct_evidence", "corroborated_report", "needs_review", "unresolved"]},
+        "assertionStatus": {"$ref": "#/$defs/assertionStatus"},
+        "researchNote": {"type": "string", "minLength": 1}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidenceId", "sourceId", "documentId", "url", "publisher", "title", "publishedTime", "observedAt", "sourceClass", "contentScope", "accessStatus", "claimSupport", "limitations", "assertionStatus"],
+      "properties": {
+        "evidenceId": {"$ref": "#/$defs/id"},
+        "sourceId": {"$ref": "#/$defs/id"},
+        "documentId": {"$ref": "#/$defs/id"},
+        "url": {"$ref": "#/$defs/url"},
+        "publisher": {"type": ["string", "null"]},
+        "title": {"type": ["string", "null"]},
+        "publishedTime": {"$ref": "#/$defs/time"},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "sourceClass": {"enum": ["official_first_party", "platform_native_first_party", "third_party", "platform_metadata", "government_regulator", "independent_research_institution"]},
+        "contentScope": {"enum": ["full_text", "title_summary", "metadata", "exact_excerpt", "not_retrieved"]},
+        "accessStatus": {"enum": ["retrieved", "metadata_only", "not_retrieved", "access_restricted", "access_failed"]},
+        "claimSupport": {"type": "string", "minLength": 1},
+        "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "contentSha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "archiveUrl": {"anyOf": [{"$ref": "#/$defs/url"}, {"const": null}]},
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requestedUrl", "finalUrl", "httpStatus", "contentType", "semanticCheck", "observedBodyBytes", "hashScope"],
+          "properties": {
+            "requestedUrl": {"$ref": "#/$defs/url"},
+            "finalUrl": {"$ref": "#/$defs/url"},
+            "httpStatus": {"type": "integer", "minimum": 100, "maximum": 599},
+            "contentType": {"type": "string", "minLength": 1},
+            "semanticCheck": {"type": "string", "minLength": 1},
+            "observedBodyBytes": {"type": "integer", "minimum": 0},
+            "hashScope": {"enum": ["complete_retrieved_http_response_body", "not_hashed"]}
+          }
+        },
+        "assertionStatus": {"$ref": "#/$defs/assertionStatus"}
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correctionId", "targetType", "targetId", "supersedesId", "reason", "observedAt", "newEvidenceIds", "status"],
+      "properties": {
+        "correctionId": {"$ref": "#/$defs/id"},
+        "targetType": {"enum": ["source", "document", "entity", "topic", "topic_assignment", "technology", "event", "narrative", "relationship", "evidence"]},
+        "targetId": {"$ref": "#/$defs/id"},
+        "supersedesId": {"$ref": "#/$defs/id"},
+        "reason": {"type": "string", "minLength": 1},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "newEvidenceIds": {"$ref": "#/$defs/idList"},
+        "status": {"enum": ["correction_proposed", "corrected_in_new_version", "withdrawn"]}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metricId", "metricDefinition", "value", "unit", "status", "sourceSetHash", "window", "dedupeKey", "limitations"],
+      "properties": {
+        "metricId": {"$ref": "#/$defs/id"},
+        "metricDefinition": {"type": "string", "minLength": 1},
+        "numeratorDefinition": {"type": ["string", "null"]},
+        "denominatorDefinition": {"type": ["string", "null"]},
+        "value": {"type": ["number", "null"]},
+        "unit": {"enum": ["document_count", "mention_count", "source_count", "event_count", "relationship_count", "proportion", "unknown"]},
+        "status": {"enum": ["observed", "insufficient_data", "not_comparable", "unknown"]},
+        "sourceSetHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "window": {"type": "string", "minLength": 1},
+        "region": {"type": ["string", "null"]},
+        "language": {"type": ["string", "null"]},
+        "sourceType": {"type": ["string", "null"]},
+        "taxonomyVersion": {"type": "string", "minLength": 1},
+        "dedupeKey": {"type": "string", "minLength": 1},
+        "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {"const": "unified-intelligence-package-v1"},
+    "packageId": {"$ref": "#/$defs/id"},
+    "researchQuestionIds": {"type": "array", "items": {"type": "string", "pattern": "^(FQ|TQ|NQ|CQ|EQ|MQ|TT)-[0-9]{2}$"}, "uniqueItems": true, "minItems": 1},
+    "projection": {"enum": ["verified_fact", "research_sidecar"]},
+    "sourceRegistryVersion": {"type": "string", "minLength": 1},
+    "taxonomyVersion": {"type": "string", "minLength": 1},
+    "canonicalizationVersion": {"type": "string", "minLength": 1},
+    "observationWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "timezone", "basis"],
+      "properties": {
+        "start": {"type": "string", "format": "date-time"},
+        "end": {"type": "string", "format": "date-time"},
+        "timezone": {"const": "UTC"},
+        "basis": {"enum": ["published_at", "observed_at", "explicit_event_time"]}
+      }
+    },
+    "sourceSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceIds", "sourceSetHash", "comparabilityStatus"],
+      "properties": {
+        "sourceIds": {"$ref": "#/$defs/idList"},
+        "sourceSetHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "comparabilityStatus": {"enum": ["bounded_observation", "same_source_set", "source_set_changed", "insufficient_data"]},
+        "changeNote": {"type": "string", "minLength": 1}
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "isProductionCollection", "isAutomatedSchedule", "credentialsUsed", "reviewStatus", "observedAt", "runRef"],
+      "properties": {
+        "mode": {"enum": ["automated_public_metadata", "manual_bounded_public_evidence_review"]},
+        "isProductionCollection": {"type": "boolean"},
+        "isAutomatedSchedule": {"type": "boolean"},
+        "credentialsUsed": {"const": false},
+        "reviewStatus": {"enum": ["rule_validated_not_independently_human_reviewed", "human_coded_single_reviewer", "human_coded_multi_reviewer", "schema_and_reference_validated_not_independently_human_reviewed"]},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "runRef": {"type": ["string", "null"]}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "topics": {"type": "array", "items": {"$ref": "#/$defs/topic"}},
+    "technologies": {"type": "array", "items": {"$ref": "#/$defs/technology"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "narratives": {"type": "array", "items": {"$ref": "#/$defs/narrative"}},
+    "relationships": {"type": "array", "items": {"$ref": "#/$defs/relationship"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "corrections": {"type": "array", "items": {"$ref": "#/$defs/correction"}},
+    "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}}
+  }
+}
