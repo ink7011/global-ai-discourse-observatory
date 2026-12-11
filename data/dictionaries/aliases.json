@@ -1,13 +1,14 @@
 {
-  "version": "1.0",
-  "review_status": "deterministic_initial_reviewed_rules",
+  "version": "2.0",
+  "review_status": "human_reviewed_chinese_alias_expansion_2026-12-11",
   "matching_scope": "title_and_public_feed_summary",
+  "matchingRuleVersion": "deterministic_rules_v2",
   "terms": [
     {"id":"open-source","canonical":"Open Source","chinese":"开源","aliases":["open source","open-source","open sourced","开源","开放源代码"],"distinct_from":["open-weights"]},
     {"id":"open-weights","canonical":"Open Weights","chinese":"开放权重","aliases":["open weights","open-weight","open-weight models","开放权重"],"distinct_from":["open-source"]},
-    {"id":"reasoning","canonical":"Reasoning","chinese":"推理能力","aliases":["reasoning","reasoning models","deep reasoning","推理能力"],"distinct_from":["inference"]},
+    {"id":"reasoning","canonical":"Reasoning","chinese":"推理能力","aliases":["reasoning","reasoning models","deep reasoning","推理能力","思考推理"],"distinct_from":["inference"]},
     {"id":"inference","canonical":"Inference","chinese":"推理计算","aliases":["inference","model serving","推理计算","推理部署"],"distinct_from":["reasoning"]},
-    {"id":"agents","canonical":"AI Agents","chinese":"智能体","aliases":["ai agent","ai agents","agentic","智能体","智能体模型"]},
+    {"id":"agents","canonical":"AI Agents","chinese":"智能体","aliases":["ai agent","ai agents","agentic","智能体","智能体模型","Agent 能力","Agent 上下文"]},
     {"id":"coding","canonical":"Coding","chinese":"编程","aliases":["coding","code generation","agentic coding","编程","代码生成"]},
     {"id":"multimodal","canonical":"Multimodal","chinese":"多模态","aliases":["multimodal","multi-modal","vision language","多模态"]},
     {"id":"long-context","canonical":"Long Context","chinese":"长上下文","aliases":["long context","context window","长上下文","长文本"]},

@@ -1,0 +1,10 @@
+decision,termId,alias,rationale,boundary,misclassificationRisk,observedPhrase,exampleTitle,sourceFile,reason,suggestedAction
+adopt_in_v2_candidate,agents,Agent 能力,AI Agent 能力的明确中文表述；含 'Agent ' 前缀，不与泛化的上下文或模型能力混淆。,仅匹配精确短语 'Agent 能力'，不匹配裸 'Agent'、'上下文' 或 '模型能力'。,low,,DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理,data/ecosystem/r1-three-sample/collection.json,,
+adopt_in_v2_candidate,agents,Agent 上下文,标题描述 AI Agent 互操作／上下文打通，'Agent ' 前缀将其限定在 agents 主题。,不扩展为裸 '上下文'、'长上下文' 或 '上下文窗口'；long-context 与 context-engineering 词典保持独立。,low_medium,,英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席,data/review/chinese-expansion-2026-12-10.json,,
+adopt_in_v2_candidate,reasoning,思考推理,指向模型的思考／推理能力，与 inference 的 '推理计算'、'推理部署' 明确区分。,不扩展为裸 '推理'、'推理代码' 或 '推理效率'；reasoning 与 inference 的 distinct_from 边界不变。,low,,DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理,data/ecosystem/r1-three-sample/collection.json,,
+not_adopted,,,,,,生图 / 生图站,[分享创造] 用 Gemini Neon 写了个生图站，生成的 UI 质感是真的强,data/review/chinese-expansion-2026-12-10.json,图像生成是单模态生成任务，不等于 multimodal（多模态／视觉语言）。词典没有 image-generation 主题。,作为新主题 term 单独立项评审，不塞入现有别名。
+not_adopted,,,,,,预训练,与听证会撞期，黄仁勋或缺席 GTC 大会；苹果推出 5 款（RED）新品；Anthropic 推迟新模型预训练六周｜极客早知道,data/review/phase4-2026-12-08.json,pretraining 与 fine-tuning（微调）是不同阶段；词典没有 pretraining 主题。,作为新主题 term 单独立项评审。
+not_adopted,,,,,,实测,GLM-5.4 实测：Loop 给大模型带来了什么,data/review/phase4-2026-12-08.json,'实测' 过于宽泛，无法保证等同 benchmark 的 '模型评测／基准测试'。,保留为人工判读案例，不自动扩别名。
+not_adopted,,,,,,推理代码,苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道,data/review/chinese-expansion-2026-12-10.json,介于 reasoning（推理能力）与 inference（推理计算／部署）之间，边界模糊。,维持 distinct_from 边界，不扩别名。
+not_adopted,,,,,,缓存 / 命中,谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折,data/snapshots/2026-12-09.json,属 KV cache／推理基础设施语义，但裸 '缓存' 过泛，且 efficiency/inference 中文别名未覆盖该表述。,需专门术语与人工判读，不自动扩别名。
+not_adopted,,,,,,大模型,GLM-5.4 实测：Loop 给大模型带来了什么,data/review/phase4-2026-12-08.json,泛词，加进 foundation-models 会把几乎全部 AI 标题误归该主题，违反 Data Accuracy > Source Coverage。,作为主题缺口记录，不扩别名。

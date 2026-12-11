@@ -1,0 +1,866 @@
+{
+  "schemaVersion": "1.0",
+  "audit": "chinese_alias_expansion",
+  "reviewDate": "2026-12-11",
+  "status": "locally_validated_isolated_candidate_not_published",
+  "baseline": {
+    "dictionary": "data/dictionaries/aliases.json",
+    "version": "1.0",
+    "reviewStatus": "deterministic_initial_reviewed_rules",
+    "matchingScope": "title_and_public_feed_summary",
+    "matcher": "pipeline/processing/analyze.py:match_document (deterministic_rules_v1)"
+  },
+  "candidate": {
+    "version": "2.0-candidate",
+    "reviewStatus": "human_reviewed_isolated_candidate_not_published",
+    "termCount": 20,
+    "addedAliasCount": 3,
+    "dictionary": {
+      "version": "2.0-candidate",
+      "review_status": "human_reviewed_isolated_candidate_not_published",
+      "matching_scope": "title_and_public_feed_summary",
+      "terms": [
+        {
+          "id": "open-source",
+          "canonical": "Open Source",
+          "chinese": "开源",
+          "aliases": [
+            "open source",
+            "open-source",
+            "open sourced",
+            "开源",
+            "开放源代码"
+          ],
+          "distinct_from": [
+            "open-weights"
+          ]
+        },
+        {
+          "id": "open-weights",
+          "canonical": "Open Weights",
+          "chinese": "开放权重",
+          "aliases": [
+            "open weights",
+            "open-weight",
+            "open-weight models",
+            "开放权重"
+          ],
+          "distinct_from": [
+            "open-source"
+          ]
+        },
+        {
+          "id": "reasoning",
+          "canonical": "Reasoning",
+          "chinese": "推理能力",
+          "aliases": [
+            "reasoning",
+            "reasoning models",
+            "deep reasoning",
+            "推理能力",
+            "思考推理"
+          ],
+          "distinct_from": [
+            "inference"
+          ]
+        },
+        {
+          "id": "inference",
+          "canonical": "Inference",
+          "chinese": "推理计算",
+          "aliases": [
+            "inference",
+            "model serving",
+            "推理计算",
+            "推理部署"
+          ],
+          "distinct_from": [
+            "reasoning"
+          ]
+        },
+        {
+          "id": "agents",
+          "canonical": "AI Agents",
+          "chinese": "智能体",
+          "aliases": [
+            "ai agent",
+            "ai agents",
+            "agentic",
+            "智能体",
+            "智能体模型",
+            "Agent 能力",
+            "Agent 上下文"
+          ]
+        },
+        {
+          "id": "coding",
+          "canonical": "Coding",
+          "chinese": "编程",
+          "aliases": [
+            "coding",
+            "code generation",
+            "agentic coding",
+            "编程",
+            "代码生成"
+          ]
+        },
+        {
+          "id": "multimodal",
+          "canonical": "Multimodal",
+          "chinese": "多模态",
+          "aliases": [
+            "multimodal",
+            "multi-modal",
+            "vision language",
+            "多模态"
+          ]
+        },
+        {
+          "id": "long-context",
+          "canonical": "Long Context",
+          "chinese": "长上下文",
+          "aliases": [
+            "long context",
+            "context window",
+            "长上下文",
+            "长文本"
+          ]
+        },
+        {
+          "id": "benchmark",
+          "canonical": "Benchmark & Evaluation",
+          "chinese": "模型评测",
+          "aliases": [
+            "benchmark",
+            "benchmarks",
+            "model evaluation",
+            "模型评测",
+            "基准测试"
+          ]
+        },
+        {
+          "id": "fine-tuning",
+          "canonical": "Fine-tuning",
+          "chinese": "微调",
+          "aliases": [
+            "fine-tuning",
+            "fine tuning",
+            "fine-tuned",
+            "sft",
+            "微调"
+          ]
+        },
+        {
+          "id": "model-release",
+          "canonical": "Model Releases",
+          "chinese": "模型发布",
+          "aliases": [
+            "model release",
+            "new model",
+            "模型发布",
+            "大模型正式发布"
+          ]
+        },
+        {
+          "id": "safety",
+          "canonical": "Safety & Alignment",
+          "chinese": "安全对齐",
+          "aliases": [
+            "ai safety",
+            "safety",
+            "alignment",
+            "安全对齐",
+            "模型安全"
+          ]
+        },
+        {
+          "id": "efficiency",
+          "canonical": "Efficiency",
+          "chinese": "效率",
+          "aliases": [
+            "training efficiency",
+            "inference efficiency",
+            "latency",
+            "训练效率",
+            "推理效率"
+          ]
+        },
+        {
+          "id": "deployment",
+          "canonical": "Deployment",
+          "chinese": "部署",
+          "aliases": [
+            "deployment",
+            "model deployment",
+            "private deployment",
+            "本地部署",
+            "私有化部署"
+          ]
+        },
+        {
+          "id": "enterprise",
+          "canonical": "Enterprise Adoption",
+          "chinese": "企业应用",
+          "aliases": [
+            "enterprise ai",
+            "enterprise adoption",
+            "business adoption",
+            "企业应用",
+            "产业落地"
+          ]
+        },
+        {
+          "id": "knowledge",
+          "canonical": "Knowledge Retrieval",
+          "chinese": "知识检索",
+          "aliases": [
+            "retrieval augmented generation",
+            "retrieval-augmented",
+            "rag",
+            "知识检索",
+            "检索增强"
+          ]
+        },
+        {
+          "id": "distillation",
+          "canonical": "Distillation",
+          "chinese": "蒸馏",
+          "aliases": [
+            "distillation",
+            "model distillation",
+            "知识蒸馏",
+            "模型蒸馏"
+          ]
+        },
+        {
+          "id": "tool-use",
+          "canonical": "Tool Use",
+          "chinese": "工具调用",
+          "aliases": [
+            "tool use",
+            "tool-use",
+            "function calling",
+            "tool calling",
+            "工具调用"
+          ]
+        },
+        {
+          "id": "context-engineering",
+          "canonical": "Context Engineering",
+          "chinese": "上下文工程",
+          "aliases": [
+            "context engineering",
+            "context management",
+            "上下文工程"
+          ]
+        },
+        {
+          "id": "edge",
+          "canonical": "On-device AI",
+          "chinese": "端侧模型",
+          "aliases": [
+            "on-device ai",
+            "edge models",
+            "local models",
+            "端侧模型",
+            "端侧智能"
+          ]
+        }
+      ]
+    }
+  },
+  "corpus": {
+    "uniqueHanTitles": 19,
+    "titles": [
+      {
+        "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+        "sourceFile": "data/ecosystem/r1-three-sample/collection.json"
+      },
+      {
+        "title": "[推广] >新站点开业放送千刀福利< WindSky | 开放、稳定、高性价比的 Claude AI API 服务 🚀",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[程序员] 电脑装了 workbuddy,codebuddy,豆包,千问办公,TRAE,Qoder.我感觉十分强大的感觉",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[推广] UnderSky 中转站开业：主打 Gemini 4 Neon，回帖送 ¥10 赠金，送完为止",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[OpenAI] 你们搞灰色地带的东西是直接问吗",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[Claude] claude 被封了之后，刚订阅的 20 美刀被 Apple 拒绝退款了",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[程序员] MiniMax 开源的 MFlashKV，号称可以用 SSD 代替 HBM，这是真的吗？这岂不是超级利空 HBM 厂家？",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[分享创造] 用 Gemini Neon 写了个生图站，生成的 UI 质感是真的强",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "[Claude] claude kyc 现在啥价格",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "SpaceX 特斯拉合并终止，股价下跌；英伟达微软 OpenAI 建智能体互通联盟；漫威：「复联 5」未用 AI｜极客早知道",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "2.7T 参数，不被高性能 HBM 卡脖子，MiniMax M4 刷新开源模型新纪录了",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "MiniMax M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件； ChatGPT 周活用户超 12 亿｜极客早知道",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json"
+      },
+      {
+        "title": "Chatgpt 发布 4 周年：一次人类历史上最陡峭的技术加速",
+        "sourceFile": "data/review/phase4-2026-12-08.json"
+      },
+      {
+        "title": "与听证会撞期，黄仁勋或缺席 GTC 大会；苹果推出 5 款（RED）新品；Anthropic 推迟新模型预训练六周｜极客早知道",
+        "sourceFile": "data/review/phase4-2026-12-08.json"
+      },
+      {
+        "title": "GLM-5.4 实测：Loop 给大模型带来了什么",
+        "sourceFile": "data/review/phase4-2026-12-08.json"
+      },
+      {
+        "title": "腾讯想对豆包，再来一次「偷袭珍珠港」",
+        "sourceFile": "data/review/phase4-2026-12-08.json"
+      },
+      {
+        "title": "谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折",
+        "sourceFile": "data/snapshots/2026-12-09.json"
+      }
+    ],
+    "scope": "Han-character titles already persisted under data/ across snapshots, review files, ecosystem samples and adjudication CSVs.",
+    "limitation": "Unmatched raw Chinese titles were never persisted by the production pipeline; this corpus is NOT the full collected Chinese title set and is NOT the 2026-12-10 snapshot CN document set."
+  },
+  "proposedAliases": [
+    {
+      "termId": "agents",
+      "alias": "Agent 能力",
+      "rationale": "AI Agent 能力的明确中文表述；含 'Agent ' 前缀，不与泛化的上下文或模型能力混淆。",
+      "boundary": "仅匹配精确短语 'Agent 能力'，不匹配裸 'Agent'、'上下文' 或 '模型能力'。",
+      "misclassificationRisk": "low",
+      "exampleTitle": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+      "sourceFile": "data/ecosystem/r1-three-sample/collection.json",
+      "decision": "adopt_in_v2_candidate"
+    },
+    {
+      "termId": "agents",
+      "alias": "Agent 上下文",
+      "rationale": "标题描述 AI Agent 互操作／上下文打通，'Agent ' 前缀将其限定在 agents 主题。",
+      "boundary": "不扩展为裸 '上下文'、'长上下文' 或 '上下文窗口'；long-context 与 context-engineering 词典保持独立。",
+      "misclassificationRisk": "low_medium",
+      "exampleTitle": "英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席",
+      "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+      "decision": "adopt_in_v2_candidate"
+    },
+    {
+      "termId": "reasoning",
+      "alias": "思考推理",
+      "rationale": "指向模型的思考／推理能力，与 inference 的 '推理计算'、'推理部署' 明确区分。",
+      "boundary": "不扩展为裸 '推理'、'推理代码' 或 '推理效率'；reasoning 与 inference 的 distinct_from 边界不变。",
+      "misclassificationRisk": "low",
+      "exampleTitle": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+      "sourceFile": "data/ecosystem/r1-three-sample/collection.json",
+      "decision": "adopt_in_v2_candidate"
+    }
+  ],
+  "observedButNotAdopted": [
+    {
+      "observedPhrase": "生图 / 生图站",
+      "exampleTitle": "[分享创造] 用 Gemini Neon 写了个生图站，生成的 UI 质感是真的强",
+      "reason": "图像生成是单模态生成任务，不等于 multimodal（多模态／视觉语言）。词典没有 image-generation 主题。",
+      "suggestedAction": "作为新主题 term 单独立项评审，不塞入现有别名。",
+      "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "预训练",
+      "exampleTitle": "与听证会撞期，黄仁勋或缺席 GTC 大会；苹果推出 5 款（RED）新品；Anthropic 推迟新模型预训练六周｜极客早知道",
+      "reason": "pretraining 与 fine-tuning（微调）是不同阶段；词典没有 pretraining 主题。",
+      "suggestedAction": "作为新主题 term 单独立项评审。",
+      "sourceFile": "data/review/phase4-2026-12-08.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "实测",
+      "exampleTitle": "GLM-5.4 实测：Loop 给大模型带来了什么",
+      "reason": "'实测' 过于宽泛，无法保证等同 benchmark 的 '模型评测／基准测试'。",
+      "suggestedAction": "保留为人工判读案例，不自动扩别名。",
+      "sourceFile": "data/review/phase4-2026-12-08.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "推理代码",
+      "exampleTitle": "苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道",
+      "reason": "介于 reasoning（推理能力）与 inference（推理计算／部署）之间，边界模糊。",
+      "suggestedAction": "维持 distinct_from 边界，不扩别名。",
+      "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "缓存 / 命中",
+      "exampleTitle": "谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折",
+      "reason": "属 KV cache／推理基础设施语义，但裸 '缓存' 过泛，且 efficiency/inference 中文别名未覆盖该表述。",
+      "suggestedAction": "需专门术语与人工判读，不自动扩别名。",
+      "sourceFile": "data/snapshots/2026-12-09.json",
+      "decision": "not_adopted"
+    },
+    {
+      "observedPhrase": "大模型",
+      "exampleTitle": "GLM-5.4 实测：Loop 给大模型带来了什么",
+      "reason": "泛词，加进 foundation-models 会把几乎全部 AI 标题误归该主题，违反 Data Accuracy > Source Coverage。",
+      "suggestedAction": "作为主题缺口记录，不扩别名。",
+      "sourceFile": "data/review/phase4-2026-12-08.json",
+      "decision": "not_adopted"
+    }
+  ],
+  "v1VsV2": {
+    "entityAndTopicDocuments": {
+      "v1": 5,
+      "v2": 7
+    },
+    "visibleTopicIds": {
+      "v1": [
+        "agents",
+        "model-release",
+        "open-source"
+      ],
+      "v2": [
+        "agents",
+        "model-release",
+        "open-source",
+        "reasoning"
+      ]
+    },
+    "newEntityAndTopicDocuments": [
+      {
+        "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+        "sourceFile": "data/ecosystem/r1-three-sample/collection.json",
+        "newKeywordIds": [
+          "agents",
+          "reasoning"
+        ]
+      },
+      {
+        "title": "英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "newKeywordIds": [
+          "agents"
+        ]
+      }
+    ],
+    "perTitle": [
+      {
+        "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+        "sourceFile": "data/ecosystem/r1-three-sample/collection.json",
+        "v1": {
+          "entityIds": [
+            "deepseek"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "deepseek"
+          ],
+          "keywordIds": [
+            "reasoning",
+            "agents"
+          ]
+        },
+        "newKeywordIds": [
+          "agents",
+          "reasoning"
+        ],
+        "newlyEntityAndTopicMatched": true
+      },
+      {
+        "title": "[推广] >新站点开业放送千刀福利< WindSky | 开放、稳定、高性价比的 Claude AI API 服务 🚀",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[程序员] 电脑装了 workbuddy,codebuddy,豆包,千问办公,TRAE,Qoder.我感觉十分强大的感觉",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "alibaba_qwen"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "alibaba_qwen"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[推广] UnderSky 中转站开业：主打 Gemini 4 Neon，回帖送 ¥10 赠金，送完为止",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[OpenAI] 你们搞灰色地带的东西是直接问吗",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[Claude] claude 被封了之后，刚订阅的 20 美刀被 Apple 拒绝退款了",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[程序员] MiniMax 开源的 MFlashKV，号称可以用 SSD 代替 HBM，这是真的吗？这岂不是超级利空 HBM 厂家？",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "minimax"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "v2": {
+          "entityIds": [
+            "minimax"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[分享创造] 用 Gemini Neon 写了个生图站，生成的 UI 质感是真的强",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "[Claude] claude kyc 现在啥价格",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "openai",
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "openai",
+            "anthropic"
+          ],
+          "keywordIds": [
+            "agents"
+          ]
+        },
+        "newKeywordIds": [
+          "agents"
+        ],
+        "newlyEntityAndTopicMatched": true
+      },
+      {
+        "title": "SpaceX 特斯拉合并终止，股价下跌；英伟达微软 OpenAI 建智能体互通联盟；漫威：「复联 5」未用 AI｜极客早知道",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": [
+            "agents"
+          ]
+        },
+        "v2": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": [
+            "agents"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "2.7T 参数，不被高性能 HBM 卡脖子，MiniMax M4 刷新开源模型新纪录了",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "minimax"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "v2": {
+          "entityIds": [
+            "minimax"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "MiniMax M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件； ChatGPT 周活用户超 12 亿｜极客早知道",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "deepseek",
+            "minimax",
+            "openai"
+          ],
+          "keywordIds": [
+            "open-source",
+            "model-release"
+          ]
+        },
+        "v2": {
+          "entityIds": [
+            "deepseek",
+            "minimax",
+            "openai"
+          ],
+          "keywordIds": [
+            "open-source",
+            "model-release"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "苹果折叠屏手机问题持续，维修零件短缺；DeepSeek 开源昇腾生产级推理代码；「手搓」入选年度流行语｜极客早知道",
+        "sourceFile": "data/review/chinese-expansion-2026-12-10.json",
+        "v1": {
+          "entityIds": [
+            "deepseek"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "v2": {
+          "entityIds": [
+            "deepseek"
+          ],
+          "keywordIds": [
+            "open-source"
+          ]
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "Chatgpt 发布 4 周年：一次人类历史上最陡峭的技术加速",
+        "sourceFile": "data/review/phase4-2026-12-08.json",
+        "v1": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "openai"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "与听证会撞期，黄仁勋或缺席 GTC 大会；苹果推出 5 款（RED）新品；Anthropic 推迟新模型预训练六周｜极客早知道",
+        "sourceFile": "data/review/phase4-2026-12-08.json",
+        "v1": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "anthropic"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "GLM-5.4 实测：Loop 给大模型带来了什么",
+        "sourceFile": "data/review/phase4-2026-12-08.json",
+        "v1": {
+          "entityIds": [
+            "zhipu"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "zhipu"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "腾讯想对豆包，再来一次「偷袭珍珠港」",
+        "sourceFile": "data/review/phase4-2026-12-08.json",
+        "v1": {
+          "entityIds": [
+            "tencent"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "tencent"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      },
+      {
+        "title": "谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折",
+        "sourceFile": "data/snapshots/2026-12-09.json",
+        "v1": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "v2": {
+          "entityIds": [
+            "google_deepmind"
+          ],
+          "keywordIds": []
+        },
+        "newKeywordIds": [],
+        "newlyEntityAndTopicMatched": false
+      }
+    ],
+    "notEquivalentToSnapshotCNDocuments": true,
+    "fullRecallGainNotMeasurable": true,
+    "reason": "Only matched documents are persisted; unmatched Chinese titles cannot be replayed, so this comparison measures the persisted corpus only, not the live collection or the published website."
+  },
+  "boundaries": [
+    "No new collection, request, credentials, robots or access-control bypass of any kind.",
+    "Production dictionary data/dictionaries/aliases.json is NOT modified; v2 remains an isolated candidate.",
+    "The immutable 2026-12-10 snapshot, public/data, the daily workflow and the deployed site are NOT modified.",
+    "No DEMO, synthetic or inferred titles are used; every alias is grounded in a persisted real title.",
+    "Alias expansion changes deterministic matching recall only; it does not prove adoption, influence, sentiment or represent public opinion.",
+    "comparison status remains insufficient_data until CN has at least 10 entity/topic documents and both media and community source-space evidence."
+  ]
+}

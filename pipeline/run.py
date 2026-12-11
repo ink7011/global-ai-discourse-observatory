@@ -73,7 +73,7 @@ def build_snapshot(*, documents: list[dict[str, Any]], sources: list[dict[str, A
             }
             for doc in sorted(documents, key=lambda item: item["id"])
         ],
-        "methodology": {"matching": "deterministic_rules_v1", "textScope": "title_and_public_summary_when_available", "deduplication": ["canonical_url", "sha256_title_and_public_summary"], "sentiment": False, "llmUsed": False, "reviewDocumentsScope": "Collected title and bounded supplied public summary only. Never a full article or a substitute for independent human review."},
+        "methodology": {"matching": dictionary.get("matchingRuleVersion", "deterministic_rules_v1"), "textScope": "title_and_public_summary_when_available", "deduplication": ["canonical_url", "sha256_title_and_public_summary"], "sentiment": False, "llmUsed": False, "reviewDocumentsScope": "Collected title and bounded supplied public summary only. Never a full article or a substitute for independent human review."},
     }
 
 

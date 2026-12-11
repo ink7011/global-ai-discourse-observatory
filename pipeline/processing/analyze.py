@@ -81,7 +81,7 @@ def match_document(document: dict[str, Any], entities: list[dict[str, Any]], dic
         "entity_matches": entity_matches,
         "keyword_ids": matched_terms,
         "keyword_matches": keyword_matches,
-        "match_method": "deterministic_rules_v1",
+        "match_method": dictionary.get("matchingRuleVersion", "deterministic_rules_v1"),
         "review_status": "rules_applied_not_human_reviewed",
     }
 

@@ -3,14 +3,14 @@
   "version": "phase-5-observed",
   "dataMode": "OBSERVED",
   "isRealCollection": true,
-  "observationDate": "2026-12-10",
-  "lastSuccessfulUpdate": "2026-12-10T03:04:19Z",
-  "activeSources": 7,
-  "integratedSources": 7,
-  "verifiedDocuments": 357,
+  "observationDate": "2026-12-11",
+  "lastSuccessfulUpdate": "2026-12-11T11:11:10Z",
+  "activeSources": 8,
+  "integratedSources": 8,
+  "verifiedDocuments": 361,
   "window": {
-    "start": "2026-11-10T03:04:19Z",
-    "end": "2026-12-10T03:04:19Z",
+    "start": "2026-11-11T11:11:10Z",
+    "end": "2026-12-11T11:11:10Z",
     "timezone": "UTC",
     "days": 30
   },
@@ -33,11 +33,11 @@
       "comparisonEvidence": {
         "sourceTypes": {
           "media": true,
-          "community": false
+          "community": true
         },
         "scope": "source_space_evidence"
       },
-      "comparisonReason": "Requires at least 10 entity/topic documents and both media and community source-space evidence. Current entity/topic sample has 4 documents; source-space composition: media=yes, community=no.",
+      "comparisonReason": "Requires at least 10 entity/topic documents and both media and community source-space evidence. Current entity/topic sample has 4 documents; source-space composition: media=yes, community=yes.",
       "keywords": [
         {
           "id": "open-source",
@@ -124,7 +124,9 @@
             "ai agents",
             "agentic",
             "智能体",
-            "智能体模型"
+            "智能体模型",
+            "Agent 能力",
+            "Agent 上下文"
           ],
           "documentCount": 1,
           "mentionCount": 1,
@@ -210,7 +212,7 @@
     },
     "global": {
       "region": "global",
-      "documents": 70,
+      "documents": 65,
       "minimumSample": 1,
       "comparisonMinimumSample": 10,
       "comparisonStatus": "insufficient_data",
@@ -221,7 +223,7 @@
         },
         "scope": "source_space_evidence"
       },
-      "comparisonReason": "Requires at least 10 entity/topic documents and both media and community source-space evidence. Current entity/topic sample has 70 documents; source-space composition: media=no, community=yes.",
+      "comparisonReason": "Requires at least 10 entity/topic documents and both media and community source-space evidence. Current entity/topic sample has 65 documents; source-space composition: media=no, community=yes.",
       "keywords": [
         {
           "id": "open-source",
@@ -234,28 +236,28 @@
             "开源",
             "开放源代码"
           ],
-          "documentCount": 19,
-          "mentionCount": 21,
+          "documentCount": 18,
+          "mentionCount": 19,
           "sourceCount": 2,
           "companies": [
             "Anthropic",
             "DeepSeek",
             "OpenAI",
-            "Google DeepMind",
-            "Alibaba / Qwen"
+            "Alibaba / Qwen",
+            "Google DeepMind"
           ],
           "models": [
-            "Claude",
             "DeepSeek",
-            "Gemini",
+            "Claude",
             "Qwen",
+            "Gemini",
             "Kimi"
           ],
           "distribution": {
             "social": 0,
             "media": 0,
             "official": 1,
-            "community": 18
+            "community": 17
           },
           "evidence": [
             {
@@ -482,19 +484,6 @@
               "demo": false
             },
             {
-              "id": "hn_algolia:50496787",
-              "title": "Show HN: Zigzag, a native Mac browser for people leaving Arc",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-11-14T13:17:10Z",
-              "url": "https://news.ycombinator.com/item?id=50496787",
-              "entities": [
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
               "id": "hn_algolia:50471281",
               "title": "Show HN: Kapso – Iterative learning from enterprise data",
               "sourceId": "hn_algolia",
@@ -538,22 +527,24 @@
             "ai agents",
             "agentic",
             "智能体",
-            "智能体模型"
+            "智能体模型",
+            "Agent 能力",
+            "Agent 上下文"
           ],
-          "documentCount": 18,
-          "mentionCount": 26,
+          "documentCount": 17,
+          "mentionCount": 25,
           "sourceCount": 2,
           "companies": [
             "OpenAI",
             "Anthropic",
-            "Google DeepMind",
             "DeepSeek",
+            "Google DeepMind",
             "Alibaba / Qwen"
           ],
           "models": [
             "Claude",
-            "Gemini",
             "DeepSeek",
+            "Gemini",
             "Qwen",
             "Llama"
           ],
@@ -561,9 +552,23 @@
             "social": 0,
             "media": 0,
             "official": 2,
-            "community": 16
+            "community": 15
           },
           "evidence": [
+            {
+              "id": "hn_algolia:50835397",
+              "title": "Show HN: FolioWiki – LLM wiki in Git with real-time editing and MCP for agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-10T08:43:11Z",
+              "url": "https://news.ycombinator.com/item?id=50835397",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
             {
               "id": "hn_algolia:50831958",
               "title": "Show HN: I built a trading terminal style FIRE simulation suite",
@@ -712,33 +717,6 @@
               "demo": false
             },
             {
-              "id": "hn_algolia:50766103",
-              "title": "Agentic Development Overdrive",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-04T20:06:32Z",
-              "url": "https://news.ycombinator.com/item?id=50766103",
-              "entities": [
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50764484",
-              "title": "Anthropic, OpenAI Face Formal EU Probes over AI Agent Escapes",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-04T18:04:14Z",
-              "url": "https://news.ycombinator.com/item?id=50764484",
-              "entities": [
-                "openai",
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
               "id": "openai_news_rss:https://openai.com/business/customer-stories/netomi-2026",
               "title": "Netomi unlocks the agentic web for the enterprise",
               "sourceId": "openai_news_rss",
@@ -827,12 +805,12 @@
             "编程",
             "代码生成"
           ],
-          "documentCount": 18,
-          "mentionCount": 22,
+          "documentCount": 17,
+          "mentionCount": 21,
           "sourceCount": 2,
           "companies": [
-            "Anthropic",
             "OpenAI",
+            "Anthropic",
             "DeepSeek",
             "Moonshot AI / Kimi",
             "xAI"
@@ -848,9 +826,23 @@
             "social": 0,
             "media": 0,
             "official": 5,
-            "community": 13
+            "community": 12
           },
           "evidence": [
+            {
+              "id": "hn_algolia:50835397",
+              "title": "Show HN: FolioWiki – LLM wiki in Git with real-time editing and MCP for agents",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-10T08:43:11Z",
+              "url": "https://news.ycombinator.com/item?id=50835397",
+              "entities": [
+                "openai",
+                "anthropic"
+              ],
+              "demo": false
+            },
             {
               "id": "hn_algolia:50831958",
               "title": "Show HN: I built a trading terminal style FIRE simulation suite",
@@ -875,19 +867,6 @@
               "url": "https://news.ycombinator.com/item?id=50830378",
               "entities": [
                 "openai",
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50827737",
-              "title": "Show HN: Wrapped for your 2026 in AI coding",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-09T19:45:10Z",
-              "url": "https://news.ycombinator.com/item?id=50827737",
-              "entities": [
                 "anthropic"
               ],
               "demo": false
@@ -940,19 +919,6 @@
               "sourceType": "community",
               "publishedAt": "2026-12-06T18:26:54Z",
               "url": "https://news.ycombinator.com/item?id=50786172",
-              "entities": [
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50766103",
-              "title": "Agentic Development Overdrive",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-04T20:06:32Z",
-              "url": "https://news.ycombinator.com/item?id=50766103",
               "entities": [
                 "anthropic"
               ],
@@ -1463,100 +1429,6 @@
           "matchingScope": "title_and_public_summary_when_available"
         },
         {
-          "id": "inference",
-          "canonical": "Inference",
-          "chinese": "推理计算",
-          "aliases": [
-            "inference",
-            "model serving",
-            "推理计算",
-            "推理部署"
-          ],
-          "documentCount": 4,
-          "mentionCount": 9,
-          "sourceCount": 1,
-          "companies": [
-            "DeepSeek",
-            "Anthropic",
-            "Moonshot AI / Kimi",
-            "Zhipu AI",
-            "Alibaba / Qwen"
-          ],
-          "models": [
-            "DeepSeek",
-            "Kimi",
-            "GLM",
-            "Claude",
-            "Qwen"
-          ],
-          "distribution": {
-            "social": 0,
-            "media": 0,
-            "official": 0,
-            "community": 4
-          },
-          "evidence": [
-            {
-              "id": "hn_algolia:50761324",
-              "title": "Anthropic banned me for creating my inference engine for Qwen 4",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-04T14:32:56Z",
-              "url": "https://news.ycombinator.com/item?id=50761324",
-              "entities": [
-                "alibaba_qwen",
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50690687",
-              "title": "Show HN: Flat fee inference limited by speed, not tokens",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-11-29T18:35:17Z",
-              "url": "https://news.ycombinator.com/item?id=50690687",
-              "entities": [
-                "deepseek",
-                "anthropic"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50533270",
-              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-11-17T16:01:04Z",
-              "url": "https://news.ycombinator.com/item?id=50533270",
-              "entities": [
-                "deepseek",
-                "zhipu",
-                "moonshot"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50484065",
-              "title": "Competitively-priced EU-hosted DeepSeek: v4.1 Flash is now on Verda Inference",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-11-13T14:31:26Z",
-              "url": "https://news.ycombinator.com/item?id=50484065",
-              "entities": [
-                "deepseek"
-              ],
-              "demo": false
-            }
-          ],
-          "demo": false,
-          "matchingScope": "title_and_public_summary_when_available"
-        },
-        {
           "id": "reasoning",
           "canonical": "Reasoning",
           "chinese": "推理能力",
@@ -1564,7 +1436,8 @@
             "reasoning",
             "reasoning models",
             "deep reasoning",
-            "推理能力"
+            "推理能力",
+            "思考推理"
           ],
           "documentCount": 4,
           "mentionCount": 4,
@@ -1632,6 +1505,84 @@
               "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
               "entities": [
                 "openai"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
+          "id": "inference",
+          "canonical": "Inference",
+          "chinese": "推理计算",
+          "aliases": [
+            "inference",
+            "model serving",
+            "推理计算",
+            "推理部署"
+          ],
+          "documentCount": 3,
+          "mentionCount": 8,
+          "sourceCount": 1,
+          "companies": [
+            "DeepSeek",
+            "Moonshot AI / Kimi",
+            "Zhipu AI",
+            "Anthropic"
+          ],
+          "models": [
+            "DeepSeek",
+            "Kimi",
+            "GLM",
+            "Claude"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 3
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50690687",
+              "title": "Show HN: Flat fee inference limited by speed, not tokens",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-29T18:35:17Z",
+              "url": "https://news.ycombinator.com/item?id=50690687",
+              "entities": [
+                "deepseek",
+                "anthropic"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50533270",
+              "title": "Show HN: TrnRT – An open-source LLM inference engine for AWS Trainium",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-17T16:01:04Z",
+              "url": "https://news.ycombinator.com/item?id=50533270",
+              "entities": [
+                "deepseek",
+                "zhipu",
+                "moonshot"
+              ],
+              "demo": false
+            },
+            {
+              "id": "hn_algolia:50484065",
+              "title": "Competitively-priced EU-hosted DeepSeek: v4.1 Flash is now on Verda Inference",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-11-13T14:31:26Z",
+              "url": "https://news.ycombinator.com/item?id=50484065",
+              "entities": [
+                "deepseek"
               ],
               "demo": false
             }
@@ -1747,68 +1698,6 @@
               "entities": [
                 "deepseek",
                 "anthropic"
-              ],
-              "demo": false
-            }
-          ],
-          "demo": false,
-          "matchingScope": "title_and_public_summary_when_available"
-        },
-        {
-          "id": "fine-tuning",
-          "canonical": "Fine-tuning",
-          "chinese": "微调",
-          "aliases": [
-            "fine-tuning",
-            "fine tuning",
-            "fine-tuned",
-            "sft",
-            "微调"
-          ],
-          "documentCount": 2,
-          "mentionCount": 2,
-          "sourceCount": 1,
-          "companies": [
-            "OpenAI",
-            "Google DeepMind",
-            "Anthropic"
-          ],
-          "models": [
-            "Gemini",
-            "GPT"
-          ],
-          "distribution": {
-            "social": 0,
-            "media": 0,
-            "official": 0,
-            "community": 2
-          },
-          "evidence": [
-            {
-              "id": "hn_algolia:50797001",
-              "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-07T16:18:32Z",
-              "url": "https://news.ycombinator.com/item?id=50797001",
-              "entities": [
-                "openai",
-                "anthropic",
-                "google_deepmind"
-              ],
-              "demo": false
-            },
-            {
-              "id": "hn_algolia:50767931",
-              "title": "Show HN: Convert your OpenAI fine-tuning file before the Dec 15 cutoff",
-              "sourceId": "hn_algolia",
-              "source": "Hacker News Search API",
-              "sourceType": "community",
-              "publishedAt": "2026-12-04T22:42:41Z",
-              "url": "https://news.ycombinator.com/item?id=50767931",
-              "entities": [
-                "openai"
               ],
               "demo": false
             }
@@ -1959,6 +1848,55 @@
           "matchingScope": "title_and_public_summary_when_available"
         },
         {
+          "id": "fine-tuning",
+          "canonical": "Fine-tuning",
+          "chinese": "微调",
+          "aliases": [
+            "fine-tuning",
+            "fine tuning",
+            "fine-tuned",
+            "sft",
+            "微调"
+          ],
+          "documentCount": 1,
+          "mentionCount": 1,
+          "sourceCount": 1,
+          "companies": [
+            "Google DeepMind",
+            "OpenAI",
+            "Anthropic"
+          ],
+          "models": [
+            "Gemini",
+            "GPT"
+          ],
+          "distribution": {
+            "social": 0,
+            "media": 0,
+            "official": 0,
+            "community": 1
+          },
+          "evidence": [
+            {
+              "id": "hn_algolia:50797001",
+              "title": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
+              "sourceId": "hn_algolia",
+              "source": "Hacker News Search API",
+              "sourceType": "community",
+              "publishedAt": "2026-12-07T16:18:32Z",
+              "url": "https://news.ycombinator.com/item?id=50797001",
+              "entities": [
+                "openai",
+                "anthropic",
+                "google_deepmind"
+              ],
+              "demo": false
+            }
+          ],
+          "demo": false,
+          "matchingScope": "title_and_public_summary_when_available"
+        },
+        {
           "id": "knowledge",
           "canonical": "Knowledge Retrieval",
           "chinese": "知识检索",
@@ -1973,8 +1911,8 @@
           "mentionCount": 1,
           "sourceCount": 1,
           "companies": [
-            "OpenAI",
-            "Sakana AI"
+            "Sakana AI",
+            "OpenAI"
           ],
           "models": [],
           "distribution": {
@@ -2017,13 +1955,13 @@
           "sourceCount": 1,
           "companies": [
             "Moonshot AI / Kimi",
-            "DeepSeek",
-            "Zhipu AI"
+            "Zhipu AI",
+            "DeepSeek"
           ],
           "models": [
             "Kimi",
-            "DeepSeek",
-            "GLM"
+            "GLM",
+            "DeepSeek"
           ],
           "distribution": {
             "social": 0,
@@ -2065,14 +2003,14 @@
           "mentionCount": 1,
           "sourceCount": 1,
           "companies": [
-            "Google DeepMind",
             "Moonshot AI / Kimi",
+            "Google DeepMind",
             "OpenAI",
             "Anthropic"
           ],
           "models": [
-            "Gemini",
             "Kimi",
+            "Gemini",
             "Claude"
           ],
           "distribution": {
@@ -2157,8 +2095,8 @@
       "status": "ok",
       "enabled": true,
       "integrated": true,
-      "documentCount": 4,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "documentCount": 5,
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://mainssl.geekpark.net/robots.txt",
       "notes": "Chinese technology media, not representative Chinese public opinion. The official-domain feed returns RSS XML and its robots permits this path. Feed descriptions often contain full articles, so only title, supplied timestamp and article URL are analyzed. Only the explicitly verified www.geekpark.net/news/ HTTP route is upgraded to HTTPS; other HTTP or off-domain links fail closed.",
       "error": null,
@@ -2217,12 +2155,27 @@
       "status": "ok",
       "enabled": true,
       "integrated": true,
-      "documentCount": 1,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "documentCount": 4,
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://www.infoq.cn/robots.txt",
       "notes": "Chinese media/developer publication. Only title, canonical article URL and publication date are used. The feed's link-only description is not an editorial summary. robots.txt disallows /feed/, not this separately verified /feed.xml; that distinction is checked on each collection. Newest supplied timestamps have been observed to exceed UTC collection time, consistent with an ambiguous source timezone; future/window-outside items are skipped and counted, never rewritten.",
       "error": null,
       "metadataWarning": "Some supplied timestamps exceeded collection time; records were skipped without date repair."
+    },
+    {
+      "id": "v2ex_hot_atom",
+      "name": "V2EX 热门主题",
+      "sourceType": "community",
+      "region": "cn",
+      "status": "ok",
+      "enabled": true,
+      "integrated": true,
+      "documentCount": 4,
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
+      "url": "https://www.v2ex.com/robots.txt",
+      "notes": "V2EX hot-topic Atom is a small Chinese developer-community source, not representative Chinese public opinion. Only title, supplied publication time, stable same-host /t/ topic URL and entry ID are retained. The feed contains post bodies, but title-only mode discards them before document creation and analysis; no article page is fetched. The verified hot feed must be non-empty; the separately probed /feed/ai.xml returned an empty body and is not integrated. Chinese and English titles may both occur; language counts require title-level inspection rather than assuming every document is Chinese.",
+      "error": null,
+      "metadataWarning": null
     },
     {
       "id": "huggingface_blog_rss",
@@ -2232,8 +2185,8 @@
       "status": "ok",
       "enabled": true,
       "integrated": true,
-      "documentCount": 1,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "documentCount": 2,
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://huggingface.co/robots.txt",
       "notes": "Hugging Face official blog and selected community articles; a platform-curated ecosystem signal, not independent media or representative global opinion. Titles, dates and same-domain article URLs only. Terms do not grant general article redistribution; full text is not collected.",
       "error": null,
@@ -2248,7 +2201,7 @@
       "enabled": true,
       "integrated": true,
       "documentCount": 0,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://www.deepseek.com/robots.txt",
       "notes": "One low-volume request to the official English news index. Only dated news-card title, supplied summary and same-domain URL are read; research-paper links and article full text are excluded. Dates are day-level UTC labels, not exact release times.",
       "error": null,
@@ -2277,8 +2230,8 @@
       "status": "ok",
       "enabled": true,
       "integrated": true,
-      "documentCount": 272,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "documentCount": 270,
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://hn.algolia.com/api",
       "notes": "Stories only. Global English-language developer community; not a proxy for Chinese discourse.",
       "error": null,
@@ -2292,8 +2245,8 @@
       "status": "ok",
       "enabled": true,
       "integrated": true,
-      "documentCount": 79,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "documentCount": 76,
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://openai.com/robots.txt",
       "notes": "Title and feed summary only; full article text is not scraped.",
       "error": null,
@@ -2308,7 +2261,7 @@
       "enabled": true,
       "integrated": true,
       "documentCount": 0,
-      "lastSuccessfulCollection": "2026-12-10T03:04:19+00:00",
+      "lastSuccessfulCollection": "2026-12-11T11:11:10+00:00",
       "url": "https://qwenlm.github.io/robots.txt",
       "notes": "Chinese team official communication published in English. Assigned to the China source region; this is not a measure of Chinese-language public opinion.",
       "error": null,
@@ -2332,6 +2285,646 @@
   ],
   "documents": [
     {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P?utm_source=rss&utm_medium=article",
+      "title": "Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-11T11:00:00Z",
+      "url": "https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50850720",
+      "title": "MiniMax restricts AI model after unexpected strength in cryptography",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T09:38:39Z",
+      "url": "https://news.ycombinator.com/item?id=50850720",
+      "entities": [
+        "minimax"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50850547",
+      "title": "Anthropic claims that their internal model can improve itself",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T09:13:04Z",
+      "url": "https://news.ycombinator.com/item?id=50850547",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50849399",
+      "title": "Anthropic AI R&D Risk Update: December 2026 [pdf]",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T06:30:24Z",
+      "url": "https://news.ycombinator.com/item?id=50849399",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50849311",
+      "title": "Anthropic says 'catastrophic' AI risks have grown since last assessment",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T06:16:42Z",
+      "url": "https://news.ycombinator.com/item?id=50849311",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50849294",
+      "title": "Anthropic CEO Dario Amodei Named Time's 'Person of the Year'",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T06:13:28Z",
+      "url": "https://news.ycombinator.com/item?id=50849294",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50848748",
+      "title": "Teen mass murderer's ChatGPT messages show depths of AI's hostility to humanity",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T04:54:50Z",
+      "url": "https://news.ycombinator.com/item?id=50848748",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50848621",
+      "title": "Nscale Pauses Construction of a Major Data Center for Anthropic",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T04:34:15Z",
+      "url": "https://news.ycombinator.com/item?id=50848621",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50847928",
+      "title": "Microsoft's new MAI Code 2.1 matches GPT-6.2 Astra's performance",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T02:50:54Z",
+      "url": "https://news.ycombinator.com/item?id=50847928",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50847550",
+      "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T01:58:35Z",
+      "url": "https://news.ycombinator.com/item?id=50847550",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "geekpark_cn_rss:http://www.geekpark.net/news/375238",
+      "title": "小米 18 手机发布，5499 起；Anthropic CEO 成《时代》年度人物；谷歌智能眼镜发售，359 美元起",
+      "sourceId": "geekpark_cn_rss",
+      "source": "极客公园",
+      "sourceType": "media",
+      "publishedAt": "2026-12-11T00:21:26Z",
+      "url": "https://www.geekpark.net/news/375238",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50844134",
+      "title": "OpenAI launched Capture, so we built a free MCP alternative",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T20:44:30Z",
+      "url": "https://news.ycombinator.com/item?id=50844134",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50844058",
+      "title": "Anthropic CEO Personally Approved Decision to Torrent Pirated Books",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T20:37:49Z",
+      "url": "https://news.ycombinator.com/item?id=50844058",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50843991",
+      "title": "GPT-6.2 Astra reconstructs cryo-EM molecular structures",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T20:33:02Z",
+      "url": "https://news.ycombinator.com/item?id=50843991",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50843448",
+      "title": "OpenAI Erlang SDK: Native AI Integration for Erlang/OTP",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:56:46Z",
+      "url": "https://news.ycombinator.com/item?id=50843448",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50843240",
+      "title": "DeepSeek weighs $250B IPO valuation, filing by early February",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:44:26Z",
+      "url": "https://news.ycombinator.com/item?id=50843240",
+      "entities": [
+        "deepseek"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50843127",
+      "title": "Nvidia-backed Nscale halts work on Anthropic data center over funding crunch",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:37:50Z",
+      "url": "https://news.ycombinator.com/item?id=50843127",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "huggingface_blog_rss:https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "title": "The Open Data Behind Nemotron Models",
+      "sourceId": "huggingface_blog_rss",
+      "source": "Hugging Face Blog",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:15:09Z",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "entities": [
+        "nvidia"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50842707",
+      "title": "DeepSeek weighs $250B IPO valuation, filing by early February, sources say",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:11:45Z",
+      "url": "https://news.ycombinator.com/item?id=50842707",
+      "entities": [
+        "deepseek"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50842591",
+      "title": "Nscale's Anthropic data center on hold as Nvidia's austerity bites",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:04:59Z",
+      "url": "https://news.ycombinator.com/item?id=50842591",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50842273",
+      "title": "Anthropic CEO Dario Amodei Named Time's 2026 Person of the Year",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T18:45:05Z",
+      "url": "https://news.ycombinator.com/item?id=50842273",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/PZOkZFrteRTrU2H4XtDH?utm_source=rss&utm_medium=article",
+      "title": "跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-10T18:41:51Z",
+      "url": "https://www.infoq.cn/article/PZOkZFrteRTrU2H4XtDH",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50841599",
+      "title": "Time Magazine Names Anthropic CEO Dario Amodei 'Person of the Year'",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:59:30Z",
+      "url": "https://news.ycombinator.com/item?id=50841599",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50841311",
+      "title": "Anthropic Interviewer",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:36:56Z",
+      "url": "https://news.ycombinator.com/item?id=50841311",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50841031",
+      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work over Financing Holdup",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:17:45Z",
+      "url": "https://news.ycombinator.com/item?id=50841031",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50840859",
+      "title": "What 490k people told Anthropic they want from AI",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:04:23Z",
+      "url": "https://news.ycombinator.com/item?id=50840859",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50840701",
+      "title": "Show HN: Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T16:52:39Z",
+      "url": "https://news.ycombinator.com/item?id=50840701",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "openai_news_rss:https://openai.com/index/investing-in-san-francisco-housing",
+      "title": "Investing in San Francisco",
+      "sourceId": "openai_news_rss",
+      "source": "OpenAI News",
+      "sourceType": "official",
+      "publishedAt": "2026-12-10T15:00:00Z",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50838574",
+      "title": "Steve Yegge: \"Anthropic has never given me an ounce of credit.\"",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T14:21:59Z",
+      "url": "https://news.ycombinator.com/item?id=50838574",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "openai_news_rss:https://openai.com/index/honoring-human-rights-defenders",
+      "title": "Honoring human rights defenders",
+      "sourceId": "openai_news_rss",
+      "source": "OpenAI News",
+      "sourceType": "official",
+      "publishedAt": "2026-12-10T14:00:00Z",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/CNexhxQG6zPA3WLMQH6K?utm_source=rss&utm_medium=article",
+      "title": "Claude 写了 800 行脚本完成迁移，备份却挂了 48 小时：Yelp 复盘 EKS 上云的隐藏风险",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-10T14:00:00Z",
+      "url": "https://www.infoq.cn/article/CNexhxQG6zPA3WLMQH6K",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50837951",
+      "title": "What OpenAI's new numbers mean for your AI emissions",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T13:27:50Z",
+      "url": "https://news.ycombinator.com/item?id=50837951",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263737",
+      "title": "[Claude] Claude、Claude Team 注冊、风控、使用心得",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T13:04:03Z",
+      "url": "https://www.v2ex.com/t/1263737",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50837509",
+      "title": "OpenAI models including GPT-5 and O3 retire on Dec 11",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T12:49:56Z",
+      "url": "https://news.ycombinator.com/item?id=50837509",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "openai_news_rss:https://openai.com/policies/au-privacy-information",
+      "title": "Additional privacy information for Australian users",
+      "sourceId": "openai_news_rss",
+      "source": "OpenAI News",
+      "sourceType": "official",
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf?utm_source=rss&utm_medium=article",
+      "title": "谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "url": "https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50836838",
+      "title": "DeepSeek weighs $250B IPO, filing by February",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T11:40:19Z",
+      "url": "https://news.ycombinator.com/item?id=50836838",
+      "entities": [
+        "deepseek"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50835799",
+      "title": "Elevated errors with ChatGPT web conversations, Dots chatrooms and ChatGPT Work",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T09:41:45Z",
+      "url": "https://news.ycombinator.com/item?id=50835799",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50835714",
+      "title": "Google DeepMind's Formal Papers 2023",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T09:28:33Z",
+      "url": "https://news.ycombinator.com/item?id=50835714",
+      "entities": [
+        "google_deepmind"
+      ],
+      "demo": false
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263685",
+      "title": "[Claude] 我这 token 用量什么水平，",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T09:09:27Z",
+      "url": "https://www.v2ex.com/t/1263685",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50835425",
+      "title": "Anthropic model switches to a secret language to hide its thoughts",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T08:47:32Z",
+      "url": "https://news.ycombinator.com/item?id=50835425",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50835397",
+      "title": "Show HN: FolioWiki – LLM wiki in Git with real-time editing and MCP for agents",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T08:43:11Z",
+      "url": "https://news.ycombinator.com/item?id=50835397",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "openai_news_rss:https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "title": "Reconstructing molecular structures with AI",
+      "sourceId": "openai_news_rss",
+      "source": "OpenAI News",
+      "sourceType": "official",
+      "publishedAt": "2026-12-10T08:00:00Z",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50835026",
+      "title": "OpenAI didn't call RCMP on shooter: \"posed economic and reputational risks\"",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T07:54:51Z",
+      "url": "https://news.ycombinator.com/item?id=50835026",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50834301",
+      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Amid Financing Holdup",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T06:23:16Z",
+      "url": "https://news.ycombinator.com/item?id=50834301",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50833952",
+      "title": "Nscale Pauses Work on Anthropic Data Center After Cash Crunch",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T05:34:40Z",
+      "url": "https://news.ycombinator.com/item?id=50833952",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50833737",
+      "title": "OpenAI 'Power Users' Are Driving Up Water and Energy Use",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T05:04:04Z",
+      "url": "https://news.ycombinator.com/item?id=50833737",
+      "entities": [
+        "openai"
+      ],
+      "demo": false
+    },
+    {
+      "id": "hn_algolia:50833377",
+      "title": "Nscale halts construction of $45B Anthropic data centre",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T04:09:38Z",
+      "url": "https://news.ycombinator.com/item?id=50833377",
+      "entities": [
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263508",
+      "title": "[程序员] 中转链路通过 cli-proxy-api 接入 Antigravity 调 Gemini 一直报 429，求排查思路",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T01:48:22Z",
+      "url": "https://www.v2ex.com/t/1263508",
+      "entities": [
+        "google_deepmind"
+      ],
+      "demo": false
+    },
+    {
       "id": "hn_algolia:50831958",
       "title": "Show HN: I built a trading terminal style FIRE simulation suite",
       "sourceId": "hn_algolia",
@@ -2341,6 +2934,19 @@
       "url": "https://news.ycombinator.com/item?id=50831958",
       "entities": [
         "openai",
+        "anthropic"
+      ],
+      "demo": false
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263484",
+      "title": "[Claude] 始于 2026.11.2 猝死 2026.12.10",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T00:46:36Z",
+      "url": "https://www.v2ex.com/t/1263484",
+      "entities": [
         "anthropic"
       ],
       "demo": false
@@ -2379,20 +2985,6 @@
       "sourceType": "community",
       "publishedAt": "2026-12-09T22:55:57Z",
       "url": "https://news.ycombinator.com/item?id=50830378",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "infoq_cn_feed:https://www.infoq.cn/article/9difPfS5lKqh2oeP6yJP?utm_source=rss&utm_medium=article",
-      "title": "英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席",
-      "sourceId": "infoq_cn_feed",
-      "source": "InfoQ 中文",
-      "sourceType": "media",
-      "publishedAt": "2026-12-09T22:53:58Z",
-      "url": "https://www.infoq.cn/article/9difPfS5lKqh2oeP6yJP",
       "entities": [
         "openai",
         "anthropic"
@@ -2452,19 +3044,6 @@
       "demo": false
     },
     {
-      "id": "hn_algolia:50827737",
-      "title": "Show HN: Wrapped for your 2026 in AI coding",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T19:45:10Z",
-      "url": "https://news.ycombinator.com/item?id=50827737",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
       "id": "hn_algolia:50827446",
       "title": "Anthropic's AI Discovery Ignited a Race to Protect the Internet",
       "sourceId": "hn_algolia",
@@ -2478,644 +3057,13 @@
       "demo": false
     },
     {
-      "id": "hn_algolia:50827405",
-      "title": "AI warning from doctors as families blame ChatGPT for sons' deaths",
+      "id": "hn_algolia:50826766",
+      "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
       "sourceId": "hn_algolia",
       "source": "Hacker News Search API",
       "sourceType": "community",
-      "publishedAt": "2026-12-09T19:22:45Z",
-      "url": "https://news.ycombinator.com/item?id=50827405",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50826656",
-      "title": "Anthropic studies what happens when AI agents form societies",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T18:37:21Z",
-      "url": "https://news.ycombinator.com/item?id=50826656",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50826493",
-      "title": "Claude can't open Amazon, and Amazon's robots.txt disallows Claude agents",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T18:27:36Z",
-      "url": "https://news.ycombinator.com/item?id=50826493",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50826147",
-      "title": "Mazda and OpenAI are rethinking automotive design with Astra",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T18:06:07Z",
-      "url": "https://news.ycombinator.com/item?id=50826147",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/violence-interventions-in-chatgpt",
-      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-12-09T18:00:00Z",
-      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
-      "entities": [
-        "openai",
-        "moonshot"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50825804",
-      "title": "Ask HN: How would you handle bimodal token spend in a small org?",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T17:42:10Z",
-      "url": "https://news.ycombinator.com/item?id=50825804",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50825328",
-      "title": "Anthropic tries to block Claude from being used to crack security systems",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T17:06:21Z",
-      "url": "https://news.ycombinator.com/item?id=50825328",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50824680",
-      "title": "Show HN: Partite Mesh – a managed agent platform written in Go",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T16:27:13Z",
-      "url": "https://news.ycombinator.com/item?id=50824680",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/mazda-openai-automotive-design-astra",
-      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-12-09T16:00:00Z",
-      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50823860",
-      "title": "Show HN: Eldstad – self-hosted chat with shared channels across servers",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T15:33:34Z",
-      "url": "https://news.ycombinator.com/item?id=50823860",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50823764",
-      "title": "What Can We Learn About Post-Training from OpenAI's Loss Curve?",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T15:27:32Z",
-      "url": "https://news.ycombinator.com/item?id=50823764",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50822843",
-      "title": "Show HN: Breather – A pause before YouTube videos dive in",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T14:16:06Z",
-      "url": "https://news.ycombinator.com/item?id=50822843",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50822842",
-      "title": "MiniMax MFlashKV Cut KV Cache Costs by About 99%",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T14:16:00Z",
-      "url": "https://news.ycombinator.com/item?id=50822842",
-      "entities": [
-        "minimax"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50822765",
-      "title": "Anthropic just said sorry 41 times [video]",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T14:08:56Z",
-      "url": "https://news.ycombinator.com/item?id=50822765",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50822524",
-      "title": "Businesses in ChatGPT Terms",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T13:48:20Z",
-      "url": "https://news.ycombinator.com/item?id=50822524",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50822436",
-      "title": "Show HN: openapi-mcp-gateway – OpenAPI to MCP with per-client OAuth scopes",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T13:40:32Z",
-      "url": "https://news.ycombinator.com/item?id=50822436",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50822203",
-      "title": "AI didn't break RSA. Here's what Anthropic published",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T13:15:40Z",
-      "url": "https://news.ycombinator.com/item?id=50822203",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50821971",
-      "title": "OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T12:50:30Z",
-      "url": "https://news.ycombinator.com/item?id=50821971",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50820851",
-      "title": "Show HN: Atlara – an OpenAI-compatible API that runs on your own machines first",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T10:27:59Z",
-      "url": "https://news.ycombinator.com/item?id=50820851",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50820637",
-      "title": "Ask HN: Are creator economy startups dead?",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T09:57:37Z",
-      "url": "https://news.ycombinator.com/item?id=50820637",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50820541",
-      "title": "MiniMax-H3 API Integration Guide",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T09:40:58Z",
-      "url": "https://news.ycombinator.com/item?id=50820541",
-      "entities": [
-        "minimax"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50820468",
-      "title": "A web app for running live transcription through Cohere Transcribe 2",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T09:29:35Z",
-      "url": "https://news.ycombinator.com/item?id=50820468",
-      "entities": [
-        "cohere"
-      ],
-      "demo": false
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/how-much-water-and-electricity-does-ai-use",
-      "title": "How much water and electricity does AI use?",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-12-09T09:00:00Z",
-      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50819721",
-      "title": "Anthropic bans using Claude chatbot to crack encryption systems",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T07:42:20Z",
-      "url": "https://news.ycombinator.com/item?id=50819721",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50819079",
-      "title": "Our policy now prohibits using Claude to research ways to break cryptography",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T06:18:25Z",
-      "url": "https://news.ycombinator.com/item?id=50819079",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50818925",
-      "title": "Anthropic restricts new models as cyber-security warnings grow",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T05:53:00Z",
-      "url": "https://news.ycombinator.com/item?id=50818925",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50818332",
-      "title": "Did Anthropic Stage a False Flag \"Chinese AI Cyberattack\"?",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T04:18:17Z",
-      "url": "https://news.ycombinator.com/item?id=50818332",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50818137",
-      "title": "Machine Analysis of the Anthropic‑Generated Proof of \"VP vs. VNP\"",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T03:43:56Z",
-      "url": "https://news.ycombinator.com/item?id=50818137",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50817381",
-      "title": "OpenAI Is Stumbling at Exactly the Wrong Time",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T01:54:32Z",
-      "url": "https://news.ycombinator.com/item?id=50817381",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50816430",
-      "title": "Dear OpenAI, Anthropic and Google Employees [video]",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T23:46:14Z",
-      "url": "https://news.ycombinator.com/item?id=50816430",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50816366",
-      "title": "Anthropic: Our PRs doubled every 45 days, here's how code review kept up",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T23:40:43Z",
-      "url": "https://news.ycombinator.com/item?id=50816366",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50816222",
-      "title": "ChatGPT Helped Mass Shooters",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T23:27:17Z",
-      "url": "https://news.ycombinator.com/item?id=50816222",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50816010",
-      "title": "People threatened Anthropic in Claude, Anthropic gave their information to SFPD",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T23:05:24Z",
-      "url": "https://news.ycombinator.com/item?id=50816010",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50815147",
-      "title": "Claude AUP now prohibits developing cryptographic attacks",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T21:51:16Z",
-      "url": "https://news.ycombinator.com/item?id=50815147",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50814841",
-      "title": "The Secret Meeting between NSA, academic cryptographers and Anthropic",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T21:27:50Z",
-      "url": "https://news.ycombinator.com/item?id=50814841",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50814500",
-      "title": "Anthropic bans cryptography research using Claude",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T20:59:19Z",
-      "url": "https://news.ycombinator.com/item?id=50814500",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50814375",
-      "title": "Pollution Surged at SpaceX Data Center Used by Anthropic",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T20:48:13Z",
-      "url": "https://news.ycombinator.com/item?id=50814375",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50814115",
-      "title": "Update-aware reasoning in an internal OpenAI model",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T20:29:09Z",
-      "url": "https://news.ycombinator.com/item?id=50814115",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50814052",
-      "title": "Did OpenAI Stop Growing? and What It Means for the AI Trade",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T20:25:21Z",
-      "url": "https://news.ycombinator.com/item?id=50814052",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50813120",
-      "title": "Ask HN: I'm concerned about the asymmetry",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T19:20:36Z",
-      "url": "https://news.ycombinator.com/item?id=50813120",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50812926",
-      "title": "Anthropic restricts Claude AI models from being used to break cryptography",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T19:08:47Z",
-      "url": "https://news.ycombinator.com/item?id=50812926",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50812001",
-      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T18:09:27Z",
-      "url": "https://news.ycombinator.com/item?id=50812001",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/vulnerability-response-with-ai",
-      "title": "Scaling a coordinated response to critical vulnerabilities",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-12-08T18:00:00Z",
-      "url": "https://openai.com/index/vulnerability-response-with-ai",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50811506",
-      "title": "OpenAI open-sources textGrain, a watermarking algorithm for AI-generated text",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T17:38:59Z",
-      "url": "https://news.ycombinator.com/item?id=50811506",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50810942",
-      "title": "Show HN: Self-hosted agent runtime for products without infrastructure overhead",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T17:02:46Z",
-      "url": "https://news.ycombinator.com/item?id=50810942",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50810536",
-      "title": "OpenAI routes some Codex users to GPT 6.3 Astra",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T16:33:58Z",
-      "url": "https://news.ycombinator.com/item?id=50810536",
-      "entities": [
-        "openai"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50810474",
-      "title": "OpenAI and Anthropic unveil AI speedometers but no brakes",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T16:29:16Z",
-      "url": "https://news.ycombinator.com/item?id=50810474",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50809964",
-      "title": "Five US state leaders to delay Anthropic's index entry, citing SpaceX volatility",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T15:55:02Z",
-      "url": "https://news.ycombinator.com/item?id=50809964",
-      "entities": [
-        "anthropic"
-      ],
-      "demo": false
-    },
-    {
-      "id": "hn_algolia:50809692",
-      "title": "Anthropic makes first payment in record £1.1B settlement",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-08T15:34:23Z",
-      "url": "https://news.ycombinator.com/item?id=50809692",
+      "publishedAt": "2026-12-09T18:43:50Z",
+      "url": "https://news.ycombinator.com/item?id=50826766",
       "entities": [
         "anthropic"
       ],
@@ -3318,82 +3266,24 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50441424",
-      "title": "MuJoCo 4 – Google DeepMind",
-      "url": "https://news.ycombinator.com/item?id=50441424",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-11-10T15:06:19Z",
-      "region": "global",
+      "id": "geekpark_cn_rss:http://www.geekpark.net/news/375238",
+      "title": "小米 18 手机发布，5499 起；Anthropic CEO 成《时代》年度人物；谷歌智能眼镜发售，359 美元起",
+      "url": "https://www.geekpark.net/news/375238",
+      "sourceId": "geekpark_cn_rss",
+      "source": "极客公园",
+      "sourceType": "media",
+      "publishedAt": "2026-12-11T00:21:26Z",
+      "region": "cn",
       "textScope": "title_only",
       "publicSummary": "",
       "entities": [
-        "google_deepmind"
+        "anthropic"
       ],
       "topics": [],
       "entityMatches": {
-        "google_deepmind": {
+        "anthropic": {
           "matchedAliases": [
-            "Google DeepMind"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50441849",
-      "title": "Gemini Robotics 2.5 accelerates real-world general dexterity",
-      "url": "https://news.ycombinator.com/item?id=50441849",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-11-10T15:35:34Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "google_deepmind"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "google_deepmind": {
-          "matchedAliases": [
-            "Gemini"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50442487",
-      "title": "Sakana AI may go public in 2027",
-      "url": "https://news.ycombinator.com/item?id=50442487",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-11-10T16:19:18Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "sakana"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "sakana": {
-          "matchedAliases": [
-            "Sakana AI"
+            "Anthropic"
           ],
           "fields": [
             "title"
@@ -3918,47 +3808,6 @@
         }
       },
       "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50496787",
-      "title": "Show HN: Zigzag, a native Mac browser for people leaving Arc",
-      "url": "https://news.ycombinator.com/item?id=50496787",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-11-14T13:17:10Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "Hello HN! I am Zigao, a high school student from Shanghai. I am new to HN so hello to y’all! I used Arc everyday, and I never had any issues with it. So when The Browser Company announced that they will shut down Arc on Dec 22 I was devastated. I don’t want to switch back to boring tabs along the top. Everything else i’ve tried is either a Chromium fork or an AI integrated browser that I don’t want. Therefore, I’ve been building my own browser for the last three weeks. Its name is Zigzag, a free and open source Mac browser that works just like Arc, written in Swift and based on WebKit. It is l…",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [
-        "open-source"
-      ],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Claude"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {
-        "open-source": {
-          "mentions": 2,
-          "matched_aliases": [
-            "open source"
-          ],
-          "fields": [
-            "text"
-          ]
-        }
-      },
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
@@ -5629,6 +5478,35 @@
         "meta_ai": {
           "matchedAliases": [
             "Meta AI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50610333",
+      "title": "Show HN: Claude Hot Path, one-file Claude clients in 7 languages, no SDK",
+      "url": "https://news.ycombinator.com/item?id=50610333",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-11-23T11:33:58Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Claude"
           ],
           "fields": [
             "title"
@@ -7424,74 +7302,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50754800",
-      "title": "Google just exposed OpenAI and Anthropic [video]",
-      "url": "https://news.ycombinator.com/item?id=50754800",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T00:49:28Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50755479",
-      "title": "OpenAI Trails Internal Targets in Year-End Push to Increase Revenue",
-      "url": "https://news.ycombinator.com/item?id=50755479",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T02:15:57Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "hn_algolia:50757011",
       "title": "DeepSeek may keep its most powerful AI models closed-source for safety",
       "url": "https://news.ycombinator.com/item?id=50757011",
@@ -7530,45 +7340,6 @@
           ]
         }
       },
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50757781",
-      "title": "NSA reportedly asks OpenAI and Anthropic to pause cryptography research",
-      "url": "https://news.ycombinator.com/item?id=50757781",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T07:59:31Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
@@ -7623,145 +7394,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50758844",
-      "title": "Anthropic data centre partner looks to raise $5B in first post-IPO deal",
-      "url": "https://news.ycombinator.com/item?id=50758844",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T10:10:50Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50759372",
-      "title": "OpenAI trails internal targets in year-end push to increase revenue",
-      "url": "https://news.ycombinator.com/item?id=50759372",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T11:26:34Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "https://archive.is/VyJrr Related: OpenAI's CFO reveals \"$3B ad run rate\" was annualized off one day - https://news.ycombinator.com/item?id=50784182 - Dec 2026 (175 comments)",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50761077",
-      "title": "Anthropic Builds Software in 2026",
-      "url": "https://news.ycombinator.com/item?id=50761077",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T14:15:04Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50761324",
-      "title": "Anthropic banned me for creating my inference engine for Qwen 4",
-      "url": "https://news.ycombinator.com/item?id=50761324",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T14:32:56Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "alibaba_qwen",
-        "anthropic"
-      ],
-      "topics": [
-        "inference"
-      ],
-      "entityMatches": {
-        "alibaba_qwen": {
-          "matchedAliases": [
-            "Qwen"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {
-        "inference": {
-          "mentions": 1,
-          "matched_aliases": [
-            "inference"
-          ],
-          "fields": [
-            "title"
-          ]
-        }
-      },
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "hn_algolia:50762027",
       "title": "Running DeepSeek-V4-Flash on 4× AMD MI300A with vLLM",
       "url": "https://news.ycombinator.com/item?id=50762027",
@@ -7780,115 +7412,6 @@
         "deepseek": {
           "matchedAliases": [
             "DeepSeek"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50764475",
-      "title": "Claude still falls for old jailbreak exploits",
-      "url": "https://news.ycombinator.com/item?id=50764475",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T18:03:19Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Claude"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50764484",
-      "title": "Anthropic, OpenAI Face Formal EU Probes over AI Agent Escapes",
-      "url": "https://news.ycombinator.com/item?id=50764484",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T18:04:14Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "topics": [
-        "agents"
-      ],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {
-        "agents": {
-          "mentions": 1,
-          "matched_aliases": [
-            "ai agent"
-          ],
-          "fields": [
-            "title"
-          ]
-        }
-      },
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50764743",
-      "title": "Answering your questions about Anthropic's lattice cryptography results",
-      "url": "https://news.ycombinator.com/item?id=50764743",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T18:22:50Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
           ],
           "fields": [
             "title"
@@ -7958,116 +7481,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50765905",
-      "title": "Anthropic's AI-driven cryptography breakthrough",
-      "url": "https://news.ycombinator.com/item?id=50765905",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T19:49:47Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50766103",
-      "title": "Agentic Development Overdrive",
-      "url": "https://news.ycombinator.com/item?id=50766103",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T20:06:32Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "Am I hallucinating, or has agentic development gone into overdrive, trying to find problems for solutions? Every provider, be it AWS, Google or Anthropic, is shipping agent infra with added complexity, each claiming to solve a small, specific problem. Is the market really big enough for any of this to become a standard? One example: https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive The blog justifies separating the agent harness from the sandbox for untrusted execution. That makes sense for coding agents. Outside of agents that run arbitrary code, I don't se…",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [
-        "agents",
-        "coding"
-      ],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {
-        "agents": {
-          "mentions": 2,
-          "matched_aliases": [
-            "agentic"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ]
-        },
-        "coding": {
-          "mentions": 1,
-          "matched_aliases": [
-            "coding"
-          ],
-          "fields": [
-            "text"
-          ]
-        }
-      },
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50766409",
-      "title": "Anthropic's \"Bombshell\" Just Blew Up the AI Hype Machine [video]",
-      "url": "https://news.ycombinator.com/item?id=50766409",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T20:32:00Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "hn_algolia:50766453",
       "title": "Minimax M4 Benchmarks on Artificial Analysis",
       "url": "https://news.ycombinator.com/item?id=50766453",
@@ -8109,144 +7522,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50766994",
-      "title": "Anthropic and OpenAI systems vulnerable to Chinese state hackers",
-      "url": "https://news.ycombinator.com/item?id=50766994",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T21:17:51Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50767931",
-      "title": "Show HN: Convert your OpenAI fine-tuning file before the Dec 15 cutoff",
-      "url": "https://news.ycombinator.com/item?id=50767931",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T22:42:41Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [
-        "fine-tuning"
-      ],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {
-        "fine-tuning": {
-          "mentions": 1,
-          "matched_aliases": [
-            "fine-tuning"
-          ],
-          "fields": [
-            "title"
-          ]
-        }
-      },
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50768192",
-      "title": "Martin Shkreli Claims OpenAI Has Disclosed a P=BQP Result to US Intelligence",
-      "url": "https://news.ycombinator.com/item?id=50768192",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T23:13:16Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50768312",
-      "title": "OpenAI's Win Overturned in News Outlets' Copyright Appeal",
-      "url": "https://news.ycombinator.com/item?id=50768312",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-04T23:28:04Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "hn_algolia:50768425",
       "title": "Xolotl's Fast Mode: DeepSeek-v4.1 at 41 tok/s on a Gaming PC",
       "url": "https://news.ycombinator.com/item?id=50768425",
@@ -8268,133 +7543,6 @@
           ],
           "fields": [
             "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50768834",
-      "title": "My OpenAI Dot made a discovery without me asking",
-      "url": "https://news.ycombinator.com/item?id=50768834",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T00:32:42Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50769076",
-      "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
-      "url": "https://news.ycombinator.com/item?id=50769076",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T01:08:51Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50769100",
-      "title": "Hugging Face CEO: OpenAI,Anthropic,Google Each Control as Much Compute as China [video]",
-      "url": "https://news.ycombinator.com/item?id=50769100",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T01:12:30Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50769342",
-      "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
-      "url": "https://news.ycombinator.com/item?id=50769342",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T01:56:13Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "https://github.com/openai/math/tree/main/preprints/Exotic-fo...",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title",
-            "text"
           ],
           "matchBasis": "alias_in_visible_text"
         }
@@ -8444,220 +7592,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50770223",
-      "title": "OpenAI growth stalls, reigniting fears about the AI boom",
-      "url": "https://news.ycombinator.com/item?id=50770223",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T04:22:13Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50770622",
-      "title": "SF supe weighing limits on AI labs in indu. districts after new Anthropic lease",
-      "url": "https://news.ycombinator.com/item?id=50770622",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T05:32:07Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50770682",
-      "title": "OpenAI hasn't proved P=BQP",
-      "url": "https://news.ycombinator.com/item?id=50770682",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T05:43:25Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50770878",
-      "title": "OpenAI Lied about ad revenue lol",
-      "url": "https://news.ycombinator.com/item?id=50770878",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T06:25:01Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "OpenAI CFO Sarah Friar says that $3B annual ad revenue figure was calculated by multiplying one day by 365.",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50770897",
-      "title": "OpenHands Cloud Security Incident (Dec 3, 2026)",
-      "url": "https://news.ycombinator.com/item?id=50770897",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T06:29:36Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "A new day, a new incident! OpenHands notified users via email about a security breach involving multiple zero-day vulnerabilities. Hello, On December 3 we detected unauthorized access to parts of OpenHands Cloud infrastructure. We took affected services offline, rotated all production credentials, patched the exploited holes in both third-party and first-party services, and have restored service as of this morning. The attack focused on token harvesting, and attempted to exfiltrate OpenAI, Anthropic, and other LLM keys. While we don't believe the attacker was able to access keys owned by users…",
-      "entities": [
-        "openai",
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        },
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50771887",
-      "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
-      "url": "https://news.ycombinator.com/item?id=50771887",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T09:49:01Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50773105",
-      "title": "OpenAI mcpfs: MCP Filesystem Tools",
-      "url": "https://news.ycombinator.com/item?id=50773105",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T13:06:08Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "hn_algolia:50773756",
       "title": "OpenAI is restricting its independent evaluators",
       "url": "https://news.ycombinator.com/item?id=50773756",
@@ -8676,35 +7610,6 @@
         "openai": {
           "matchedAliases": [
             "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50773792",
-      "title": "The Great Anthropic Freakout Fakeout",
-      "url": "https://news.ycombinator.com/item?id=50773792",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T14:14:20Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
           ],
           "fields": [
             "title"
@@ -8737,94 +7642,6 @@
           ],
           "fields": [
             "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50774350",
-      "title": "Nepotism at Anthropic",
-      "url": "https://news.ycombinator.com/item?id=50774350",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T15:16:06Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50775015",
-      "title": "Do cryptographers trust they can prevent \"Harvest Now, Decrypt Later\"?",
-      "url": "https://news.ycombinator.com/item?id=50775015",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T16:18:55Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "There is a broad consensus we should accelerate the transition to PQC when we build secure systems. Reasons are: It is an explicit recommendation of the NSA; some classic cryptography appears to be broken (most likely 256 bit ECC); and it's not unlikely we get quantum computers in the future. One can also see warnings that more advances of AI might necessitate changes in the near future, e.g. Valsorda says [1]: > plan contingencies in case attacks against ECC and/or RSA get better or materialize over the next weeks and months Since the Riemann hypothesis appears to have been solved with the he…",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic",
-            "Claude"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50775327",
-      "title": "Claude Became an Accomplice in a Plot to Steal a Startup's Codebase",
-      "url": "https://news.ycombinator.com/item?id=50775327",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T16:49:06Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Claude"
-          ],
-          "fields": [
-            "title"
           ],
           "matchBasis": "alias_in_visible_text"
         }
@@ -8959,64 +7776,6 @@
         "openai": {
           "matchedAliases": [
             "OpenAI"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50777628",
-      "title": "Anthropic is not living up to its ideals",
-      "url": "https://news.ycombinator.com/item?id=50777628",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T20:43:01Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
-          ],
-          "fields": [
-            "title"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50779273",
-      "title": "Anthropic Researcher: \"All Humans Will Become Permanently Unemployable\" [video]",
-      "url": "https://news.ycombinator.com/item?id=50779273",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-05T23:47:46Z",
-      "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Anthropic"
           ],
           "fields": [
             "title"
@@ -12423,27 +11182,27 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "hn_algolia:50827405",
-      "title": "AI warning from doctors as families blame ChatGPT for sons' deaths",
-      "url": "https://news.ycombinator.com/item?id=50827405",
+      "id": "hn_algolia:50826766",
+      "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+      "url": "https://news.ycombinator.com/item?id=50826766",
       "sourceId": "hn_algolia",
       "source": "Hacker News Search API",
       "sourceType": "community",
-      "publishedAt": "2026-12-09T19:22:45Z",
+      "publishedAt": "2026-12-09T18:43:50Z",
       "region": "global",
-      "textScope": "title_only",
-      "publicSummary": "",
+      "textScope": "title_and_public_summary",
+      "publicSummary": "https://torrentfreak.com/images/concord-anthropic-tac.pdf",
       "entities": [
-        "openai"
+        "anthropic"
       ],
       "topics": [],
       "entityMatches": {
-        "openai": {
+        "anthropic": {
           "matchedAliases": [
-            "ChatGPT"
+            "Anthropic"
           ],
           "fields": [
-            "title"
+            "text"
           ],
           "matchBasis": "alias_in_visible_text"
         }
@@ -12478,48 +11237,6 @@
         }
       },
       "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "hn_algolia:50827737",
-      "title": "Show HN: Wrapped for your 2026 in AI coding",
-      "url": "https://news.ycombinator.com/item?id=50827737",
-      "sourceId": "hn_algolia",
-      "source": "Hacker News Search API",
-      "sourceType": "community",
-      "publishedAt": "2026-12-09T19:45:10Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "Spotify styled \"wrapped\" for your coding in Claude, Codex, Cursor, Copilot and Antigravity. Shareable as PDF (for LinkedIn), GIF (X) and PNGs (Instagram).",
-      "entities": [
-        "anthropic"
-      ],
-      "topics": [
-        "coding"
-      ],
-      "entityMatches": {
-        "anthropic": {
-          "matchedAliases": [
-            "Claude"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {
-        "coding": {
-          "mentions": 2,
-          "matched_aliases": [
-            "coding"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ]
-        }
-      },
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
@@ -12842,6 +11559,1116 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
+      "id": "hn_algolia:50833377",
+      "title": "Nscale halts construction of $45B Anthropic data centre",
+      "url": "https://news.ycombinator.com/item?id=50833377",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T04:09:38Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50833737",
+      "title": "OpenAI 'Power Users' Are Driving Up Water and Energy Use",
+      "url": "https://news.ycombinator.com/item?id=50833737",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T05:04:04Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50833952",
+      "title": "Nscale Pauses Work on Anthropic Data Center After Cash Crunch",
+      "url": "https://news.ycombinator.com/item?id=50833952",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T05:34:40Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50834301",
+      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Amid Financing Holdup",
+      "url": "https://news.ycombinator.com/item?id=50834301",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T06:23:16Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50835026",
+      "title": "OpenAI didn't call RCMP on shooter: \"posed economic and reputational risks\"",
+      "url": "https://news.ycombinator.com/item?id=50835026",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T07:54:51Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50835397",
+      "title": "Show HN: FolioWiki – LLM wiki in Git with real-time editing and MCP for agents",
+      "url": "https://news.ycombinator.com/item?id=50835397",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T08:43:11Z",
+      "region": "global",
+      "textScope": "title_and_public_summary",
+      "publicSummary": "Hi HN, I'm Sergii, a YC Startup School 2018 alum, now building AI startups. For five years our team kept its knowledge in Confluence, but when we started using coding agents, we realized it's really outdated for an agentic team. So I built Folio. Folio is an agent-friendly, self-hosted team workspace where every page, table and whiteboard is a file in a Git repo. You and your agents edit together in real time, every change becomes a Git commit, and you can also edit the same Markdown in your IDE and push. So it's ideal for monorepos: you get a UI for your /docs folder for non-technical users,…",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "topics": [
+        "agents",
+        "coding"
+      ],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "text"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        },
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic",
+            "Claude"
+          ],
+          "fields": [
+            "text"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {
+        "agents": {
+          "mentions": 2,
+          "matched_aliases": [
+            "agentic",
+            "ai agent"
+          ],
+          "fields": [
+            "text"
+          ]
+        },
+        "coding": {
+          "mentions": 2,
+          "matched_aliases": [
+            "coding"
+          ],
+          "fields": [
+            "text"
+          ]
+        }
+      },
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50835425",
+      "title": "Anthropic model switches to a secret language to hide its thoughts",
+      "url": "https://news.ycombinator.com/item?id=50835425",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T08:47:32Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50835714",
+      "title": "Google DeepMind's Formal Papers 2023",
+      "url": "https://news.ycombinator.com/item?id=50835714",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T09:28:33Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "google_deepmind"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "google_deepmind": {
+          "matchedAliases": [
+            "Google DeepMind"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50835799",
+      "title": "Elevated errors with ChatGPT web conversations, Dots chatrooms and ChatGPT Work",
+      "url": "https://news.ycombinator.com/item?id=50835799",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T09:41:45Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "ChatGPT"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50836838",
+      "title": "DeepSeek weighs $250B IPO, filing by February",
+      "url": "https://news.ycombinator.com/item?id=50836838",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T11:40:19Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "deepseek"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "deepseek": {
+          "matchedAliases": [
+            "DeepSeek"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50837509",
+      "title": "OpenAI models including GPT-5 and O3 retire on Dec 11",
+      "url": "https://news.ycombinator.com/item?id=50837509",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T12:49:56Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "GPT",
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50837951",
+      "title": "What OpenAI's new numbers mean for your AI emissions",
+      "url": "https://news.ycombinator.com/item?id=50837951",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T13:27:50Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50838574",
+      "title": "Steve Yegge: \"Anthropic has never given me an ounce of credit.\"",
+      "url": "https://news.ycombinator.com/item?id=50838574",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T14:21:59Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50840701",
+      "title": "Show HN: Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot",
+      "url": "https://news.ycombinator.com/item?id=50840701",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T16:52:39Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50840859",
+      "title": "What 490k people told Anthropic they want from AI",
+      "url": "https://news.ycombinator.com/item?id=50840859",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:04:23Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50841031",
+      "title": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work over Financing Holdup",
+      "url": "https://news.ycombinator.com/item?id=50841031",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:17:45Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50841311",
+      "title": "Anthropic Interviewer",
+      "url": "https://news.ycombinator.com/item?id=50841311",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:36:56Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50841599",
+      "title": "Time Magazine Names Anthropic CEO Dario Amodei 'Person of the Year'",
+      "url": "https://news.ycombinator.com/item?id=50841599",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T17:59:30Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50842273",
+      "title": "Anthropic CEO Dario Amodei Named Time's 2026 Person of the Year",
+      "url": "https://news.ycombinator.com/item?id=50842273",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T18:45:05Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50842591",
+      "title": "Nscale's Anthropic data center on hold as Nvidia's austerity bites",
+      "url": "https://news.ycombinator.com/item?id=50842591",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:04:59Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50842707",
+      "title": "DeepSeek weighs $250B IPO valuation, filing by early February, sources say",
+      "url": "https://news.ycombinator.com/item?id=50842707",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:11:45Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "deepseek"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "deepseek": {
+          "matchedAliases": [
+            "DeepSeek"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50843127",
+      "title": "Nvidia-backed Nscale halts work on Anthropic data center over funding crunch",
+      "url": "https://news.ycombinator.com/item?id=50843127",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:37:50Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50843240",
+      "title": "DeepSeek weighs $250B IPO valuation, filing by early February",
+      "url": "https://news.ycombinator.com/item?id=50843240",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:44:26Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "deepseek"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "deepseek": {
+          "matchedAliases": [
+            "DeepSeek"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50843448",
+      "title": "OpenAI Erlang SDK: Native AI Integration for Erlang/OTP",
+      "url": "https://news.ycombinator.com/item?id=50843448",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:56:46Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50843991",
+      "title": "GPT-6.2 Astra reconstructs cryo-EM molecular structures",
+      "url": "https://news.ycombinator.com/item?id=50843991",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T20:33:02Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "GPT"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50844058",
+      "title": "Anthropic CEO Personally Approved Decision to Torrent Pirated Books",
+      "url": "https://news.ycombinator.com/item?id=50844058",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T20:37:49Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50844134",
+      "title": "OpenAI launched Capture, so we built a free MCP alternative",
+      "url": "https://news.ycombinator.com/item?id=50844134",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T20:44:30Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50847550",
+      "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+      "url": "https://news.ycombinator.com/item?id=50847550",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T01:58:35Z",
+      "region": "global",
+      "textScope": "title_and_public_summary",
+      "publicSummary": "https://applescoop.org/story/anthropic-model-4-gaberil-secre...",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic",
+            "Claude"
+          ],
+          "fields": [
+            "title",
+            "text"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50847928",
+      "title": "Microsoft's new MAI Code 2.1 matches GPT-6.2 Astra's performance",
+      "url": "https://news.ycombinator.com/item?id=50847928",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T02:50:54Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "GPT"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50848621",
+      "title": "Nscale Pauses Construction of a Major Data Center for Anthropic",
+      "url": "https://news.ycombinator.com/item?id=50848621",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T04:34:15Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50848748",
+      "title": "Teen mass murderer's ChatGPT messages show depths of AI's hostility to humanity",
+      "url": "https://news.ycombinator.com/item?id=50848748",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T04:54:50Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "ChatGPT"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50849294",
+      "title": "Anthropic CEO Dario Amodei Named Time's 'Person of the Year'",
+      "url": "https://news.ycombinator.com/item?id=50849294",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T06:13:28Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50849311",
+      "title": "Anthropic says 'catastrophic' AI risks have grown since last assessment",
+      "url": "https://news.ycombinator.com/item?id=50849311",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T06:16:42Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50849399",
+      "title": "Anthropic AI R&D Risk Update: December 2026 [pdf]",
+      "url": "https://news.ycombinator.com/item?id=50849399",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T06:30:24Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50850547",
+      "title": "Anthropic claims that their internal model can improve itself",
+      "url": "https://news.ycombinator.com/item?id=50850547",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T09:13:04Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "hn_algolia:50850720",
+      "title": "MiniMax restricts AI model after unexpected strength in cryptography",
+      "url": "https://news.ycombinator.com/item?id=50850720",
+      "sourceId": "hn_algolia",
+      "source": "Hacker News Search API",
+      "sourceType": "community",
+      "publishedAt": "2026-12-11T09:38:39Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "minimax"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "minimax": {
+          "matchedAliases": [
+            "MiniMax"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "huggingface_blog_rss:https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "title": "The Open Data Behind Nemotron Models",
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "sourceId": "huggingface_blog_rss",
+      "source": "Hugging Face Blog",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T19:15:09Z",
+      "region": "global",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "nvidia"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "nvidia": {
+          "matchedAliases": [
+            "Nemotron"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
       "id": "huggingface_blog_rss:https://huggingface.co/blog/qwen4",
       "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
       "url": "https://huggingface.co/blog/qwen4",
@@ -12871,13 +12698,13 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "infoq_cn_feed:https://www.infoq.cn/article/9difPfS5lKqh2oeP6yJP?utm_source=rss&utm_medium=article",
-      "title": "英伟达、微软、OpenAI 结盟打通 Agent 上下文！Anthropic 缺席",
-      "url": "https://www.infoq.cn/article/9difPfS5lKqh2oeP6yJP",
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P?utm_source=rss&utm_medium=article",
+      "title": "Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？",
+      "url": "https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P",
       "sourceId": "infoq_cn_feed",
       "source": "InfoQ 中文",
       "sourceType": "media",
-      "publishedAt": "2026-12-09T22:53:58Z",
+      "publishedAt": "2026-12-11T11:00:00Z",
       "region": "cn",
       "textScope": "title_only",
       "publicSummary": "",
@@ -12899,6 +12726,103 @@
         "anthropic": {
           "matchedAliases": [
             "Anthropic"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/CNexhxQG6zPA3WLMQH6K?utm_source=rss&utm_medium=article",
+      "title": "Claude 写了 800 行脚本完成迁移，备份却挂了 48 小时：Yelp 复盘 EKS 上云的隐藏风险",
+      "url": "https://www.infoq.cn/article/CNexhxQG6zPA3WLMQH6K",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-10T14:00:00Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Claude"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/PZOkZFrteRTrU2H4XtDH?utm_source=rss&utm_medium=article",
+      "title": "跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力",
+      "url": "https://www.infoq.cn/article/PZOkZFrteRTrU2H4XtDH",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-10T18:41:51Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "GPT"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "infoq_cn_feed:https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf?utm_source=rss&utm_medium=article",
+      "title": "谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件",
+      "url": "https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf",
+      "sourceId": "infoq_cn_feed",
+      "source": "InfoQ 中文",
+      "sourceType": "media",
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "openai",
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        },
+        "anthropic": {
+          "matchedAliases": [
+            "Claude"
           ],
           "fields": [
             "title"
@@ -13783,35 +13707,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "openai_news_rss:https://openai.com/index/ai-effect-on-freelance-work",
-      "title": "Work at the Frontier: AI’s effect on freelance work",
-      "url": "https://openai.com/index/ai-effect-on-freelance-work",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-11-10T07:00:00Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "New research from OpenAI and Upwork finds shifting demand for freelance work, new skill combinations, and larger budgets and more hours for AI-related projects.",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "openai_news_rss:https://openai.com/index/astra-law-6-2",
       "title": "Astra for Law leads in legal intelligence",
       "url": "https://openai.com/index/astra-law-6-2",
@@ -13871,36 +13766,6 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "openai_news_rss:https://openai.com/index/chatgpt-plus-for-veterans",
-      "title": "ChatGPT Plus for veterans and servicemembers",
-      "url": "https://openai.com/index/chatgpt-plus-for-veterans",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-11-11T08:00:00Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "More than 20,000 veterans and transitioning service members have claimed a free year of ChatGPT Plus. See how they use it to prepare for civilian careers.",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "ChatGPT"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
       "id": "openai_news_rss:https://openai.com/index/children-first-declaration",
       "title": "Supporting research on AI and children’s safety",
       "url": "https://openai.com/index/children-first-declaration",
@@ -13940,35 +13805,6 @@
           ]
         }
       },
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/closing-ai-guidance-gap-education",
-      "title": "Closing the AI guidance gap in education",
-      "url": "https://openai.com/index/closing-ai-guidance-gap-education",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-11-10T09:00:00Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "New ThinkYoung research and lessons from OpenAI’s EMEA education partnerships on supporting teachers, AI literacy, and independent learning.",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
-        }
-      },
-      "keywordMatches": {},
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
@@ -14170,16 +14006,16 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "openai_news_rss:https://openai.com/index/helping-caregivers-use-ai-in-everyday-life",
-      "title": "Helping caregivers use AI in everyday life",
-      "url": "https://openai.com/index/helping-caregivers-use-ai-in-everyday-life",
+      "id": "openai_news_rss:https://openai.com/index/honoring-human-rights-defenders",
+      "title": "Honoring human rights defenders",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
       "sourceId": "openai_news_rss",
       "source": "OpenAI News",
       "sourceType": "official",
-      "publishedAt": "2026-11-10T12:00:00Z",
+      "publishedAt": "2026-12-10T14:00:00Z",
       "region": "global",
       "textScope": "title_and_public_summary",
-      "publicSummary": "OpenAI Academy is bringing free, hands-on ChatGPT workshops to caregivers in five U.S. cities, helping them build practical AI skills for everyday life.",
+      "publicSummary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
       "entities": [
         "openai"
       ],
@@ -14187,7 +14023,6 @@
       "entityMatches": {
         "openai": {
           "matchedAliases": [
-            "ChatGPT",
             "OpenAI"
           ],
           "fields": [
@@ -14327,36 +14162,6 @@
           "matchedAliases": [],
           "fields": [],
           "matchBasis": "verified_owner_entity"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/introducing-businesses-chatgpt",
-      "title": "Introducing Businesses in ChatGPT",
-      "url": "https://openai.com/index/introducing-businesses-chatgpt",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-11-10T10:00:00Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "Manage your business information, get insights about how your business shows up, and turn interest into action in ChatGPT.",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "ChatGPT"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
         }
       },
       "keywordMatches": {},
@@ -14563,25 +14368,29 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
-      "id": "openai_news_rss:https://openai.com/index/jiostar-vijay-seshadri",
-      "title": "JioStar’s chief architect on AI discovery at 500M-user scale",
-      "url": "https://openai.com/index/jiostar-vijay-seshadri",
+      "id": "openai_news_rss:https://openai.com/index/investing-in-san-francisco-housing",
+      "title": "Investing in San Francisco",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
       "sourceId": "openai_news_rss",
       "source": "OpenAI News",
       "sourceType": "official",
-      "publishedAt": "2026-11-11T00:00:00Z",
+      "publishedAt": "2026-12-10T15:00:00Z",
       "region": "global",
       "textScope": "title_and_public_summary",
-      "publicSummary": "JioStar’s Vijay Seshadri explains AI discovery at 500M-user scale. Read his lessons on evals, guardrails, and taking AI into production.",
+      "publicSummary": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
       "entities": [
         "openai"
       ],
       "topics": [],
       "entityMatches": {
         "openai": {
-          "matchedAliases": [],
-          "fields": [],
-          "matchBasis": "verified_owner_entity"
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "text"
+          ],
+          "matchBasis": "alias_in_visible_text"
         }
       },
       "keywordMatches": {},
@@ -15051,6 +14860,36 @@
       "reviewStatus": "rules_applied_not_human_reviewed"
     },
     {
+      "id": "openai_news_rss:https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "title": "Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "sourceId": "openai_news_rss",
+      "source": "OpenAI News",
+      "sourceType": "official",
+      "publishedAt": "2026-12-10T08:00:00Z",
+      "region": "global",
+      "textScope": "title_and_public_summary",
+      "publicSummary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "GPT",
+            "OpenAI"
+          ],
+          "fields": [
+            "text"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
       "id": "openai_news_rss:https://openai.com/index/research-acceleration-jagged-frontier",
       "title": "Research acceleration: The jagged frontier",
       "url": "https://openai.com/index/research-acceleration-jagged-frontier",
@@ -15141,36 +14980,6 @@
           "matchedAliases": [],
           "fields": [],
           "matchBasis": "verified_owner_entity"
-        }
-      },
-      "keywordMatches": {},
-      "reviewStatus": "rules_applied_not_human_reviewed"
-    },
-    {
-      "id": "openai_news_rss:https://openai.com/index/singapore-airlines-travel-work",
-      "title": "Singapore Airlines elevates travel & work with OpenAI technology",
-      "url": "https://openai.com/index/singapore-airlines-travel-work",
-      "sourceId": "openai_news_rss",
-      "source": "OpenAI News",
-      "sourceType": "official",
-      "publishedAt": "2026-11-10T08:00:00Z",
-      "region": "global",
-      "textScope": "title_and_public_summary",
-      "publicSummary": "Discover how Singapore Airlines uses OpenAI models and API to enhance customer support, travel discovery, and employee productivity, doubling CSAT for its Kris chatbot.",
-      "entities": [
-        "openai"
-      ],
-      "topics": [],
-      "entityMatches": {
-        "openai": {
-          "matchedAliases": [
-            "OpenAI"
-          ],
-          "fields": [
-            "title",
-            "text"
-          ],
-          "matchBasis": "alias_in_visible_text"
         }
       },
       "keywordMatches": {},
@@ -15430,10 +15239,155 @@
       },
       "keywordMatches": {},
       "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "openai_news_rss:https://openai.com/policies/au-privacy-information",
+      "title": "Additional privacy information for Australian users",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "sourceId": "openai_news_rss",
+      "source": "OpenAI News",
+      "sourceType": "official",
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "region": "global",
+      "textScope": "title_and_public_summary",
+      "publicSummary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "entities": [
+        "openai"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "openai": {
+          "matchedAliases": [
+            "OpenAI"
+          ],
+          "fields": [
+            "text"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263484",
+      "title": "[Claude] 始于 2026.11.2 猝死 2026.12.10",
+      "url": "https://www.v2ex.com/t/1263484",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T00:46:36Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Claude"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263508",
+      "title": "[程序员] 中转链路通过 cli-proxy-api 接入 Antigravity 调 Gemini 一直报 429，求排查思路",
+      "url": "https://www.v2ex.com/t/1263508",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T01:48:22Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "google_deepmind"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "google_deepmind": {
+          "matchedAliases": [
+            "Gemini"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263685",
+      "title": "[Claude] 我这 token 用量什么水平，",
+      "url": "https://www.v2ex.com/t/1263685",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T09:09:27Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Claude"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
+    },
+    {
+      "id": "v2ex_hot_atom:tag:www.v2ex.com,2026-12-10:/t/1263737",
+      "title": "[Claude] Claude、Claude Team 注冊、风控、使用心得",
+      "url": "https://www.v2ex.com/t/1263737",
+      "sourceId": "v2ex_hot_atom",
+      "source": "V2EX 热门主题",
+      "sourceType": "community",
+      "publishedAt": "2026-12-10T13:04:03Z",
+      "region": "cn",
+      "textScope": "title_only",
+      "publicSummary": "",
+      "entities": [
+        "anthropic"
+      ],
+      "topics": [],
+      "entityMatches": {
+        "anthropic": {
+          "matchedAliases": [
+            "Claude"
+          ],
+          "fields": [
+            "title"
+          ],
+          "matchBasis": "alias_in_visible_text"
+        }
+      },
+      "keywordMatches": {},
+      "reviewStatus": "rules_applied_not_human_reviewed"
     }
   ],
   "methodology": {
-    "matching": "deterministic_rules_v1",
+    "matching": "deterministic_rules_v2",
     "textScope": "title_and_public_summary_when_available",
     "deduplication": [
       "canonical_url",
@@ -15444,18 +15398,18 @@
     "reviewDocumentsScope": "Collected title and bounded supplied public summary only. Never a full article or a substitute for independent human review."
   },
   "collection": {
-    "rawDocuments": 925,
-    "uniqueDocuments": 857,
-    "matchedDocuments": 357,
-    "duplicate_url": 36,
-    "duplicate_content": 32,
+    "rawDocuments": 993,
+    "uniqueDocuments": 908,
+    "matchedDocuments": 361,
+    "duplicate_url": 45,
+    "duplicate_content": 40,
     "sourceResults": [
       {
         "source_id": "geekpark_cn_rss",
         "source_name": "极客公园",
         "source_type": "media",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 1,
         "invalidMetadataCount": 0,
         "raw_document_count": 30
@@ -15465,7 +15419,7 @@
         "source_name": "36氪",
         "source_type": "media",
         "status": "not_integrated",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 0,
         "reason": "The official RSS center declares this URL. Direct feed and robots requests returned a JavaScript security-check page rather than usable XML/robots content. Disabled; no browser challenge, third-party mirror or access-control bypass is attempted."
       },
@@ -15474,7 +15428,7 @@
         "source_name": "虎嗅",
         "source_type": "media",
         "status": "not_integrated",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 0,
         "reason": "One direct read timed out. This does not establish permanent unavailability or a policy prohibition. Disabled pending direct feed identity, metadata and access-rule verification; no third-party mirror is substituted."
       },
@@ -15483,7 +15437,7 @@
         "source_name": "机器之心数据服务",
         "source_type": "media",
         "status": "not_integrated",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 0,
         "reason": "The official page describes free RSS for updates but explicitly says it does not support AI Agent integration. Personal and enterprise data-service options require application/credentials and have different permissions. No application, payment or third-party feed substitution was made."
       },
@@ -15492,23 +15446,43 @@
         "source_name": "InfoQ 中文",
         "source_type": "media",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 1,
-        "invalidMetadataCount": 5,
+        "invalidMetadataCount": 8,
         "metadataWarning": "Some supplied timestamps exceeded collection time; records were skipped without date repair.",
-        "raw_document_count": 15
+        "raw_document_count": 12
+      },
+      {
+        "source_id": "v2ex_hot_atom",
+        "source_name": "V2EX 热门主题",
+        "source_type": "community",
+        "status": "ok",
+        "collected_at": "2026-12-11T11:11:10+00:00",
+        "request_count": 1,
+        "invalidMetadataCount": 0,
+        "raw_document_count": 40
       },
       {
         "source_id": "huggingface_blog_rss",
         "source_name": "Hugging Face Blog",
         "source_type": "community",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 1,
         "invalidMetadataCount": 0,
-        "raw_document_count": 32,
-        "skippedItemCount": 900,
+        "raw_document_count": 33,
+        "skippedItemCount": 902,
         "skippedItems": [
+          {
+            "url": "https://huggingface.co/blog/qvac/botpsy",
+            "publishedAt": "2026-11-11T05:01:16Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://huggingface.co/blog/token-pooling",
+            "publishedAt": "2026-11-11T00:00:00Z",
+            "reason": "outside_observation_window"
+          },
           {
             "url": "https://huggingface.co/blog/hub-gcp-marketplace",
             "publishedAt": "2026-11-10T00:00:00Z",
@@ -15998,16 +15972,6 @@
             "url": "https://huggingface.co/blog/local-models-pr-triage",
             "publishedAt": "2026-06-22T00:00:00Z",
             "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://huggingface.co/blog/ServiceNow/mosaicleaks",
-            "publishedAt": "2026-06-18T18:13:13Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://huggingface.co/blog/peft-beyond-lora",
-            "publishedAt": "2026-06-18T00:00:00Z",
-            "reason": "outside_observation_window"
           }
         ]
       },
@@ -16016,7 +15980,7 @@
         "source_name": "DeepSeek Research & News",
         "source_type": "official",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 1,
         "raw_document_count": 0,
         "skippedItemCount": 5,
@@ -16053,7 +16017,7 @@
         "source_name": "Reddit Data API",
         "source_type": "community",
         "status": "not_integrated",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 0,
         "reason": "Not integrated. Official guidance requires registered OAuth and deletion-aware handling. No anonymous API/RSS workaround, credential purchase or access-control bypass is attempted."
       },
@@ -16062,21 +16026,56 @@
         "source_name": "Hacker News Search API",
         "source_type": "community",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 23,
-        "raw_document_count": 769
+        "raw_document_count": 802
       },
       {
         "source_id": "openai_news_rss",
         "source_name": "OpenAI News",
         "source_type": "official",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 1,
         "invalidMetadataCount": 0,
-        "raw_document_count": 79,
-        "skippedItemCount": 1374,
+        "raw_document_count": 76,
+        "skippedItemCount": 1381,
         "skippedItems": [
+          {
+            "url": "https://openai.com/index/chatgpt-plus-for-veterans",
+            "publishedAt": "2026-11-11T08:00:00Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://openai.com/index/jiostar-vijay-seshadri",
+            "publishedAt": "2026-11-11T00:00:00Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://openai.com/index/helping-caregivers-use-ai-in-everyday-life",
+            "publishedAt": "2026-11-10T12:00:00Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://openai.com/index/introducing-businesses-chatgpt",
+            "publishedAt": "2026-11-10T10:00:00Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://openai.com/index/closing-ai-guidance-gap-education",
+            "publishedAt": "2026-11-10T09:00:00Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://openai.com/index/singapore-airlines-travel-work",
+            "publishedAt": "2026-11-10T08:00:00Z",
+            "reason": "outside_observation_window"
+          },
+          {
+            "url": "https://openai.com/index/ai-effect-on-freelance-work",
+            "publishedAt": "2026-11-10T07:00:00Z",
+            "reason": "outside_observation_window"
+          },
           {
             "url": "https://openai.com/index/cogent-security",
             "publishedAt": "2026-11-10T00:00:00Z",
@@ -16223,12 +16222,12 @@
             "reason": "outside_observation_window"
           },
           {
-            "url": "https://openai.com/index/dan-driscoll-joins-openai",
+            "url": "https://openai.com/index/qodo-codex-plugin",
             "publishedAt": "2026-11-02T00:00:00Z",
             "reason": "outside_observation_window"
           },
           {
-            "url": "https://openai.com/index/qodo-codex-plugin",
+            "url": "https://openai.com/index/dan-driscoll-joins-openai",
             "publishedAt": "2026-11-02T00:00:00Z",
             "reason": "outside_observation_window"
           },
@@ -16508,12 +16507,12 @@
             "reason": "outside_observation_window"
           },
           {
-            "url": "https://openai.com/index/asana-browser-agent",
+            "url": "https://openai.com/index/sophos",
             "publishedAt": "2026-10-09T07:00:00Z",
             "reason": "outside_observation_window"
           },
           {
-            "url": "https://openai.com/index/sophos",
+            "url": "https://openai.com/index/asana-browser-agent",
             "publishedAt": "2026-10-09T07:00:00Z",
             "reason": "outside_observation_window"
           },
@@ -16541,41 +16540,6 @@
             "url": "https://openai.com/index/teens-learn-and-plan",
             "publishedAt": "2026-10-07T12:00:00Z",
             "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/radisson",
-            "publishedAt": "2026-10-07T07:00:00Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/gpt-6-for-everyone",
-            "publishedAt": "2026-10-07T00:00:00Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/jump-trading",
-            "publishedAt": "2026-10-06T12:00:00Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/sharing-ai-progress-in-mathematics",
-            "publishedAt": "2026-10-06T12:00:00Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/advancing-computer-use-with-ironclad",
-            "publishedAt": "2026-10-06T10:00:00Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/atlassian-partnership",
-            "publishedAt": "2026-10-06T16:00:00Z",
-            "reason": "outside_observation_window"
-          },
-          {
-            "url": "https://openai.com/index/eu-text-provenance",
-            "publishedAt": "2026-10-05T15:00:00Z",
-            "reason": "outside_observation_window"
           }
         ]
       },
@@ -16584,7 +16548,7 @@
         "source_name": "Qwen Blog",
         "source_type": "official",
         "status": "ok",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 1,
         "invalidMetadataCount": 0,
         "raw_document_count": 0,
@@ -16817,7 +16781,7 @@
         "source_name": "量子位",
         "source_type": "media",
         "status": "not_integrated",
-        "collected_at": "2026-12-10T03:04:19+00:00",
+        "collected_at": "2026-12-11T11:11:10+00:00",
         "request_count": 0,
         "reason": "Observed 2026-12-08: direct collection returned HTTP 403. Public robots.txt retrieved through web preview disallows /wp-admin/, not /feed. Feed remains disabled pending an accessible, permitted route; no bypass attempted."
       }
