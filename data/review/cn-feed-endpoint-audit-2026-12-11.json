@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "1.0",
+  "audit": "cn_feed_endpoint_audit",
+  "observedAt": "2026-12-11T11:19:22+00:00",
+  "reviewDate": "2026-12-11",
+  "status": "read_only_endpoint_verification_not_production_integration",
+  "method": "One GET per endpoint plus one robots read, using the production collector's allowlist, robots check and parse_rss (title_only). No retry, mirror, bypass or full-text retention.",
+  "userAgent": "SHUAMONE-Observatory/0.4 (public metadata research; no full-text collection)",
+  "windowDays": 30,
+  "boundary": "Endpoint/robots/title-only metadata verification only. This does NOT establish a site's explicit license for research storage, analysis or redistribution, nor item-level deletion handling.",
+  "candidates": [
+    {
+      "id": "36kr_feed_article",
+      "name": "36氪 文章资讯",
+      "url": "https://36kr.com/feed-article",
+      "host": "36kr.com",
+      "origin": "36kr.com/rss-center official RSS center"
+    },
+    {
+      "id": "36kr_feed_newsflash",
+      "name": "36氪 最新快讯",
+      "url": "https://36kr.com/feed-newsflash",
+      "host": "36kr.com",
+      "origin": "36kr.com/rss-center official RSS center"
+    },
+    {
+      "id": "36kr_feed_moment",
+      "name": "36氪 动态内容",
+      "url": "https://36kr.com/feed-moment",
+      "host": "36kr.com",
+      "origin": "36kr.com/rss-center official RSS center"
+    },
+    {
+      "id": "huxiu_rss_recheck",
+      "name": "虎嗅",
+      "url": "https://www.huxiu.com/rss/0.xml",
+      "host": "www.huxiu.com",
+      "origin": "official feed URL in production registry (disabled: timeout)"
+    },
+    {
+      "id": "jiqizhixin_rss_recheck",
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/rss",
+      "host": "www.jiqizhixin.com",
+      "origin": "official feed URL in production registry (disabled: application required)"
+    },
+    {
+      "id": "qbitai_feed_recheck",
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "host": "www.qbitai.com",
+      "origin": "official feed URL in production registry (disabled: 403)"
+    },
+    {
+      "id": "sspai_feed",
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "host": "sspai.com",
+      "origin": "public RSS index listings"
+    },
+    {
+      "id": "tmtpost_feed",
+      "name": "钛媒体",
+      "url": "https://www.tmtpost.com/feed",
+      "host": "www.tmtpost.com",
+      "origin": "public RSS index listings"
+    },
+    {
+      "id": "ifanr_feed",
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "host": "www.ifanr.com",
+      "origin": "public RSS index listings"
+    },
+    {
+      "id": "ithome_rss",
+      "name": "IT之家",
+      "url": "https://www.ithome.com/rss",
+      "host": "www.ithome.com",
+      "origin": "public RSS index listings"
+    },
+    {
+      "id": "leiphone_feed",
+      "name": "雷锋网",
+      "url": "https://www.leiphone.com/feed",
+      "host": "www.leiphone.com",
+      "origin": "public RSS index listings (marked needs verification)"
+    }
+  ],
+  "results": [
+    {
+      "id": "36kr_feed_article",
+      "name": "36氪 文章资讯",
+      "url": "https://36kr.com/feed-article",
+      "origin": "36kr.com/rss-center official RSS center",
+      "robotsUrl": "https://36kr.com/robots.txt",
+      "status": "not_verified",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 25361,
+      "itemCount": null,
+      "inWindowItems": null,
+      "channelHost": null,
+      "sampleTitles": [],
+      "error": "ParseError: not well-formed (invalid token): line 10, column 168"
+    },
+    {
+      "id": "36kr_feed_newsflash",
+      "name": "36氪 最新快讯",
+      "url": "https://36kr.com/feed-newsflash",
+      "origin": "36kr.com/rss-center official RSS center",
+      "robotsUrl": "https://36kr.com/robots.txt",
+      "status": "not_verified",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 25361,
+      "itemCount": null,
+      "inWindowItems": null,
+      "channelHost": null,
+      "sampleTitles": [],
+      "error": "ParseError: not well-formed (invalid token): line 10, column 168"
+    },
+    {
+      "id": "36kr_feed_moment",
+      "name": "36氪 动态内容",
+      "url": "https://36kr.com/feed-moment",
+      "origin": "36kr.com/rss-center official RSS center",
+      "robotsUrl": "https://36kr.com/robots.txt",
+      "status": "not_verified",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 25361,
+      "itemCount": null,
+      "inWindowItems": null,
+      "channelHost": null,
+      "sampleTitles": [],
+      "error": "ParseError: not well-formed (invalid token): line 10, column 168"
+    },
+    {
+      "id": "huxiu_rss_recheck",
+      "name": "虎嗅",
+      "url": "https://www.huxiu.com/rss/0.xml",
+      "origin": "official feed URL in production registry (disabled: timeout)",
+      "robotsUrl": "https://www.huxiu.com/robots.txt",
+      "status": "not_verified",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": null,
+      "itemCount": null,
+      "inWindowItems": null,
+      "channelHost": null,
+      "sampleTitles": [],
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "id": "jiqizhixin_rss_recheck",
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/rss",
+      "origin": "official feed URL in production registry (disabled: application required)",
+      "robotsUrl": "https://www.jiqizhixin.com/robots.txt",
+      "status": "not_verified",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 3375,
+      "itemCount": null,
+      "inWindowItems": null,
+      "channelHost": null,
+      "sampleTitles": [],
+      "error": "ParseError: not well-formed (invalid token): line 7, column 82"
+    },
+    {
+      "id": "qbitai_feed_recheck",
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "origin": "official feed URL in production registry (disabled: 403)",
+      "robotsUrl": "https://www.qbitai.com/robots.txt",
+      "status": "readable_title_only_metadata",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 6651,
+      "itemCount": 10,
+      "inWindowItems": 10,
+      "channelHost": "www.qbitai.com",
+      "sampleTitles": [
+        "21位AI一线大牛在北京分享的年度认知，已被300万人围观",
+        "突发：黄仁勋年薪被降至1美元，奖金停发，新股票激励也没了",
+        "四大榜单登顶！国产触觉灵巧操作模型全栈开源，超越GPT-6 Astra与Fable 5.2"
+      ],
+      "error": null,
+      "invalidMetadataCount": 0
+    },
+    {
+      "id": "sspai_feed",
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "origin": "public RSS index listings",
+      "robotsUrl": "https://sspai.com/robots.txt",
+      "status": "readable_title_only_metadata",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 5947,
+      "itemCount": 10,
+      "inWindowItems": 10,
+      "channelHost": "sspai.com",
+      "sampleTitles": [
+        "Things 没有 Windows 客户端怎么办？这是我的跨生态解决方案",
+        "AI 时代，孩子还需要培养阅读能力吗？",
+        "派早报：小米推出多款新品等"
+      ],
+      "error": null,
+      "invalidMetadataCount": 0
+    },
+    {
+      "id": "tmtpost_feed",
+      "name": "钛媒体",
+      "url": "https://www.tmtpost.com/feed",
+      "origin": "public RSS index listings",
+      "robotsUrl": "https://www.tmtpost.com/robots.txt",
+      "status": "readable_title_only_metadata",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 216656,
+      "itemCount": 17,
+      "inWindowItems": 17,
+      "channelHost": "www.tmtpost.com",
+      "sampleTitles": [
+        "正浩EcoFlow的“第二曲线”考题",
+        "回款1亿才付钱：*ST明德2850万买下一笔2.65亿旧账的追偿权",
+        "2026 EDGE AWARDS年度十大科技人物重磅揭晓"
+      ],
+      "error": null,
+      "invalidMetadataCount": 0
+    },
+    {
+      "id": "ifanr_feed",
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "origin": "public RSS index listings",
+      "robotsUrl": "https://www.ifanr.com/robots.txt",
+      "status": "readable_title_only_metadata",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 493174,
+      "itemCount": 20,
+      "inWindowItems": 20,
+      "channelHost": "www.ifanr.com",
+      "sampleTitles": [
+        "老板的需求比战斗机还难追，珠海航展 AI 干活，我看飞机",
+        "Claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」",
+        "把六个座位换成六个气缸，宝马 M240i 才是「理想的家」"
+      ],
+      "error": null,
+      "invalidMetadataCount": 0
+    },
+    {
+      "id": "ithome_rss",
+      "name": "IT之家",
+      "url": "https://www.ithome.com/rss",
+      "origin": "public RSS index listings",
+      "robotsUrl": "https://www.ithome.com/robots.txt",
+      "status": "not_verified",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": null,
+      "itemCount": null,
+      "inWindowItems": null,
+      "channelHost": null,
+      "sampleTitles": [],
+      "error": "HTTPError: HTTP Error 406: Not Acceptable"
+    },
+    {
+      "id": "leiphone_feed",
+      "name": "雷锋网",
+      "url": "https://www.leiphone.com/feed",
+      "origin": "public RSS index listings (marked needs verification)",
+      "robotsUrl": "https://www.leiphone.com/robots.txt",
+      "status": "readable_title_only_metadata",
+      "httpStatus": null,
+      "contentType": null,
+      "responseBytes": 562498,
+      "itemCount": 20,
+      "inWindowItems": 20,
+      "channelHost": "www.leiphone.com",
+      "sampleTitles": [
+        "27B掀翻2.74万亿参数！百望自研垂直模型在CTA五模型同题评测中综合第一",
+        "不动液冷系统，只换一块冷板，GPU就能再降10℃？",
+        "智源、北大联合发布 StreamDLM：首个基于扩散语言的实时流式视频理解模型"
+      ],
+      "error": null,
+      "invalidMetadataCount": 0
+    }
+  ],
+  "summary": {
+    "audited": 11,
+    "readable": 5,
+    "failed": 6,
+    "totalWindowItems": 77
+  }
+}

@@ -1,0 +1,12 @@
+id,name,url,origin,status,httpStatus,contentType,responseBytes,itemCount,inWindowItems,channelHost,error
+36kr_feed_article,36氪 文章资讯,https://36kr.com/feed-article,36kr.com/rss-center official RSS center,not_verified,,,25361,,,,"ParseError: not well-formed (invalid token): line 10, column 168"
+36kr_feed_newsflash,36氪 最新快讯,https://36kr.com/feed-newsflash,36kr.com/rss-center official RSS center,not_verified,,,25361,,,,"ParseError: not well-formed (invalid token): line 10, column 168"
+36kr_feed_moment,36氪 动态内容,https://36kr.com/feed-moment,36kr.com/rss-center official RSS center,not_verified,,,25361,,,,"ParseError: not well-formed (invalid token): line 10, column 168"
+huxiu_rss_recheck,虎嗅,https://www.huxiu.com/rss/0.xml,official feed URL in production registry (disabled: timeout),not_verified,,,,,,,TimeoutError: The read operation timed out
+jiqizhixin_rss_recheck,机器之心,https://www.jiqizhixin.com/rss,official feed URL in production registry (disabled: application required),not_verified,,,3375,,,,"ParseError: not well-formed (invalid token): line 7, column 82"
+qbitai_feed_recheck,量子位,https://www.qbitai.com/feed,official feed URL in production registry (disabled: 403),readable_title_only_metadata,,,6651,10,10,www.qbitai.com,
+sspai_feed,少数派,https://sspai.com/feed,public RSS index listings,readable_title_only_metadata,,,5947,10,10,sspai.com,
+tmtpost_feed,钛媒体,https://www.tmtpost.com/feed,public RSS index listings,readable_title_only_metadata,,,216656,17,17,www.tmtpost.com,
+ifanr_feed,爱范儿,https://www.ifanr.com/feed,public RSS index listings,readable_title_only_metadata,,,493174,20,20,www.ifanr.com,
+ithome_rss,IT之家,https://www.ithome.com/rss,public RSS index listings,not_verified,,,,,,,HTTPError: HTTP Error 406: Not Acceptable
+leiphone_feed,雷锋网,https://www.leiphone.com/feed,public RSS index listings (marked needs verification),readable_title_only_metadata,,,562498,20,20,www.leiphone.com,
