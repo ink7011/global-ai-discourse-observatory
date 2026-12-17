@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "recordType": "collection_workflow_execution",
+  "dataMode": "OPERATIONS",
+  "isObservation": false,
+  "runId": "49974815361",
+  "event": "schedule",
+  "outcome": "success",
+  "runStartedAt": "2026-12-17T04:19:55Z",
+  "runUrl": "https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/49974815361",
+  "observationDate": "2026-12-17",
+  "publicationStatus": "new_snapshot_published",
+  "collectionStepStatus": "success",
+  "frontendBuildStepStatus": "success",
+  "workflowInputCommit": "0b96599e82d1a8796e3d18f99d36ac272cb7b124",
+  "scheduleEvidence": "natural_schedule_observed",
+  "notes": "The input commit precedes any data commit made by this run. An operations record is not an observation or a successful-publication claim."
+}
