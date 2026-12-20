@@ -4,8 +4,21 @@
   "scope": "Formally published immutable snapshots only; review candidates are excluded.",
   "trendStatus": "multiple_observations_available",
   "trendNote": "Two dates alone do not establish a trend. Differences must account for source and window changes.",
-  "latestObservationDate": "2026-12-19",
+  "latestObservationDate": "2026-12-20",
   "snapshots": [
+    {
+      "observationDate": "2026-12-20",
+      "lastSuccessfulUpdate": "2026-12-20T03:17:59Z",
+      "entityMatchedDocuments": 465,
+      "entityAndTopicDocuments": {
+        "cn": 6,
+        "global": 77
+      },
+      "activeSources": 27,
+      "comparisonStatus": "insufficient_data",
+      "sha256": "d391abc2c8167a186982c135dba1c9814e1fff809520f2a0e3a141d0562cc509",
+      "url": "/api/v1/snapshots/2026-12-20"
+    },
     {
       "observationDate": "2026-12-19",
       "lastSuccessfulUpdate": "2026-12-19T03:35:40Z",
