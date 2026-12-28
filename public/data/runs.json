@@ -5,6 +5,16 @@
   "successfulScheduleStatus": "natural_schedule_succeeded",
   "records": [
     {
+      "runId": "52223531010",
+      "event": "schedule",
+      "outcome": "success",
+      "runStartedAt": "2026-12-28T04:21:22Z",
+      "runUrl": "https://github.com/ink7011/global-ai-discourse-observatory/actions/runs/52223531010",
+      "observationDate": "2026-12-28",
+      "publicationStatus": "new_snapshot_published",
+      "scheduleEvidence": "natural_schedule_observed"
+    },
+    {
       "runId": "52053382545",
       "event": "schedule",
       "outcome": "success",
